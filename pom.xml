@@ -24,16 +24,21 @@
   	<spring-security.version>5.1.5.RELEASE</spring-security.version>
   	
   	<hibernate.version>5.4.3.Final</hibernate.version>
-  	<hibernate.dialect></hibernate.dialect>
-  	<hibernate.showsql></hibernate.showsql>
-  	<hibernate.formatsql></hibernate.formatsql>
-  	<hibernate.hbm2ddl.auto></hibernate.hbm2ddl.auto>
-  	<hibernate.default_schema></hibernate.default_schema>
+  	<hibernate.dialect>org.hibernate.dialect.MySQLDialect</hibernate.dialect>
+  	<hibernate.showsql>true</hibernate.showsql>
+  	<hibernate.formatsql>false</hibernate.formatsql>
+  	<hibernate.hbm2ddl.auto>validate</hibernate.hbm2ddl.auto>
+  	<hibernate.default_schema>fm</hibernate.default_schema>
   	
-  	<jdbc.driverClassName></jdbc.driverClassName>
-  	<jdbc.url></jdbc.url>
-  	<jdbc.username></jdbc.username>
-  	<jdbc.password></jdbc.password>
+  	<jdbc.driverClassName>com.mysql.jdbc.Driver</jdbc.driverClassName>
+  	<jdbc.url>jdbc:mysql://localhost:3306/fm?characterEncoding=UTF-8</jdbc.url>
+  	<jdbc.username>jml</jdbc.username>
+  	<jdbc.password>jml19fm</jdbc.password>
+  	<jdbc.maxTotal>20</jdbc.maxTotal>
+  	<jdbc.minIdle>1</jdbc.minIdle>
+  	<jdbc.maxIdle>5</jdbc.maxIdle>
+  	
+  	<deploy.server.url>http://localhost:8088/manager/text</deploy.server.url>
   	
   	<log.level>warn</log.level>
   

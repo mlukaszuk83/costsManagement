@@ -28,12 +28,8 @@
 	<bean id="sessionFactory"
 		class="org.springframework.orm.hibernate5.LocalSessionFactoryBean">
 		
-		<property name="mappingResources">
-			
-		</property>
-		
+		<property name="packagesToScan" value="com.jml.model" />
 		<property name="dataSource" ref="dataSource" />
-		
 		<property name="hibernateProperties">
 			<props>
 				<prop key="hibernate.dialect">${hibernate.dialect}</prop>
@@ -54,6 +50,9 @@
 		<property name="username" value="${jdbc.username}" />
 		<property name="password" value="${jdbc.password}" />
 		<property name="validationQuery" value="SELECT 1" />
+		<property name="maxTotal" value="${jdbc.maxTotal}" />
+		<property name="minIdle" value="${jdbc.minIdle}" />
+		<property name="maxIdle" value="${jdbc.maxIdle}" />
 		
 	</bean>
 
