@@ -1,4 +1,4 @@
-package com.jml.fm.viewScope;
+package com.jml.cm.viewScope;
 
 import java.util.Map;
 
@@ -10,20 +10,11 @@ import org.springframework.beans.factory.config.Scope;
 public class ViewScope implements Scope {
 
 	public Object get(String name, ObjectFactory<?> objectFactory) {
-		Map<String, Object> viewMap = FacesContext.getCurrentInstance().getViewRoot().getViewMap();
-
-		if (viewMap.containsKey(name)) {
-			return viewMap.get(name);
-		} else {
-			Object object = objectFactory.getObject();
-			viewMap.put(name, object);
-
-			return object;
-		}
+		return getViewMap().computeIfAbsent(name, n -> objectFactory.getObject());
 	}
 
 	public Object remove(String name) {
-		return FacesContext.getCurrentInstance().getViewRoot().getViewMap().remove(name);
+		return getViewMap().remove(name);
 	}
 
 	public String getConversationId() {
@@ -36,5 +27,9 @@ public class ViewScope implements Scope {
 
 	public Object resolveContextualObject(String key) {
 		return null;
+	}
+	
+	private Map<String, Object> getViewMap() {
+		return FacesContext.getCurrentInstance().getViewRoot().getViewMap();
 	}
 }

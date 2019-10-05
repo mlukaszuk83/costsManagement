@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" 
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:f="http://java.sun.com/jsf/core">
+	
+	<body>
+
+		<ui:composition>
+			
+			<h:form id="headerLinksGridForm">
+				
+				<div style="float:right">
+					<h:panelGrid id="headerLinksGrid"
+						columns="3">
+						
+						<p:commandLink id="loginLink"
+			 				onclick="PF('loginDialog').show();"
+			 				rendered="#{empty userSession.userContext}">
+			 				<i class="fas fa-sign-in-alt" style="color:black"/>
+			 			</p:commandLink>
+			 					 			
+			 			<p:commandLink id="logoutLink"
+			 				action="#{userSession.onLogOut}"
+			 				rendered="#{not empty userSession.userContext}">
+			 				<i class="fas fa-sign-out-alt" style="color:black"/>
+			 			</p:commandLink>
+			 			
+			 			<p:outputLabel />
+			 			
+			 			<p:commandLink id="reloadLabels"
+			 				action="#{userSession.reloadLabels}"
+			 				rendered="#{not empty userSession.userContext}">
+			 				<i class="fas fa-sync" style="color:black"/>
+			 			</p:commandLink>
+			 			
+		 			</h:panelGrid>
+	 			</div>
+	 			
+	 			<p:tooltip id="loginLinkTooltip"
+					for="loginLink" 
+					rendered="#{empty userSession.userContext}"
+					value="#{getLabel['header.login.tooltip']}"/>
+	 			
+	 			<p:tooltip id="logoutLinkTooltip"
+					for="logoutLink" 
+					rendered="#{not empty userSession.userContext}"
+					value="#{getLabel['header.logout.tooltip']}"/>
+					
+				<p:tooltip id="reloadLabelsTooltip"
+					for="reloadLabels" 
+					rendered="#{not empty userSession.userContext}"
+					value="#{getLabel['header.reloadLabels.tooltip']}"/>
+					
+ 			</h:form>
+ 			
+ 			<h:form id="globalGrowlForm">
+				<p:growl id="globalGrowl"
+					keepAlive="true"
+					life="10000"
+					showDetail="true">
+					<p:autoUpdate />
+				</p:growl>
+			</h:form>
+ 			
+ 			<h:form id="loginDialogForm">
+				<p:dialog header="Login" 
+					widgetVar="loginDialog" 
+					resizable="false">
+			       
+			        <h:panelGrid columns="2">
+					  		
+				  		<p:outputLabel value="#{getLabel['user.login']}" />
+				  		<p:inputText value="#{userSession.login}"
+				  			required="true"
+				  			requiredMessage="#{getLabel['user.login._requiredMessage']}"/>
+				  		
+				  		<p:outputLabel value="#{getLabel['user.password']}" />
+				  		<p:password value="#{userSession.password}"
+				  			required="true"
+				  			requiredMessage="#{getLabel['user.password._requiredMessage']}"/>
+				  		
+				  		<f:facet name="footer">
+					  		<p:commandButton id="logInButton"
+					  			value="#{getLabel['label.logIn']}"
+					  			action="#{userSession.onLogIn}"
+					  			oncomplete="handleLoginRequest(xhr, status, args)"
+					  			update="#{p:resolveClientId('@id(headerLinksGridForm)', view)}"/>
+				  		</f:facet>
+				  		
+				  	</h:panelGrid>
+			        
+			    </p:dialog> 
+			</h:form>
+
+
+			<script type="text/javascript">
+			    
+				function handleLoginRequest(xhr, status, args) {
+			    	
+					if(args.validationFailed || args.notLoggedIn) 
+					{
+			            PF('loginDialog').jq.effect("shake", {times:5}, 100);
+			        }
+			        else 
+			        {
+			            PF('loginDialog').hide();
+			            $('#loginLink').fadeOut();
+			        }
+			    }
+			</script>
+
+		</ui:composition>
+		
+	</body>
+	
+</html>
+
+

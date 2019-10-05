@@ -1,10 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-  xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+<project xmlns="http://maven.apache.org/POM/4.0.0" 
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
   
   <modelVersion>4.0.0</modelVersion>
   <groupId>com.jml.fm</groupId>
-  <artifactId>farmManagement</artifactId>
+  <artifactId>costsManagement</artifactId>
   <packaging>war</packaging>
   <version>0.0.1-SNAPSHOT</version>
   <name>farmManagement Maven Webapp</name>
@@ -22,16 +23,17 @@
   
   	<spring.version>5.1.8.RELEASE</spring.version>
   	<spring-security.version>5.1.5.RELEASE</spring-security.version>
+  	<apache.myfaces.version>2.3.4</apache.myfaces.version>
   	
   	<hibernate.version>5.4.3.Final</hibernate.version>
   	<hibernate.dialect>org.hibernate.dialect.MySQLDialect</hibernate.dialect>
   	<hibernate.showsql>true</hibernate.showsql>
   	<hibernate.formatsql>false</hibernate.formatsql>
   	<hibernate.hbm2ddl.auto>validate</hibernate.hbm2ddl.auto>
-  	<hibernate.default_schema>fm</hibernate.default_schema>
+  	<hibernate.default_schema>cm_dev</hibernate.default_schema>
   	
   	<jdbc.driverClassName>com.mysql.jdbc.Driver</jdbc.driverClassName>
-  	<jdbc.url>jdbc:mysql://localhost:3306/fm?characterEncoding=UTF-8</jdbc.url>
+  	<jdbc.url>jdbc:mysql://localhost:3306/cm_dev?characterEncoding=UTF-8</jdbc.url>
   	<jdbc.username>jml</jdbc.username>
   	<jdbc.password>jml19fm</jdbc.password>
   	<jdbc.maxTotal>20</jdbc.maxTotal>
@@ -54,28 +56,30 @@
     </dependency>
     
     <dependency>
-       <groupId>javax.servlet</groupId>
-       <artifactId>javax.servlet-api</artifactId>
-       <version>4.0.1</version>
-    </dependency>
-
-    <dependency>
-	    <groupId>javax.servlet.jsp</groupId>
-	    <artifactId>jsp-api</artifactId>
-	    <version>2.2</version>
+	    <groupId>org.apache.myfaces.core</groupId>
+	    <artifactId>myfaces-api</artifactId>
+	    <version>${apache.myfaces.version}</version>
 	</dependency>
 	
 	<dependency>
-		<groupId>javax.servlet</groupId>
-		<artifactId>jstl</artifactId>
-		<version>1.2</version>
-	</dependency> 
-     
-	<dependency>
-	    <groupId>com.sun.faces</groupId>
-	    <artifactId>jsf-api</artifactId>
-	    <version>2.2.19</version>
+	    <groupId>org.apache.myfaces.core</groupId>
+	    <artifactId>myfaces-impl</artifactId>
+	    <version>${apache.myfaces.version}</version>
 	</dependency>
+
+	
+	<dependency>
+	    <groupId>javax.enterprise</groupId>
+	    <artifactId>cdi-api</artifactId>
+	    <version>2.0.SP1</version>
+	</dependency>
+	
+	<dependency>
+	    <groupId>javax.servlet</groupId>
+	    <artifactId>javax.servlet-api</artifactId>
+	    <version>4.0.1</version>
+	</dependency>
+	
 	
 	<dependency>
 	    <groupId>org.primefaces</groupId>
@@ -96,6 +100,14 @@
 	</dependency>
 	
 	<dependency>
+	    <groupId>org.webjars</groupId>
+	    <artifactId>font-awesome</artifactId>
+	    <version>5.10.1</version>
+	</dependency>
+	
+	
+
+	<dependency>
 	    <groupId>org.apache.commons</groupId>
 	    <artifactId>commons-lang3</artifactId>
 	    <version>3.9</version>
@@ -113,6 +125,19 @@
 	    <version>1.3.2</version>
 	</dependency>
 	
+	<dependency>
+	    <groupId>org.apache.commons</groupId>
+	    <artifactId>commons-dbcp2</artifactId>
+	    <version>2.6.0</version>
+	</dependency>
+	
+	<dependency>
+	    <groupId>com.google.guava</groupId>
+	    <artifactId>guava</artifactId>
+	    <version>28.0-jre</version>
+	</dependency>
+
+
 	<dependency>
 	    <groupId>org.springframework.security</groupId>
 	    <artifactId>spring-security-core</artifactId>
@@ -167,6 +192,7 @@
 	    <version>4.1.2.RELEASE</version>
 	</dependency>
 	
+
 	<dependency>
 		<groupId>org.hibernate</groupId>
 		<artifactId>hibernate-core</artifactId>
@@ -178,37 +204,44 @@
 		<artifactId>hibernate-ehcache</artifactId>
 		<version>${hibernate.version}</version>
 	</dependency>
-	
-	<dependency>
-	    <groupId>org.apache.commons</groupId>
-	    <artifactId>commons-dbcp2</artifactId>
-	    <version>2.6.0</version>
-	</dependency>
-	
+
 	<dependency>
 	    <groupId>mysql</groupId>
 	    <artifactId>mysql-connector-java</artifactId>
 	    <version>8.0.16</version>
 	</dependency>
 
+
 	<dependency>
 	    <groupId>org.apache.logging.log4j</groupId>
 	    <artifactId>log4j-core</artifactId>
-	    <version>2.12.0</version>
+	    <version>2.12.1</version>
+	</dependency> 
+	
+	<dependency>
+	    <groupId>org.apache.logging.log4j</groupId>
+	    <artifactId>log4j-api</artifactId>
+	    <version>2.12.1</version>
+	</dependency>
+	
+	 <dependency>
+	    <groupId>com.lmax</groupId>
+	    <artifactId>disruptor</artifactId>
+	    <version>3.4.2</version>
 	</dependency>
  
   </dependencies>
   
   <build>
-    <finalName>farmManagement</finalName>
+    <finalName>costsManagement</finalName>
     <plugins>
 	    
 	    <plugin>
 		    <artifactId>maven-compiler-plugin</artifactId>
 		    <version>3.8.0</version>
 		    <configuration>
-			    <source>1.8</source>
-			    <target>1.8</target>
+			    <source>1.12</source>
+			    <target>1.12</target>
 		    </configuration>
 	    </plugin>
 	    
@@ -219,43 +252,35 @@
 		</plugin>
 		
 		<plugin>
+			<groupId>org.codehaus.mojo</groupId>
+			<artifactId>properties-maven-plugin</artifactId>
+			<version>1.0.0</version>
+			<executions>
+				<execution>
+					<phase>generate-resources</phase>
+					<goals>
+						<goal>write-project-properties</goal>
+					</goals>
+					<configuration>
+						<outputFile>${project.build.outputDirectory}/app.properties</outputFile>
+					</configuration>
+				</execution>
+			</executions>
+		</plugin>
+		
+		<plugin>
 			<groupId>org.apache.maven.plugins</groupId>
 			<artifactId>maven-war-plugin</artifactId>
 			<configuration>
 				<manifest>
 					<addDefaultImplementationEntries>true</addDefaultImplementationEntries>
 				</manifest>
-				<archive>
-					<manifestEntries>
-						<buildJobName>${job.name}</buildJobName>
-						<buildTime>${maven.build.timestamp}</buildTime>
-						<BuildNumber>${BUILD_NUMBER}</BuildNumber>
-						<BuildId>${BUILD_ID}</BuildId>
-						<JobName>${JOB_NAME}</JobName>
-						<BuildTag>${BUILD_TAG}</BuildTag>
-						<gitHashcode>${buildNumber}</gitHashcode>
-						<projectVersion>${project.version}</projectVersion>
-					</manifestEntries>
-				</archive>
-			</configuration>
-			<version>2.6</version>
-		</plugin>
-			
-		<plugin>
-			<groupId>org.codehaus.mojo</groupId>
-			<artifactId>properties-maven-plugin</artifactId>
-		</plugin>
-		      
-		<plugin>
-		    <groupId>org.apache.maven.plugins</groupId>
-		    <artifactId>maven-war-plugin</artifactId>
-		    <configuration>
-		        <webResources>
+				<webResources>
 		            <resource>
 		                <filtering>true</filtering>
-		                <directory>src/main/webapp/</directory>
+		                <directory>src/main/webapp/WEB-INF</directory>
 		                <includes>
-		                    <include>**web.xml</include>
+		                    <include>**/*.xml</include>
 		                </includes>
 		            </resource>
 		            <resource>
@@ -263,31 +288,11 @@
 						<filtering>true</filtering>
 					</resource>
 		        </webResources>
-		    </configuration>
-		</plugin>	
+			</configuration>
+			<version>3.2.3</version>
+		</plugin>   
 		
     </plugins>
-    
-    <pluginManagement>
-		<plugins>
-			<plugin>
-				<groupId>org.codehaus.mojo</groupId>
-				<artifactId>properties-maven-plugin</artifactId>
-				<version>1.0.0</version>
-				<executions>
-					<execution>
-						<phase>generate-resources</phase>
-						<goals>
-							<goal>write-project-properties</goal>
-						</goals>
-						<configuration>
-							<outputFile>${project.build.outputDirectory}/app.properties</outputFile>
-						</configuration>
-					</execution>
-				</executions>
-			</plugin>
-		</plugins>
-	</pluginManagement>
-	
+
   </build>
 </project>

@@ -6,20 +6,20 @@
 	xmlns:aop="http://www.springframework.org/schema/aop"
 	xmlns:tx="http://www.springframework.org/schema/tx"
 	xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd
-		http://www.springframework.org/schema/context http://www.springframework.org/schema/context/spring-context-5.1.xsd
-		http://www.springframework.org/schema/aop http://www.springframework.org/schema/aop/spring-aop-5.1.xsd
-		http://www.springframework.org/schema/tx http://www.springframework.org/schema/tx/spring-tx-5.1.xsd">
+		http://www.springframework.org/schema/context http://www.springframework.org/schema/context/spring-context-4.3.xsd
+		http://www.springframework.org/schema/aop http://www.springframework.org/schema/aop/spring-aop-4.3.xsd
+		http://www.springframework.org/schema/tx http://www.springframework.org/schema/tx/spring-tx-4.3.xsd">
 
 	<context:annotation-config />
 	<context:spring-configured />
 	<context:component-scan base-package="com.jml" />
-
+ 
 	<tx:annotation-driven proxy-target-class="true" 
 		transaction-manager="transactionManager" 
 		mode="proxy" />
 	
 	<bean id="transactionManager"
-		class="org.springframework.orm.hibernate4.HibernateTransactionManager">
+		class="org.springframework.orm.hibernate5.HibernateTransactionManager">
 		
 		<property name="sessionFactory" ref="sessionFactory"></property>
 		
@@ -28,15 +28,15 @@
 	<bean id="sessionFactory"
 		class="org.springframework.orm.hibernate5.LocalSessionFactoryBean">
 		
-		<property name="packagesToScan" value="com.jml.model" />
+		<property name="packagesToScan" value="com.jml.cm.model" />
 		<property name="dataSource" ref="dataSource" />
 		<property name="hibernateProperties">
 			<props>
-				<prop key="hibernate.dialect">${hibernate.dialect}</prop>
-				<prop key="hibernate.show_sql">${hibernate.showsql}</prop>
-				<prop key="hibernate.format_sql">${hibernate.formatsql}</prop>
-				<prop key="hibernate.hbm2ddl.auto">${hibernate.hbm2ddl.auto}</prop>
-				<prop key="hibernate.default_schema">${hibernate.default_schema}</prop>
+				<prop key="hibernate.dialect">org.hibernate.dialect.MySQLDialect</prop>
+				<prop key="hibernate.show_sql">true</prop>
+				<prop key="hibernate.format_sql">false</prop>
+				<prop key="hibernate.hbm2ddl.auto">validate</prop>
+				<prop key="hibernate.default_schema">cm_dev</prop>
 			</props>
 		</property>
 		
@@ -45,25 +45,25 @@
 	<bean id="dataSource" 
 		class="org.apache.commons.dbcp2.BasicDataSource">
 		
-		<property name="driverClassName" value="${jdbc.driverClassName}" />
-		<property name="url" value="${jdbc.url}" />
-		<property name="username" value="${jdbc.username}" />
-		<property name="password" value="${jdbc.password}" />
+		<property name="driverClassName" value="com.mysql.cj.jdbc.Driver" />
+		<property name="url" value="jdbc:mysql://localhost:3306/cm_dev?characterEncoding=UTF-8&amp;serverTimezone=UTC" />
+		<property name="username" value="jmlCM" />
+		<property name="password" value="jml$2019CM" />
 		<property name="validationQuery" value="SELECT 1" />
-		<property name="maxTotal" value="${jdbc.maxTotal}" />
-		<property name="minIdle" value="${jdbc.minIdle}" />
-		<property name="maxIdle" value="${jdbc.maxIdle}" />
+		<property name="maxTotal" value="20" />
+		<property name="minIdle" value="1" />
+		<property name="maxIdle" value="5" />
 		
 	</bean>
-
-	<bean class="org.springframework.dao.annotation.PersistenceExceptionTranslationPostProcessor" />
+	
+	<bean class="org.springframework.dao.annotation.PersistenceExceptionTranslationPostProcessor" /> 
 	
 	<bean class="org.springframework.beans.factory.config.CustomScopeConfigurer">
         
         <property name="scopes">
             <map>
                 <entry key="view">
-                    <bean class="com.jml.fm.vieScope.ViewScope"/>
+                    <bean class="com.jml.cm.viewScope.ViewScope"/>
                 </entry>
             </map>
         </property>

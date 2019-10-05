@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" 
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"   
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:p="http://primefaces.org/ui">
+
+	<h:head>
+	
+		<title>
+			<ui:insert name="title"> Costs Management App </ui:insert>
+		</title>
+		
+		<script src="jquery.min.js"></script>
+		
+		<h:outputStylesheet name="styles.css" library="css" />
+		<h:outputStylesheet library="webjars" name="font-awesome/5.10.1/css/all.min-jsf.css" />
+		<h:outputStylesheet library="webjars" name="font-awesome/5.10.1/css/v4-shims.min-jsf.css" />
+
+		<h:outputScript name="calendar.js" library="javaScripts"/>
+		
+		<meta http-equiv="x-ua-compatible" content="IE=edge,chrome=1"/>
+		<meta http-equiv='Content-Type' content='text/html; charset=UTF-8' />
+
+	</h:head>
+    
+    <h:body>
+
+		<div id="page" class="ui-fluid">
+			
+			<div class="ui-g sample-layout">
+			
+			    <div class="ui-g-12 ui-md-2">
+			    	<ui:insert name="menu" >
+						<ui:include src="/resources/layouts/menu.xhtml" />
+					</ui:insert>
+			    </div>
+			    
+			    <div class="ui-g-12 ui-md-10 ui-g-nopad">
+			    	
+			    	<div id="header" class="ui-g-12">
+			            <ui:insert name="header" >
+							<ui:include src="/resources/layouts/commonHeader.xhtml" />
+						</ui:insert>
+			        </div>
+		        
+			        <div id="content" class="ui-g-12 ui-g-nopad">
+			            <ui:insert name="content" >
+					   		<ui:include src="/resources/layouts/commonContent.xhtml" />
+					   	</ui:insert>
+			        </div>
+			    </div>
+			    
+			    <div id="footer" class="ui-g-12">
+			        <ui:insert name="footer" >
+			    		<ui:include src="/resources/layouts/commonFooter.xhtml" />
+			    	</ui:insert>
+			    </div>
+			</div>
+
+	    </div>
+	    
+	    <style>
+		    
+		    .sample-layout > div {
+		        background-color: #cce4f7;
+		        text-align: center;
+		        padding-top: 5px;
+		        padding-bottom: 5px;
+		        border-radius: 4px;
+		    }
+		 
+		    .sample-layout {
+		        margin: 0;
+		    }
+		 
+		    .sample-layout > div {
+		        border: 1px solid #ffffff;
+		    }
+
+		</style>
+    
+    </h:body>
+
+</html>

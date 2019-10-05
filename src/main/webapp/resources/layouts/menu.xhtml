@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" 
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:pe="http://primefaces.org/ui/extensions"
+	xmlns:c="http://java.sun.com/jsp/jstl/core">
+	
+	<body>
+
+		<ui:composition>
+			<ui:fragment rendered="#{menu.initialized}">
+				<h:form id="menuForm">
+
+				    <p:panelMenu id="menu">
+						
+						<p:submenu id="administrationMenu" 
+							label="#{getLabel['menu.administration']}"
+							expanded="false">
+							
+							<p:menuitem id="createUserSubmenu" 
+								value="#{getLabel['menu.administration.addUser']}" 
+								icon="far fa-user" 
+								action="#{menu.redirectTo('page.addUser')}"/>
+								
+							<p:menuitem id="usersSubmenu" 
+								value="#{getLabel['menu.administration.users']}" 
+								icon="fas fa-users" 
+								action="#{menu.redirectTo('page.users')}"/>
+								
+						</p:submenu>
+	
+				    </p:panelMenu>
+				    
+				</h:form>
+			</ui:fragment>
+			
+		</ui:composition>
+		
+	</body>
+	
+</html>

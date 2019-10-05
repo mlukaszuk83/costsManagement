@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" 
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:p="http://primefaces.org/ui">
+	
+	<h:body>
+		<ui:composition template="/resources/layouts/commonLayout.xhtml">
+		
+			<ui:define name="title">#{getLabel['addUser.title']}</ui:define>
+			
+			<ui:define name="content">  
+			
+				<ui:fragment rendered="#{addUser.initialized}">
+				
+					<h:form id="addUserForm">
+					
+						<p:fieldset id="addUserFieldset"
+							legend="#{getLabel['addUser.fieldset.title']}"
+							style="width:auto">
+					
+							<h:panelGrid id="addUserGrid"
+								columns="2">
+								
+								<p:outputLabel id="userNameLabel" 
+									for="userName"
+									value="#{getLabel['user.name']}"/>
+								<p:inputText id="userName"
+									value="#{addUser.user.name}"
+									required="true"
+									requiredMessage="#{getLabel['user.name._requiredMessage']}"/>
+									
+									
+								<p:outputLabel id="userSurnameLabel" 
+									for="userSurname"
+									value="#{getLabel['user.surname']}"/>
+								<p:inputText id="userSurname"
+									value="#{addUser.user.surname}"
+									required="true"
+									requiredMessage="#{getLabel['user.surname._requiredMessage']}"/>
+									
+									
+								<p:outputLabel id="userLoginLabel" 
+									for="userLogin"
+									value="#{getLabel['user.login']}"/>
+								<p:inputText id="userLogin"
+									value="#{addUser.user.login}"
+									required="true"
+									requiredMessage="#{getLabel['user.login._requiredMessage']}"/>
+									
+									
+								<p:outputLabel id="userEmailLabel" 
+									for="userEmail"
+									value="#{getLabel['user.email']}"/>
+								<p:inputText id="userEmail"
+									value="#{addUser.user.email}"
+									required="true"
+									requiredMessage="#{getLabel['user.email._requiredMessage']}"/>
+									
+									
+								<p:outputLabel id="userPasswordLabel" 
+									for="userPassword"
+									value="#{getLabel['user.password']}"/>
+								<p:password id="userPassword"
+									value="#{addUser.user.passwordInput}"
+									match="userPasswordValidation"
+									required="true"
+									requiredMessage="#{getLabel['user.password._requiredMessage']}"
+									validatorMessage="#{getLabel['user.password._validatorMessage']}"/>
+									
+									
+								<p:outputLabel id="userPasswordValidationLabel" 
+									for="userPasswordValidation"
+									value="#{getLabel['user.password.repeat']}"/>
+								<p:password id="userPasswordValidation"
+									value="#{addUser.user.passwordInput}"
+									required="true"
+									requiredMessage="#{getLabel['user.password._requiredMessage']}"/>
+								
+								
+								<p:outputLabel />
+								<p:outputLabel style="display:inline-block; height:15px"/>
+									
+								
+								<p:outputLabel />
+								<p:commandButton id="addUserButton"
+									value="#{getLabel['label.save']}"
+									action="#{addUser.save}"
+									update="addUserGrid"
+									style="width:auto; float:right"/>
+							
+							</h:panelGrid>
+						
+						</p:fieldset>
+					
+					</h:form>
+				
+				</ui:fragment>
+			
+				<ui:fragment rendered="#{not addUser.initialized}">
+				  	<p:outputLabel value="Bean niezainicjowany"/>
+				</ui:fragment>
+				
+			</ui:define>
+			
+		</ui:composition>
+	</h:body>
+</html>
