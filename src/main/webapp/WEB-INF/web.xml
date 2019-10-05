@@ -169,6 +169,11 @@
 	</context-param>
 	
 	<context-param>
+		<param-name>page.userRoles</param-name>
+		<param-value>/views/admin/userRoles.xhtml</param-value>
+	</context-param>
+	
+	<context-param>
 		<param-name>page.login</param-name>
 		<param-value>/views/basic/login.xhtml</param-value>
 	</context-param>

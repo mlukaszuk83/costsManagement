@@ -100,7 +100,12 @@ public class UserBusiness extends BaseBusiness<Long, User, IUserDao> implements 
 	}
 	
 	@Override
-	public List<User> fetchUsers(UserQuery query, UserContext userContext) {
-		return dao.fetchUsers(query, userContext);
+	public List<User> fetch(UserQuery query, UserContext userContext) {
+		return dao.fetch(query, userContext);
+	}
+
+	@Override
+	public List<User> fetchAll(UserContext userContext) {
+		return dao.fetchAll(userContext);
 	}
 }

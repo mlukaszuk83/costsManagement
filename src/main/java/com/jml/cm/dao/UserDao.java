@@ -52,7 +52,7 @@ public class UserDao extends BaseDao<Long, User> implements IUserDao {
 	}
 	
 	@Override
-	public List<User> fetchUsers(UserQuery query, UserContext userContext) {
+	public List<User> fetch(UserQuery query, UserContext userContext) {
 		
 		CriteriaBuilder cb = getCriteriaBuilder();
 		CriteriaQuery<User> criteriaQuery = getRootCriteria(cb);
@@ -68,6 +68,16 @@ public class UserDao extends BaseDao<Long, User> implements IUserDao {
 	        
 	        criteriaQuery.where(whereClause);
         }
+        
+        return createQuery(criteriaQuery)
+        		.getResultList();
+	}
+
+	@Override
+	public List<User> fetchAll(UserContext userContext) {
+		
+		CriteriaBuilder cb = getCriteriaBuilder();
+		CriteriaQuery<User> criteriaQuery = getRootCriteria(cb);
         
         return createQuery(criteriaQuery)
         		.getResultList();

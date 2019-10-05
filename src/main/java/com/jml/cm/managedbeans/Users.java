@@ -39,7 +39,7 @@ public class Users extends BaseSessionBean {
 		
 		if (list == null)
 		{
-			list = iUserBusiness.fetchUsers(query, getUserContext());
+			list = iUserBusiness.fetch(query, getUserContext());
 		}
 		return list;
 	}

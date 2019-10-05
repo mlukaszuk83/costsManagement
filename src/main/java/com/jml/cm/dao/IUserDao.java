@@ -20,5 +20,13 @@ public interface IUserDao extends IBaseDao<Long, User> {
 	 * @param userContext
 	 * @return
 	 */
-	List<User> fetchUsers(UserQuery query, UserContext userContext);
+	List<User> fetch(UserQuery query, UserContext userContext);
+	
+	/**
+	 * Gets all users.
+	 * 
+	 * @param userContext
+	 * @return
+	 */
+	List<User> fetchAll(UserContext userContext);
 }

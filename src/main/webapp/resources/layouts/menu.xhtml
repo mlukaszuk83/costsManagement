@@ -12,7 +12,9 @@
 	<body>
 
 		<ui:composition>
+			
 			<ui:fragment rendered="#{menu.initialized}">
+				
 				<h:form id="menuForm">
 
 				    <p:panelMenu id="menu">
@@ -31,11 +33,17 @@
 								icon="fas fa-users" 
 								action="#{menu.redirectTo('page.users')}"/>
 								
+							<p:menuitem id="userRolesSubmenu" 
+								value="#{getLabel['menu.administration.userRoles']}" 
+								icon="fas fa-users" 
+								action="#{menu.redirectTo('page.userRoles')}"/>
+								
 						</p:submenu>
 	
 				    </p:panelMenu>
 				    
 				</h:form>
+				
 			</ui:fragment>
 			
 		</ui:composition>

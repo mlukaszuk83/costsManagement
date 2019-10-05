@@ -34,7 +34,7 @@ public interface IUserBusiness extends IBaseBusiness<Long, User, IUserDao> {
 	User authenticateUser(String login, String password) throws IncorrectLoginException;
 	
 	/**
-	 * Saves user and logs and throws errors
+	 * Saves user and logs and throws errors.
 	 * 
 	 * @param user
 	 * @param context
@@ -43,11 +43,19 @@ public interface IUserBusiness extends IBaseBusiness<Long, User, IUserDao> {
 	void save(User user, UserContext context) throws Exception;
 	
 	/**
-	 * Gets users for given query
+	 * Gets users for given query.
 	 * 
 	 * @param query
 	 * @param userContext
 	 * @return
 	 */
-	List<User> fetchUsers(UserQuery query, UserContext userContext);
+	List<User> fetch(UserQuery query, UserContext userContext);
+	
+	/**
+	 * Gets all users.
+	 * 
+	 * @param userContext
+	 * @return
+	 */
+	List<User> fetchAll(UserContext userContext);
 }

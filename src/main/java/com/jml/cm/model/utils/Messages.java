@@ -18,10 +18,10 @@ public class Messages extends BaseModel<Long> {
 	@Column(name = "country")
 	private String country;
 	
-	@Column(name = "key")
+	@Column(name = "keyProperty")
 	private String key;
 	
-	@Column(name = "value")
+	@Column(name = "valueProperty")
 	private String value;
 	
 	

@@ -8,6 +8,7 @@
 	xmlns:f="http://java.sun.com/jsf/core">
 	
 	<h:body>
+	
 		<ui:composition template="/resources/layouts/commonLayout.xhtml">
 		
 			<ui:define name="title">#{getLabel['users.title']}</ui:define>
@@ -38,27 +39,27 @@
 							</p:panelGrid>
 							
 							<div style="text-align:right">
-							<h:panelGrid id="criteriaActionsGrid"
-								columns="2"
-								layout="grid" 
-								columnClasses="ui-grid-col-6, ui-grid-col-6"
-		                    	styleClass="ui-panelgrid-blank" 
-		                    	style="border:0px none; background-color:transparent; float:right">
-		                    	
-								<p:commandButton id="usersSearch"
-									value="#{getLabel['label.search']}"
-									action="#{users.search}"
-									update="usersTable"
-									style="width:auto;"/>
+								<h:panelGrid id="criteriaActionsGrid"
+									columns="2"
+									layout="grid" 
+									columnClasses="ui-grid-col-6, ui-grid-col-6"
+			                    	styleClass="ui-panelgrid-blank" 
+			                    	style="border:0px none; background-color:transparent; float:right">
+			                    	
+									<p:commandButton id="usersSearch"
+										value="#{getLabel['label.search']}"
+										action="#{users.search}"
+										update="usersTable"
+										style="width:auto;"/>
+										
+									<p:commandButton id="usersClear"
+										value="#{getLabel['label.clear']}"
+										action="#{users.clear}"
+										update="usersTable 
+											usersCriteriaGrid"
+										style="width:auto"/>
 									
-								<p:commandButton id="usersClear"
-									value="#{getLabel['label.clear']}"
-									action="#{users.clear}"
-									update="usersTable 
-										usersCriteriaGrid"
-									style="width:auto"/>
-								
-							</h:panelGrid>
+								</h:panelGrid>
 							</div>
 							
 							<p:tooltip id="keywordInputTooltip" 
