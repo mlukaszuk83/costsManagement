@@ -17,104 +17,112 @@
 			
 				<ui:fragment rendered="#{users.initialized}">
 				
-					<h:form id="usersForm">
+					<p:fieldset id="usersFieldset"
+						legend="#{getLabel['menu.administration.users']}">
 					
-						<p:fieldset id="usersCriteriaFieldset"
-							legend="#{getLabel['label.filter._plural']}"
-							toggleable="true">
-							
-							<p:panelGrid id="usersCriteriaGrid"
-								columns="2"
-								layout="grid" 
-								columnClasses="topMargin6AlignRight ui-grid-col-4, inputsColumn ui-grid-col-8"
-		                    	styleClass="ui-panelgrid-blank" 
-		                    	style="border:0px none; background-color:transparent; width:35%">
-		                    	
-		                    	<p:outputLabel value="#{getLabel['label.keyword']}"/>
-		                    	<p:inputText id="keywordInput" 
-		                    		value="#{users.query.keyword}"
-		                    		autocomplete="off"/>
-							
-							
-							</p:panelGrid>
-							
-							<div style="text-align:right">
-								<h:panelGrid id="criteriaActionsGrid"
+						<h:form id="usersForm">
+						
+							<p:fieldset id="usersCriteriaFieldset"
+								legend="#{getLabel['label.filter._plural']}"
+								toggleable="true"
+								styleClass="fieldsetWithoutLegendBorder">
+								
+								<p:panelGrid id="usersCriteriaGrid"
 									columns="2"
 									layout="grid" 
-									columnClasses="ui-grid-col-6, ui-grid-col-6"
+									columnClasses="topMargin6AlignRight ui-grid-col-4, inputsColumn ui-grid-col-8"
 			                    	styleClass="ui-panelgrid-blank" 
-			                    	style="border:0px none; background-color:transparent; float:right">
+			                    	style="border:0px none; background-color:transparent; width:35%">
 			                    	
-									<p:commandButton id="usersSearch"
-										value="#{getLabel['label.search']}"
-										action="#{users.search}"
-										update="usersTable"
-										style="width:auto;"/>
+			                    	<p:outputLabel value="#{getLabel['label.keyword']}"/>
+			                    	<p:inputText id="keywordInput" 
+			                    		value="#{users.query.keyword}"
+			                    		autocomplete="off"/>
+								
+								
+								</p:panelGrid>
+								
+								<div style="text-align:right">
+									<h:panelGrid id="criteriaActionsGrid"
+										columns="2"
+										layout="grid" 
+										columnClasses="ui-grid-col-6, ui-grid-col-6"
+				                    	styleClass="ui-panelgrid-blank" 
+				                    	style="border:0px none; background-color:transparent; float:right">
+				                    	
+										<p:commandButton id="usersSearch"
+											value="#{getLabel['label.search']}"
+											action="#{users.search}"
+											update="usersTable"
+											style="width:auto;"/>
+											
+										<p:commandButton id="usersClear"
+											value="#{getLabel['label.clear']}"
+											action="#{users.clear}"
+											update="usersTable 
+												usersCriteriaGrid"
+											style="width:auto"/>
 										
-									<p:commandButton id="usersClear"
-										value="#{getLabel['label.clear']}"
-										action="#{users.clear}"
-										update="usersTable 
-											usersCriteriaGrid"
-										style="width:auto"/>
-									
-								</h:panelGrid>
-							</div>
+									</h:panelGrid>
+								</div>
+								
+								<p:tooltip id="keywordInputTooltip" 
+									for="keywordInput" 
+									value="#{getLabel['users.keyword.tooltip']}"/>
 							
-							<p:tooltip id="keywordInputTooltip" 
-								for="keywordInput" 
-								value="#{getLabel['users.keyword.tooltip']}"/>
+							</p:fieldset>
+							
+							
+							<p:dataTable id="usersTable"
+								value="#{users.list}"
+								var="user"
+								styleClass="marginTop10"
+								reflow="true"
+								paginator="true"
+								paginatorPosition="bottom"
+								paginatorTemplate="#{getLabel['table.paginator.template']}"
+								currentPageReportTemplate="#{getLabel['table.paginator.currentPage.template']}"
+								rows="10"
+								rowsPerPageTemplate="#{getLabel['table.paginator.rows.5_50']}">
+								
+	
+								<p:column headerText="#{getLabel['user.login']}"
+									sortBy="#{user.login}">
+									<h:outputText value="#{user.login}"/>
+								</p:column>
+								
+								<p:column headerText="#{getLabel['user.name']}"
+									sortBy="#{user.name}">
+									<h:outputText value="#{user.name}"/>
+								</p:column>
+								
+								<p:column headerText="#{getLabel['user.surname']}"
+									sortBy="#{user.surname}">
+									<h:outputText value="#{user.surname}"/>
+								</p:column>
+								
+								<p:column headerText="#{getLabel['user.email']}"
+									sortBy="#{user.email}">
+									<h:outputText value="#{user.email}"/>
+								</p:column>
+								
+								<p:column headerText="#{getLabel['user.createdOn']}"
+									sortBy="#{user.createdOn}">
+									<h:outputText value="#{user.createdOn}">
+										<f:convertDateTime type="localDateTime" dateStyle="short"/>
+									</h:outputText>
+								</p:column>
+								
+								<p:column headerText="#{getLabel['user.createdBy']}"
+									sortBy="#{user.createdBy.fullName}">
+									<h:outputText value="#{user.createdBy.fullName}"/>
+								</p:column>
+							
+							</p:dataTable>
 						
-						</p:fieldset>
-						
-						
-						<p:dataTable id="usersTable"
-							value="#{users.list}"
-							var="user"
-							styleClass="marginTop10"
-							reflow="true"
-							paginator="true"
-							paginatorPosition="bottom"
-							paginatorTemplate="#{getLabel['table.paginator.template']}"
-							currentPageReportTemplate="#{getLabel['table.paginator.currentPage.template']}"
-							rows="10"
-							rowsPerPageTemplate="#{getLabel['table.paginator.rows.5_50']}">
-							
-							<f:facet name="header">
-								<h:outputText value="#{getLabel['menu.administration.users']}"/>
-							</f:facet>
-							
-							<p:column headerText="#{getLabel['user.login']}"
-								sortBy="#{user.login}">
-								<h:outputText value="#{user.login}"/>
-							</p:column>
-							
-							<p:column headerText="#{getLabel['user.name']}"
-								sortBy="#{user.name}">
-								<h:outputText value="#{user.name}"/>
-							</p:column>
-							
-							<p:column headerText="#{getLabel['user.surname']}"
-								sortBy="#{user.surname}">
-								<h:outputText value="#{user.surname}"/>
-							</p:column>
-							
-							<p:column headerText="#{getLabel['user.email']}"
-								sortBy="#{user.email}">
-								<h:outputText value="#{user.email}"/>
-							</p:column>
-							
-							<p:column headerText="#{getLabel['user.createdOn']}"
-								sortBy="#{user.createdOn}">
-								<h:outputText value="#{user.createdOn}">
-									<f:convertDateTime type="localDateTime" dateStyle="short"/>
-								</h:outputText>
-							</p:column>
-						
-						</p:dataTable>
+						</h:form>
 					
-					</h:form>
+					</p:fieldset>
 					
 				</ui:fragment>
 				

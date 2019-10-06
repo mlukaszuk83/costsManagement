@@ -87,4 +87,21 @@ public class UserRoles extends BaseSessionBean {
 	public UserRoleQuery getQuery() {
 		return query;
 	}
+	
+	public void search() {
+		list = null;
+	}
+	
+	public void clear() {
+		query.clearFilters();
+		search();
+	}
+	
+	public void onEdit(UserRole ur) {
+		selectedUserRole = ur;
+	}
+	
+	public void delete(UserRole ur) {
+		//TODO
+	}
 }

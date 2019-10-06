@@ -17,85 +17,177 @@
 			
 				<ui:fragment rendered="#{userRoles.initialized}">
 				
-					<h:form id="userRolesForm">
+					<p:fieldset id="userRolesFieldset"
+						legend="#{getLabel['menu.administration.userRoles']}">
 					
-						<p:fieldset id="userRolesFieldset"
-							legend="#{getLabel['label.filter._plural']}"
-							toggleable="true">
-							
-							<p:panelGrid id="userRolesCriteriaGrid"
-								columns="2"
-								layout="grid" 
-								columnClasses="topMargin6AlignRight ui-grid-col-4, inputsColumn ui-grid-col-8"
-		                    	styleClass="ui-panelgrid-blank" 
-		                    	style="border:0px none; background-color:transparent;">
-		                    	
-		                    	<p:outputLabel value="#{getLabel['user.name']}"/>
-		                    	<p:inputText id="userNameInput" 
-		                    		value="#{userRoles.query.userName}"
-		                    		autocomplete="off"/>
-		                    		
-		                    	<p:outputLabel value="#{getLabel['user.surname']}"/>
-		                    	<p:inputText id="userSurnameInput" 
-		                    		value="#{userRoles.query.userSurname}"
-		                    		autocomplete="off"/>
-		                    		
-		                    	<p:outputLabel value="#{getLabel['role._long]']}"/>
-		                    	<p:selectManyMenu id="rolesSMM" 
-		                    		value="#{userRoles.query.roles}"
-		                    		converter="#{modelConverter}">
-		                    		<f:selectItems var="role" value="#{userRoles.roles}" itemLabel="{role.code.label}" itemValue="#{role}"/>
-		                    	</p:selectManyMenu>
-							
-							
-							</p:panelGrid>
-							
-							<div style="text-align:right">
-								<h:panelGrid id="criteriaActionsGrid"
-									columns="2"
+						<h:form id="userRolesForm">
+						
+							<p:fieldset id="userRolesCriteriaFieldset"
+								legend="#{getLabel['label.filter._plural']}"
+								toggleable="true"
+								styleClass="fieldsetWithoutLegendBorder">
+								
+								<p:panelGrid id="userRolesCriteriaGrid"
+									columns="4"
 									layout="grid" 
-									columnClasses="ui-grid-col-6, ui-grid-col-6"
+									columnClasses="topMargin6AlignRight ui-grid-col-1, inputsColumn ui-grid-col-2, 
+												   topMargin6AlignRight ui-grid-col-1, inputsColumn ui-grid-col-2"
 			                    	styleClass="ui-panelgrid-blank" 
-			                    	style="border:0px none; background-color:transparent; float:right">
+			                    	style="border:0px none; background-color:transparent;">
 			                    	
-									<p:commandButton id="userRolesSearch"
-										value="#{getLabel['label.search']}"
-										action="#{userRoles.search}"
-										update="userRolesTable"
-										style="width:auto;"/>
+			                    	<p:outputLabel value="#{getLabel['user.name']}"/>
+			                    	<p:inputText id="userNameInput" 
+			                    		value="#{userRoles.query.userName}"
+			                    		autocomplete="off"/>
+			                    	
+			                    	
+			                    	<p:outputLabel value="#{getLabel['role._long']}"/>
+			                    	<p:selectCheckboxMenu id="rolesSCM" 
+			                    		value="#{userRoles.query.roles}"
+			                    		emptyLabel="#{getLabel['label.all']}"
+			                    		updateLabel="true"
+			                    		converter="#{model}">
+			                    		
+			                    		<f:selectItems var="role" 
+			                    			value="#{userRoles.roles}" 
+			                    			itemLabel="#{role.code.label}" 
+			                    			itemValue="#{role}"/>
+			                    			
+			                    	</p:selectCheckboxMenu>
+			                    	
+			                    		
+			                    	<p:outputLabel value="#{getLabel['user.surname']}"/>
+			                    	<p:inputText id="userSurnameInput" 
+			                    		value="#{userRoles.query.userSurname}"
+			                    		autocomplete="off"/>
+	
+								
+								</p:panelGrid>
+								
+								<div style="text-align:right">
+									<h:panelGrid id="criteriaActionsGrid"
+										columns="2"
+										layout="grid" 
+										columnClasses="ui-grid-col-6, ui-grid-col-6"
+				                    	styleClass="ui-panelgrid-blank" 
+				                    	style="border:0px none; background-color:transparent; float:right">
+				                    	
+										<p:commandButton id="userRolesSearch"
+											value="#{getLabel['label.search']}"
+											action="#{userRoles.search}"
+											update="userRolesTable"
+											style="width:auto;"/>
+											
+										<p:commandButton id="userRolesClear"
+											value="#{getLabel['label.clear']}"
+											action="#{userRoles.clear}"
+											update="userRolesTable 
+												userRolesCriteriaGrid"
+											style="width:auto"/>
 										
-									<p:commandButton id="usersClear"
-										value="#{getLabel['label.clear']}"
-										action="#{userRoles.clear}"
-										update="userRolesTable 
-											usersCriteriaGrid"
-										style="width:auto"/>
+									</h:panelGrid>
+								</div>
+								
+							</p:fieldset>
+							
+							<p:dataTable id="userRolesTable"
+								value="#{userRoles.list}"
+								var="userRole"
+								styleClass="marginTop10"
+								reflow="true"
+								paginator="true"
+								paginatorPosition="bottom"
+								paginatorTemplate="#{getLabel['table.paginator.template']}"
+								currentPageReportTemplate="#{getLabel['table.paginator.currentPage.template']}"
+								rows="10"
+								rowsPerPageTemplate="#{getLabel['table.paginator.rows.5_50']}"
+								emptyMessage="#{getLabel['label.lack.ofRecords']}">
+								
+								
+								<p:column headerText="#{getLabel['user.name']}"
+									sortBy="#{userRole.user.name}">
+									<h:outputText value="#{userRole.user.name}"/>
+								</p:column>
+								
+								<p:column headerText="#{getLabel['user.surname']}"
+									sortBy="#{userRole.user.surname}">
+									<h:outputText value="#{userRole.user.surname}"/>
+								</p:column>
+								
+								<p:column headerText="#{getLabel['role.code']}"
+									sortBy="#{userRole.role.code.label}">
+									<h:outputText value="#{userRole.role.code.label}"/>
+								</p:column>
+								
+								<p:column headerText="#{getLabel['role.description']}"
+									sortBy="#{userRole.role.code.description}">
+									<h:outputText value="#{userRole.role.code.description}"/>
+								</p:column>
+								
+								<p:column headerText="#{getLabel['userRole.createdOn']}"
+									sortBy="#{userRole.createdOn}">
+									<h:outputText value="#{userRole.createdOn}">
+										<f:convertDateTime type="localDateTime" dateStyle="short" />
+									</h:outputText>
+								</p:column>
+								
+								<p:column headerText="#{getLabel['userRole.createdBy']}"
+									sortBy="#{userRole.createdBy.fullName}">
+									<h:outputText value="#{userRole.createdBy.fullName}"/>
+								</p:column>
+								
+								<p:column headerText="#{getLabel['label.actions']}">
+								
+									<h:panelGrid id="userRolesActionsGrid" 
+										columns="2">
+										
+										<p:commandLink id="editUserRoleLink"
+							 				action="#{userRoles.onEdit(userRole)}">
+							 				<i class="fas fa-user-edi" style="color:black"/>
+							 			</p:commandLink>
+					 			
+					 					<p:commandLink id="deleteUserRoleLink"
+							 				action="#{userRoles.delete(userRole)}"
+							 				update="userRolesTable">
+							 				<i class="fas fa-user-times" style="color:black"/>
+							 				<p:confirm header="#{getLabel['userRole._delete._confirm']}" 
+							 					message="#{getLabel['label.delete.confirm']}" 
+							 					icon="fas fa-exclamation-triangle" />
+							 			</p:commandLink>
+							 			
+						 			</h:panelGrid>
+						 			
+						 			<p:tooltip id="editUserRoleLinkTooltip"
+										for="editUserRoleLink"
+										value="#{getLabel['userRole._edit._tooltip']}"/>
+										
+									<p:tooltip id="deleteUserRoleLinkTooltip"
+										for="deleteUserRoleLink"
+										value="#{getLabel['userRole._delete._tooltip']}"/>
 									
-								</h:panelGrid>
-							</div>
+								</p:column>
+								
+							</p:dataTable>
 							
-						</p:fieldset>
-						
-						<p:dataTable id="userRolesTable"
-							value="#{userRoles.list}"
-							var="userRole"
-							styleClass="marginTop10"
-							reflow="true"
-							paginator="true"
-							paginatorPosition="bottom"
-							paginatorTemplate="#{getLabel['table.paginator.template']}"
-							currentPageReportTemplate="#{getLabel['table.paginator.currentPage.template']}"
-							rows="10"
-							rowsPerPageTemplate="#{getLabel['table.paginator.rows.5_50']}">
+							<p:confirmDialog global="true" 
+								showEffect="fade" 
+								hideEffect="fade">
+						        
+						        <p:commandButton value="#{getLabel['label.yes']}" 
+						        	type="button" 
+						        	styleClass="ui-confirmdialog-yes" 
+						        	icon="pi pi-check" />
+						        
+						        <p:commandButton value="#{getLabel['label.no']}" 
+						        	type="button" 
+						        	styleClass="ui-confirmdialog-no" 
+						        	icon="pi pi-times" />
+						        	
+						    </p:confirmDialog>
 							
-							<f:facet name="header">
-								<h:outputText value="#{getLabel['menu.administration.userRoles']}"/>
-							</f:facet>
-							
-							
-						</p:dataTable>
-						
-					</h:form>
+						</h:form>
+					
+					</p:fieldset>
 					
 				</ui:fragment>
 				

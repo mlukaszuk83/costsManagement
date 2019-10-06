@@ -9,6 +9,8 @@ import javax.persistence.ManyToOne;
 import javax.persistence.Table;
 import javax.persistence.Transient;
 
+import org.hibernate.annotations.Formula;
+
 import com.jml.cm.base.BaseModel;
 
 @Entity
@@ -44,6 +46,9 @@ public class User extends BaseModel<Long> {
 
 	@Transient
 	private String passwordInput;
+	
+	@Formula("concat(name, ' ', surname)")
+	private String fullName;
 	
 	
 	public User() {}
@@ -123,5 +128,14 @@ public class User extends BaseModel<Long> {
 
 	public void setPasswordInput(String passwordInput) {
 		this.passwordInput = passwordInput;
+	}
+
+	@Transient
+	public String getFullName() {
+		return fullName;
+	}
+
+	public void setFullName(String fullName) {
+		this.fullName = fullName;
 	}
 }

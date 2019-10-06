@@ -2,6 +2,8 @@ package com.jml.cm.model.authentication;
 
 import javax.persistence.Column;
 import javax.persistence.Entity;
+import javax.persistence.EnumType;
+import javax.persistence.Enumerated;
 import javax.persistence.Table;
 
 import com.jml.cm.base.BaseModel;
@@ -13,7 +15,8 @@ public class Role extends BaseModel<Long> {
 
 	private static final long serialVersionUID = -1493162609548664054L;
 
-	@Column(name = "code", columnDefinition = "enum")
+	@Enumerated(EnumType.STRING)
+	@Column(name = "code")
 	private RoleCode code;
 	
 	

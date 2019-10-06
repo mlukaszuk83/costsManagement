@@ -78,6 +78,7 @@ public class UserDao extends BaseDao<Long, User> implements IUserDao {
 		
 		CriteriaBuilder cb = getCriteriaBuilder();
 		CriteriaQuery<User> criteriaQuery = getRootCriteria(cb);
+		getRoot(criteriaQuery);
         
         return createQuery(criteriaQuery)
         		.getResultList();

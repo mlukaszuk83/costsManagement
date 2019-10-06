@@ -25,6 +25,7 @@ public class RoleDao extends BaseDao<Long, Role> implements IRoleDao {
 		
 		CriteriaBuilder cb = getCriteriaBuilder();
 		CriteriaQuery<Role> criteriaQuery = getRootCriteria(cb);
+		getRoot(criteriaQuery);
         
         return createQuery(criteriaQuery)
         		.getResultList();
