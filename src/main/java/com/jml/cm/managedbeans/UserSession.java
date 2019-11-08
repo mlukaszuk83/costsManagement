@@ -91,7 +91,7 @@ public class UserSession extends BaseBean {
 	}
 	
 	public void reloadLabels() {
-		Messages.reload();
+		Messages.reloadLabels();
 	}
 	
 	private void redirect(String page) {

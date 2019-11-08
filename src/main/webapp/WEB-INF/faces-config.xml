@@ -24,8 +24,13 @@
 	    </view-handler>
 		
 	   	<resource-bundle>
-			<base-name>com.jml.cm.configuration.DBResourceBundle</base-name>
+			<base-name>com.jml.cm.configuration.MessagesResourceBundle</base-name>
 			<var>getLabel</var>
+	   	</resource-bundle>
+	   	
+	   	<resource-bundle>
+			<base-name>com.jml.cm.configuration.SystemPropertiesResourceBundle</base-name>
+			<var>getSystemProperty</var>
 	   	</resource-bundle>
 	   	
 	   	<locale-config>

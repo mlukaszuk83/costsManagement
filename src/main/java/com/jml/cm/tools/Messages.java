@@ -6,13 +6,14 @@ import java.util.ResourceBundle;
 import javax.inject.Singleton;
 
 import com.jml.cm.base.JmlLogger;
-import com.jml.cm.configuration.DBResourceBundle;
+import com.jml.cm.configuration.MessagesResourceBundle;
+import com.jml.cm.configuration.SystemPropertiesResourceBundle;
 
 @Singleton
 public class Messages extends JmlLogger {
 
 	private static Messages instance;
-	private static ResourceBundle messages;
+	private static ResourceBundle messages, systemProperties;
 	private static Locale locale;
 	
 	
@@ -36,7 +37,8 @@ public class Messages extends JmlLogger {
 		
 		try
 		{
-			messages = ResourceBundle.getBundle("messages", locale, DBResourceBundle.DB_CONTROL);
+			messages = ResourceBundle.getBundle("messages", locale, MessagesResourceBundle.DB_CONTROL);
+			systemProperties = ResourceBundle.getBundle("systemProperties", locale, SystemPropertiesResourceBundle.DB_CONTROL);
 		}
 		catch (Exception e) 
 		{
@@ -56,7 +58,23 @@ public class Messages extends JmlLogger {
 		}
 	}
 	
-	public static void reload() {
-		((DBResourceBundle) messages).reload();
+	public static String getSystemProperty(String key) {
+		
+		try
+		{
+			return systemProperties.getString(key);
+		}
+		catch (Exception ex)
+		{
+			return key;
+		}
+	}
+	
+	public static void reloadLabels() {
+		((MessagesResourceBundle) messages).reload();
+	}
+	
+	public static void reloadSystemProperties() {
+		((SystemPropertiesResourceBundle) systemProperties).reload();
 	}
 }
