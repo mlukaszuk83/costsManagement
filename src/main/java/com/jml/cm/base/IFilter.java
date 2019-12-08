@@ -1,6 +1,8 @@
 package com.jml.cm.base;
 
-public interface IFilter {
+import java.io.Serializable;
+
+public interface IFilter extends Serializable {
 
 	void clearFilters();
 }

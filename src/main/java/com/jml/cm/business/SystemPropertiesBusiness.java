@@ -1,5 +1,6 @@
 package com.jml.cm.business;
 
+import java.util.Locale;
 import java.util.Properties;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -22,7 +23,7 @@ public class SystemPropertiesBusiness extends BaseBusiness<Long, SystemPropertie
 	}
 
 	@Override
-	public Properties fetchAll() {
+	public Properties fetchAllFor(Locale locale) {
 		return dao.fetchAll();
 	}
 }

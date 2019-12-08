@@ -23,7 +23,7 @@ public class MessagesBusiness extends BaseBusiness<Long, Messages, IMessagesDao>
 	}
 
 	@Override
-	public Properties getResourceBundlePropertiesFor(Locale locale) {
-		return dao.getResourceBundlePropertiesFor(locale);
+	public Properties fetchAllFor(Locale locale) {
+		return dao.fetchAllFor(locale);
 	}
 }

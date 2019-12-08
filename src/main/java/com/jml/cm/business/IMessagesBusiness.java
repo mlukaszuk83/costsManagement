@@ -7,12 +7,12 @@ import com.jml.cm.base.IBaseBusiness;
 import com.jml.cm.dao.IMessagesDao;
 import com.jml.cm.model.utils.Messages;
 
-public interface IMessagesBusiness extends IBaseBusiness<Long, Messages, IMessagesDao> {
+public interface IMessagesBusiness extends IBaseBusiness<Long, Messages, IMessagesDao>, IResources {
 
 	/**
 	 * Fetches properties (key -> value) for given Locale's language
 	 * @param locale
 	 * @return
 	 */
-	Properties getResourceBundlePropertiesFor(Locale locale);
+	Properties fetchAllFor(Locale locale);
 }

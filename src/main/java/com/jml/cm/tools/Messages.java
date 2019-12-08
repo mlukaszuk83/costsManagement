@@ -13,8 +13,8 @@ import com.jml.cm.configuration.SystemPropertiesResourceBundle;
 public class Messages extends JmlLogger {
 
 	private static Messages instance;
-	private static ResourceBundle messages, systemProperties;
-	private static Locale locale;
+	private ResourceBundle messages, systemProperties;
+	private Locale locale;
 	
 	
 	private Messages(Locale l) {
@@ -37,8 +37,8 @@ public class Messages extends JmlLogger {
 		
 		try
 		{
-			messages = ResourceBundle.getBundle("messages", locale, MessagesResourceBundle.DB_CONTROL);
-			systemProperties = ResourceBundle.getBundle("systemProperties", locale, SystemPropertiesResourceBundle.DB_CONTROL);
+			messages = new MessagesResourceBundle();
+			systemProperties = new SystemPropertiesResourceBundle();
 		}
 		catch (Exception e) 
 		{
@@ -50,7 +50,7 @@ public class Messages extends JmlLogger {
 		
 		try
 		{
-			return messages.getString(key);
+			return instance.getMessages().getString(key);
 		}
 		catch (Exception ex)
 		{
@@ -62,7 +62,7 @@ public class Messages extends JmlLogger {
 		
 		try
 		{
-			return systemProperties.getString(key);
+			return instance.getSystemProperties().getString(key);
 		}
 		catch (Exception ex)
 		{
@@ -71,10 +71,18 @@ public class Messages extends JmlLogger {
 	}
 	
 	public static void reloadLabels() {
-		((MessagesResourceBundle) messages).reload();
+		((MessagesResourceBundle) instance.getMessages()).reload();
 	}
 	
 	public static void reloadSystemProperties() {
-		((SystemPropertiesResourceBundle) systemProperties).reload();
+		((SystemPropertiesResourceBundle) instance.getSystemProperties()).reload();
+	}
+
+	private ResourceBundle getMessages() {
+		return messages;
+	}
+
+	private ResourceBundle getSystemProperties() {
+		return systemProperties;
 	}
 }

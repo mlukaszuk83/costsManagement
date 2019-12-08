@@ -13,5 +13,5 @@ public interface IMessagesDao extends IBaseDao<Long, Messages> {
 	 * @param locale
 	 * @return
 	 */
-	Properties getResourceBundlePropertiesFor(Locale locale);
+	Properties fetchAllFor(Locale locale);
 }

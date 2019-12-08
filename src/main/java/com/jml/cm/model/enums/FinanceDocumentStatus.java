@@ -11,7 +11,7 @@ public enum FinanceDocumentStatus implements ILabel {
 
 	@Override
 	public String getLabel() {
-		return Messages.getLabel("FinanceDocument.status." + this);
+		return Messages.getLabel("financeDocument.status." + this);
 	}
 	
 	public boolean in(FinanceDocumentStatus... enums) {

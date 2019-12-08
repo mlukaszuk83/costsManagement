@@ -12,12 +12,12 @@ public enum RoleCode implements ILabel, IDescription {
 	
 	@Override
 	public String getLabel() {
-		return Messages.getLabel("Role.code." + this);
+		return Messages.getLabel("role.code." + this);
 	}
 	
 	@Override
 	public String getDescription() {
-		return Messages.getLabel("Role.code." + this + MessagesFeature.DESC.getSymbol());
+		return Messages.getLabel("role.code." + this + MessagesFeature.DESC.getSymbol());
 	}
 
 	public boolean in(RoleCode... enums) {

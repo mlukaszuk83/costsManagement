@@ -11,7 +11,7 @@ public enum FinanceDocumentKind implements ILabel {
 
 	@Override
 	public String getLabel() {
-		return Messages.getLabel("FinanceDocument.kind." + this);
+		return Messages.getLabel("financeDocument.kind." + this);
 	}
 	
 	public boolean in(FinanceDocumentKind... enums) {

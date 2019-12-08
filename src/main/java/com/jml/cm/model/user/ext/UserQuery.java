@@ -4,6 +4,8 @@ import com.jml.cm.base.IFilter;
 
 public class UserQuery implements IFilter {
 
+	private static final long serialVersionUID = 2032055939451589001L;
+	
 	private String keyword;
 
 	

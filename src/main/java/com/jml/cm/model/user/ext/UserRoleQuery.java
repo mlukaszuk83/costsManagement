@@ -7,6 +7,8 @@ import com.jml.cm.model.authentication.Role;
 
 public class UserRoleQuery implements IFilter {
 
+	private static final long serialVersionUID = -6887932992874925299L;
+	
 	private String userName;
 	private String userSurname;
 	

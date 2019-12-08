@@ -1,38 +1,19 @@
 package com.jml.cm.configuration;
 
-import java.io.IOException;
-import java.util.Locale;
-import java.util.Properties;
 import java.util.ResourceBundle;
 
 import com.jml.cm.business.IMessagesBusiness;
+import com.jml.cm.business.IResources;
+import com.jml.cm.tools.PFTools;
 
 public class MessagesResourceBundle extends DBResourceBundle {
 
 	public MessagesResourceBundle() {
-        super("messages");
+		this(IMessagesBusiness.class);
+		setParent(ResourceBundle.getBundle("messages", PFTools.getLocale(), DB_CONTROL));
     }
 
-	public MessagesResourceBundle(Properties properties) {
-		this();
-        this.properties = properties;
-    }
-
-	public void reload() {
-		
-		IMessagesBusiness business = context.getBean(IMessagesBusiness.class);
-		properties = business.getResourceBundlePropertiesFor(getLocale());
-	}
-
-	protected static class DBControl extends Control {
-
-		@Override
-        public ResourceBundle newBundle(String baseName, Locale locale, String format, ClassLoader loader, boolean reload)
-                throws IllegalAccessException, InstantiationException, IOException
-        {
-			IMessagesBusiness business = context.getBean(IMessagesBusiness.class);
-            Properties properties = business.getResourceBundlePropertiesFor(locale);
-            return new MessagesResourceBundle(properties);
-        }
+	public MessagesResourceBundle(Class<? extends IResources> _class) {
+		this._class = _class;
     }
 }

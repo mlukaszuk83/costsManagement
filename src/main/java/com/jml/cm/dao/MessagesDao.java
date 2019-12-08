@@ -8,7 +8,6 @@ import javax.persistence.criteria.CriteriaBuilder;
 import javax.persistence.criteria.CriteriaQuery;
 import javax.persistence.criteria.Root;
 
-import org.apache.commons.lang3.StringUtils;
 import org.springframework.stereotype.Repository;
 
 import com.jml.cm.base.BaseDao;
@@ -24,12 +23,7 @@ public class MessagesDao extends BaseDao<Long, Messages> implements IMessagesDao
 	}
 
 	@Override
-	public Properties getResourceBundlePropertiesFor(Locale locale) {
-		
-		if (locale == null || StringUtils.isBlank(locale.getLanguage()) || StringUtils.isBlank(locale.getCountry()))
-		{
-			return null;
-		}
+	public Properties fetchAllFor(Locale locale) {
 
 		CriteriaBuilder cb = getCriteriaBuilder();
 		CriteriaQuery<Object[]> criteriaQuery = cb.createQuery(Object[].class);
@@ -41,9 +35,7 @@ public class MessagesDao extends BaseDao<Long, Messages> implements IMessagesDao
 		
 		Properties properties = new Properties();
 		List<Object[]> results = getSession().createQuery(criteriaQuery).getResultList();
-		results.forEach(array -> {
-			properties.put(array[0], array[1]);
-		});		
+		results.forEach(array -> properties.put(array[0], array[1]));		
 		
 		return properties;
 	}
