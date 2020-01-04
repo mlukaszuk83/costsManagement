@@ -13,6 +13,7 @@ public interface IUserRoleBusiness extends IBaseBusiness<Long, UserRole, IUserRo
 	/**
 	 * Gets all users roles for given query criteria.
 	 * 
+	 * @param query
 	 * @param userContext
 	 * @return
 	 */

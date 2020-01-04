@@ -159,10 +159,15 @@
 	</context-param>
 	
 	<context-param>
+		<param-name>page.login</param-name>
+		<param-value>/views/basic/login.xhtml</param-value>
+	</context-param>
+	
+	<context-param>
 		<param-name>page.addUser</param-name>
 		<param-value>/views/admin/addUser.xhtml</param-value>
 	</context-param>
-	
+
 	<context-param>
 		<param-name>page.users</param-name>
 		<param-value>/views/admin/users.xhtml</param-value>
@@ -174,9 +179,10 @@
 	</context-param>
 	
 	<context-param>
-		<param-name>page.login</param-name>
-		<param-value>/views/basic/login.xhtml</param-value>
+		<param-name>page.farmFinances</param-name>
+		<param-value>/views/farm/finances.xhtml</param-value>
 	</context-param>
+
 	
 	<welcome-file-list>
 	    <welcome-file>index.xhtml</welcome-file>

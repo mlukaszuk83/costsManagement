@@ -1,5 +1,7 @@
 package com.jml.cm.model.enums;
 
+import java.util.Set;
+
 import org.apache.commons.lang3.ArrayUtils;
 
 import com.jml.cm.base.ILabel;
@@ -9,8 +11,8 @@ public enum FinanceDocumentType implements ILabel {
 
 	SALE, SUBSIDY, PURCHASE, PAYCHECK, SERVICE, OTHER;
 	
-	public static final FinanceDocumentType[] POSSIBLE_INCOME_TYPES = {SALE, SUBSIDY, SERVICE, OTHER};
-	public static final FinanceDocumentType[] POSSIBLE_COST_TYPES = {PURCHASE, PAYCHECK, SERVICE, OTHER};
+	public static final Set<FinanceDocumentType> POSSIBLE_INCOME_TYPES = Set.of(SALE, SUBSIDY, SERVICE, OTHER);
+	public static final Set<FinanceDocumentType> POSSIBLE_COST_TYPES = Set.of(PURCHASE, PAYCHECK, SERVICE, OTHER);
 
 	@Override
 	public String getLabel() {

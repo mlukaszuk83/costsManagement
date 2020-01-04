@@ -8,6 +8,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 
 import com.jml.cm.base.BaseSessionBean;
+import com.jml.cm.base.IQueryBean;
 import com.jml.cm.business.IRoleBusiness;
 import com.jml.cm.business.IUserBusiness;
 import com.jml.cm.business.IUserRoleBusiness;
@@ -18,7 +19,7 @@ import com.jml.cm.model.user.ext.UserRoleQuery;
 
 @Named
 @Scope("view")
-public class UserRoles extends BaseSessionBean {
+public class UserRoles extends BaseSessionBean implements IQueryBean {
 
 	private static final long serialVersionUID = 8632199179908669127L;
 	
@@ -84,14 +85,17 @@ public class UserRoles extends BaseSessionBean {
 		this.selectedUserRole = selectedUserRole;
 	}
 
+	@Override
 	public UserRoleQuery getQuery() {
 		return query;
 	}
 	
+	@Override
 	public void search() {
 		list = null;
 	}
 	
+	@Override
 	public void clear() {
 		query.clearFilters();
 		search();

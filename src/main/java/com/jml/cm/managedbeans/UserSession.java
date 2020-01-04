@@ -1,7 +1,5 @@
 package com.jml.cm.managedbeans;
 
-import java.io.IOException;
-
 import javax.inject.Named;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -71,7 +69,7 @@ public class UserSession extends BaseBean {
 			userContext = new UserContext(user);
 			menu.setInitialized(true);
 			PFTools.addCallbackParam("notLoggedIn", false);
-			redirect("page.start");
+			redirectTo("page.start");
 		} 
 		catch (Exception e) 
 		{
@@ -84,25 +82,12 @@ public class UserSession extends BaseBean {
 	}
 	
 	public void onLogOut() {
-		
 		userContext = null;
 		menu.setInitialized(false);
-		redirect("page.default");
+		redirectTo("page.default");
 	}
 	
 	public void reloadLabels() {
 		Messages.reloadLabels();
-	}
-	
-	private void redirect(String page) {
-		
-		try 
-		{
-			PFTools.redirectTo(page);
-		} 
-		catch (IOException e) 
-		{
-			logError(e, "page: " + page);
-		}
 	}
 }

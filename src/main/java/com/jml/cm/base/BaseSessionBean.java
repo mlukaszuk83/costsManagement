@@ -1,9 +1,12 @@
 package com.jml.cm.base;
 
+import java.util.Locale;
+
 import org.springframework.beans.factory.annotation.Autowired;
 
 import com.jml.cm.managedbeans.UserSession;
 import com.jml.cm.model.authentication.UserContext;
+import com.jml.cm.tools.PFTools;
 
 public abstract class BaseSessionBean extends BaseBean {
 
@@ -14,5 +17,9 @@ public abstract class BaseSessionBean extends BaseBean {
 	
 	protected UserContext getUserContext() {
 		return userSession.getUserContext();
+	}
+	
+	public Locale getCurrentLocale() {
+		return PFTools.getLocale();
 	}
 }

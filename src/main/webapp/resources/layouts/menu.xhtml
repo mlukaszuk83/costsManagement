@@ -39,6 +39,17 @@
 								action="#{menu.redirectTo('page.userRoles')}"/>
 								
 						</p:submenu>
+						
+						<p:submenu id="farmMenu" 
+							label="#{getLabel['menu.farm']}"
+							expanded="false">
+							
+							<p:menuitem id="farmFinancesSubmenu" 
+								value="#{getLabel['menu.farm.finances']}" 
+								icon="far fa-dollar" 
+								action="#{menu.redirectTo('page.farmFinances')}"/>
+								
+						</p:submenu>
 	
 				    </p:panelMenu>
 				    
