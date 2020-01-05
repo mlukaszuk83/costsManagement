@@ -11,6 +11,8 @@ import org.primefaces.PrimeFaces;
 import org.primefaces.PrimeFaces.Ajax;
 
 public class PFTools {
+	
+	private PFTools() {}
 
 	public static FacesContext getCurrentFC() {
 		return FacesContext.getCurrentInstance();

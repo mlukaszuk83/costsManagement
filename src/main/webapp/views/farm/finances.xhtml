@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" 
 "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
-<html xmlns="http://www.w3.org/1999/xhtml"
+<html lang="#{farmFinances.currentLocale.language}"
+	xmlns="http://www.w3.org/1999/xhtml"
 	xmlns:h="http://java.sun.com/jsf/html"
 	xmlns:ui="http://java.sun.com/jsf/facelets"
 	xmlns:f="http://java.sun.com/jsf/core"
@@ -28,9 +29,11 @@
 								styleClass="fieldsetWithoutLegendBorder">
 								
 								<p:panelGrid id="farmFinancesCriteriaGrid"
-									columns="4"
+									columns="8"
 									layout="grid" 
 									columnClasses="topMargin6AlignRight ui-grid-col-1, inputsColumn ui-grid-col-2, 
+												   topMargin6AlignRight ui-grid-col-1, inputsColumn ui-grid-col-2,
+												   topMargin6AlignRight ui-grid-col-1, inputsColumn ui-grid-col-2,
 												   topMargin6AlignRight ui-grid-col-1, inputsColumn ui-grid-col-2"
 			                    	styleClass="ui-panelgrid-blank" 
 			                    	style="border:0px none; background-color:transparent;">
@@ -86,7 +89,7 @@
 			                    	</p:selectCheckboxMenu>
 			                    	
 			                    		
-			                    	<p:outputLabel value="#{getLabel['financeDocument.systemCurrencyNetUnitAmount']} #{getLabel['label.from']}"/>
+			                    	<p:outputLabel value="#{getLabel['financeDocument.systemCurrencyNetUnitAmount']} #{getLabel['label.from'].toLowerCase()}"/>
 			                    	<p:inputNumber id="financeDocumentSystemCurrencyNetUnitAmountFromInput" 
 			                    		value="#{farmFinances.query.netUnitAmountFrom}"
 			                    		autocomplete="off"
@@ -97,7 +100,7 @@
 			                    		symbol="#{getSystemProperty['currency']}"/>
 			                    		
 			                    		
-			                    	<p:outputLabel value="#{getLabel['financeDocument.systemCurrencyNetUnitAmount']} #{getLabel['label.to']}"/>
+			                    	<p:outputLabel value="#{getLabel['label.to']}"/>
 			                    	<p:inputNumber id="financeDocumentSystemCurrencyNetUnitAmountToInput" 
 			                    		value="#{farmFinances.query.netUnitAmountTo}"
 			                    		autocomplete="off"
@@ -108,7 +111,7 @@
 			                    		symbol="#{getSystemProperty['currency']}"/>
 			                    		
 			                    		
-			                    	<p:outputLabel value="#{getLabel['financeDocument.date']} #{getLabel['label.from']}"/>
+			                    	<p:outputLabel value="#{getLabel['financeDocument.date']} #{getLabel['label.from'].toLowerCase()}"/>
 			                    	<p:calendar id="financeDocumentDateFromCalendar"
 			                    		value="#{farmFinances.query.dateFrom}"
 			                    		locale="#{farmFinances.currentLocale}"
@@ -118,7 +121,7 @@
 			                    		autocomplete="off"/>
 			                    		
 			                    		
-			                    	<p:outputLabel value="#{getLabel['financeDocument.date']} #{getLabel['label.to']}"/>
+			                    	<p:outputLabel value="#{getLabel['label.to']}"/>
 			                    	<p:calendar id="financeDocumentDateToCalendar"
 			                    		value="#{farmFinances.query.dateTo}"
 			                    		locale="#{farmFinances.currentLocale}"
@@ -166,12 +169,74 @@
 								currentPageReportTemplate="#{getLabel['table.paginator.currentPage.template']}"
 								rows="10"
 								rowsPerPageTemplate="#{getLabel['table.paginator.rows.5_50']}"
-								emptyMessage="#{getLabel['label.lack.ofRecords']}">
+								emptyMessage="#{getLabel['label.lack.ofRecords']}"
+								stickyHeader="true">
 								
 								
 								<p:column headerText="#{getLabel['financeDocument.name']}"
 									sortBy="#{financeDocument.name}">
 									<h:outputText value="#{financeDocument.name}"/>
+								</p:column>
+								
+								<p:column headerText="#{getLabel['financeDocument.description']}"
+									sortBy="#{financeDocument.description}">
+									<h:outputText value="#{financeDocument.description}"/>
+								</p:column>
+								
+								<p:column headerText="#{getLabel['financeDocument.date']}"
+									sortBy="#{financeDocument.date}">
+									<h:outputText value="#{financeDocument.date}">
+										<f:convertDateTime type="localDate" dateStyle="short"/>
+									</h:outputText>
+								</p:column>
+								
+								<p:column headerText="#{getLabel['financeDocument.quantity']}"
+									sortBy="#{financeDocument.quantity}">
+									<h:outputText value="#{financeDocument.quantity}">
+										<f:convertNumber locale="#{farmFinances.currentLocale}"
+											type="number"/>
+									</h:outputText>
+								</p:column>
+								
+								<p:column headerText="#{getLabel['financeDocument.netUnitAmount']}"
+									sortBy="#{financeDocument.netUnitAmount}">
+									<h:outputText value="#{financeDocument.netUnitAmount}">
+										<f:convertNumber currencySymbol="#{financeDocument.currency}" 
+											locale="#{farmFinances.currentLocale}"
+											type="currency"/>
+									</h:outputText>
+								</p:column>
+								
+								<p:column headerText="#{getLabel['financeDocument.systemCurrencyNetUnitAmount']}"
+									sortBy="#{financeDocument.systemCurrencyNetUnitAmount}">
+									<h:outputText value="#{financeDocument.systemCurrencyNetUnitAmount}">
+										<f:convertNumber currencySymbol="#{getSystemProperty['currency']}" 
+											locale="#{farmFinances.currentLocale}"
+											type="currency"/>
+									</h:outputText>
+								</p:column>
+								
+								<p:column headerText="#{getLabel['financeDocument.vatPercent']}"
+									sortBy="#{financeDocument.vatPercent}">
+									<h:outputText value="#{financeDocument.vatPercent}">
+										<f:convertNumber locale="#{farmFinances.currentLocale}"
+											type="percent"/>
+									</h:outputText>
+								</p:column>
+								
+								<p:column headerText="#{getLabel['financeDocument.kind']}"
+									sortBy="#{financeDocument.kind.label}">
+									<h:outputText value="#{financeDocument.kind.label}"/>
+								</p:column>
+								
+								<p:column headerText="#{getLabel['financeDocument.status']}"
+									sortBy="#{financeDocument.status.label}">
+									<h:outputText value="#{financeDocument.status.label}"/>
+								</p:column>
+								
+								<p:column headerText="#{getLabel['financeDocument.type']}"
+									sortBy="#{financeDocument.type.label}">
+									<h:outputText value="#{financeDocument.type.label}"/>
 								</p:column>
 								
 							</p:dataTable>

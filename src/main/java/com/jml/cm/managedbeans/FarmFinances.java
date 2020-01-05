@@ -10,6 +10,9 @@ import org.springframework.context.annotation.Scope;
 import com.jml.cm.base.BaseSessionBean;
 import com.jml.cm.base.IQueryBean;
 import com.jml.cm.business.IFinanceDocumentBusiness;
+import com.jml.cm.model.enums.FinanceDocumentKind;
+import com.jml.cm.model.enums.FinanceDocumentStatus;
+import com.jml.cm.model.enums.FinanceDocumentType;
 import com.jml.cm.model.finance.FinanceDocument;
 import com.jml.cm.model.finance.ext.FinanceDocumentQuery;
 
@@ -61,5 +64,17 @@ public class FarmFinances extends BaseSessionBean implements IQueryBean {
 	public void clear() {
 		query.clearFilters();
 		search();
+	}
+	
+	public FinanceDocumentKind[] getKinds() {
+		return FinanceDocumentKind.values();
+	}
+	
+	public FinanceDocumentType[] getTypes() {
+		return FinanceDocumentType.values();
+	}
+	
+	public FinanceDocumentStatus[] getStatuses() {
+		return FinanceDocumentStatus.values();
 	}
 }

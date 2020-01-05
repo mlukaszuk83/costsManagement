@@ -2,7 +2,9 @@ package com.jml.cm.tools;
 
 public class StringTools {
 	
-	public enum MATCH_MODE {ANY, STARTS_WITH, ENDS_WITH};
+	private StringTools() {}
+	
+	public enum MATCH_MODE {ANY, STARTS_WITH, ENDS_WITH}
 
 	public static String prepareLikeExpression(String value, MATCH_MODE mode) {
 		

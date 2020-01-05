@@ -15,6 +15,7 @@ import com.jml.cm.model.authentication.User;
 import com.jml.cm.model.authentication.UserContext;
 import com.jml.cm.model.user.ext.UserQuery;
 import com.jml.cm.tools.StringTools;
+import com.jml.cm.tools.StringTools.MATCH_MODE;
 
 @Repository
 public class UserDao extends BaseDao<Long, User> implements IUserDao {
@@ -60,7 +61,7 @@ public class UserDao extends BaseDao<Long, User> implements IUserDao {
         
         if (StringUtils.isNotBlank(query.getKeyword()))
         {
-	        String keyword = StringTools.prepareLikeExpression(query.getKeyword(), StringTools.MATCH_MODE.ANY);
+	        String keyword = StringTools.prepareLikeExpression(query.getKeyword(), MATCH_MODE.ANY);
 	        Predicate whereClause = cb.or(cb.like(root.get("login"), keyword), 
 	        		cb.like(root.get("name"), keyword),
 	        		cb.like(root.get("surname"), keyword),

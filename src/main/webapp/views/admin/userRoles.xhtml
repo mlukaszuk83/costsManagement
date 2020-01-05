@@ -143,13 +143,13 @@
 										
 										<p:commandLink id="editUserRoleLink"
 							 				action="#{userRoles.onEdit(userRole)}">
-							 				<i class="fas fa-user-edi" style="color:black"/>
+							 				<em class="fas fa-user-edi" style="color:black"/>
 							 			</p:commandLink>
 					 			
 					 					<p:commandLink id="deleteUserRoleLink"
 							 				action="#{userRoles.delete(userRole)}"
 							 				update="userRolesTable">
-							 				<i class="fas fa-user-times" style="color:black"/>
+							 				<em class="fas fa-user-times" style="color:black"/>
 							 				<p:confirm header="#{getLabel['userRole._delete._confirm']}" 
 							 					message="#{getLabel['label.delete.confirm']}" 
 							 					icon="fas fa-exclamation-triangle" />

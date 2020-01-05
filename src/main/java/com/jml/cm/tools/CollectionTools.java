@@ -7,6 +7,8 @@ import java.util.stream.Collectors;
 import com.jml.cm.base.Identifier;
 
 public class CollectionTools {
+	
+	private CollectionTools() {}
 
 	public static boolean isEmpty(Collection<?> collection) {
 		return collection == null || collection.isEmpty();
@@ -19,7 +21,7 @@ public class CollectionTools {
 	public static List<Long> getIds(Collection<? extends Identifier> collection) {
 		return collection
 				.stream()
-				.map(obj -> obj.getId())
+				.map(Identifier::getId)
 				.collect(Collectors.toList());
 	}
 }
