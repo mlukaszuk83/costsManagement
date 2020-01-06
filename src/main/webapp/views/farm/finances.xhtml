@@ -6,7 +6,8 @@
 	xmlns:h="http://java.sun.com/jsf/html"
 	xmlns:ui="http://java.sun.com/jsf/facelets"
 	xmlns:f="http://java.sun.com/jsf/core"
-	xmlns:p="http://primefaces.org/ui">
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:c="http://java.sun.com/jsp/jstl/core">
 	
 	<h:body>
 	
@@ -14,240 +15,22 @@
 		
 			<ui:define name="title">#{getLabel['farm.finances.title']}</ui:define>
 			
-			<ui:define name="content">  
+			<ui:define name="content"> 
 			
-				<ui:fragment rendered="#{farmFinances.initialized}">
+				<c:set var="finances" value="#{farmFinances}" scope="request" /> 
+			
+				<ui:fragment rendered="#{finances.initialized}">
 				
 					<p:fieldset id="farmFinancesFieldset"
 						legend="#{getLabel['menu.farm.finances']}">
-					
-						<h:form id="farmFinancesForm">
-						
-							<p:fieldset id="farmFinancesCriteriaFieldset"
-								legend="#{getLabel['label.filter._plural']}"
-								toggleable="true"
-								styleClass="fieldsetWithoutLegendBorder">
-								
-								<p:panelGrid id="farmFinancesCriteriaGrid"
-									columns="8"
-									layout="grid" 
-									columnClasses="topMargin6AlignRight ui-grid-col-1, inputsColumn ui-grid-col-2, 
-												   topMargin6AlignRight ui-grid-col-1, inputsColumn ui-grid-col-2,
-												   topMargin6AlignRight ui-grid-col-1, inputsColumn ui-grid-col-2,
-												   topMargin6AlignRight ui-grid-col-1, inputsColumn ui-grid-col-2"
-			                    	styleClass="ui-panelgrid-blank" 
-			                    	style="border:0px none; background-color:transparent;">
-			                    	
-			                    	<p:outputLabel value="#{getLabel['financeDocument.name']}"/>
-			                    	<p:inputText id="financeDocumentNameInput" 
-			                    		value="#{farmFinances.query.name}"
-			                    		autocomplete="off"/>
-			                    	
-			                    	
-			                    	<p:outputLabel value="#{getLabel['financeDocument.kind']}"/>
-			                    	<p:selectCheckboxMenu id="financeDocumentKindSCM" 
-			                    		value="#{farmFinances.query.kinds}"
-			                    		emptyLabel="#{getLabel['label.all']}"
-			                    		updateLabel="true"
-			                    		converter="#{enums}">
-			                    		
-			                    		<f:selectItems var="kind" 
-			                    			value="#{farmFinances.kinds}" 
-			                    			itemLabel="#{kind.label}" 
-			                    			itemValue="#{kind}"/>
-			                    			
-			                    	</p:selectCheckboxMenu>
-			                    	
-			                    	
-			                    	<p:outputLabel value="#{getLabel['financeDocument.type']}"/>
-			                    	<p:selectCheckboxMenu id="financeDocumentTypeSCM" 
-			                    		value="#{farmFinances.query.types}"
-			                    		emptyLabel="#{getLabel['label.all']}"
-			                    		updateLabel="true"
-			                    		converter="#{enums}">
-			                    		
-			                    		<f:selectItems var="type" 
-			                    			value="#{farmFinances.types}" 
-			                    			itemLabel="#{type.label}" 
-			                    			itemValue="#{type}"/>
-			                    			
-			                    	</p:selectCheckboxMenu>
-			                    	
-			                    	
-			                    	<p:outputLabel value="#{getLabel['financeDocument.status']}"/>
-			                    	<p:selectCheckboxMenu id="financeDocumentStatusSCM" 
-			                    		value="#{farmFinances.query.statuses}"
-			                    		emptyLabel="#{getLabel['label.all']}"
-			                    		updateLabel="true"
-			                    		converter="#{enums}">
-			                    		
-			                    		<f:selectItems var="status" 
-			                    			value="#{farmFinances.statuses}" 
-			                    			itemLabel="#{status.label}" 
-			                    			itemValue="#{status}"/>
-			                    			
-			                    	</p:selectCheckboxMenu>
-			                    	
-			                    		
-			                    	<p:outputLabel value="#{getLabel['financeDocument.systemCurrencyNetUnitAmount']} #{getLabel['label.from'].toLowerCase()}"/>
-			                    	<p:inputNumber id="financeDocumentSystemCurrencyNetUnitAmountFromInput" 
-			                    		value="#{farmFinances.query.netUnitAmountFrom}"
-			                    		autocomplete="off"
-			                    		decimalPlaces="2"
-			                    		decimalSeparator="#{getLabel['pattern.decimal.separator']}"
-			                    		thousandSeparator="#{getLabel['pattern.decimal.thousand.separator']}"
-			                    		symbolPosition="suffix"
-			                    		symbol="#{getSystemProperty['currency']}"/>
-			                    		
-			                    		
-			                    	<p:outputLabel value="#{getLabel['label.to']}"/>
-			                    	<p:inputNumber id="financeDocumentSystemCurrencyNetUnitAmountToInput" 
-			                    		value="#{farmFinances.query.netUnitAmountTo}"
-			                    		autocomplete="off"
-			                    		decimalPlaces="2"
-			                    		decimalSeparator="#{getLabel['pattern.decimal.separator']}"
-			                    		thousandSeparator="#{getLabel['pattern.decimal.thousand.separator']}"
-			                    		symbolPosition="suffix"
-			                    		symbol="#{getSystemProperty['currency']}"/>
-			                    		
-			                    		
-			                    	<p:outputLabel value="#{getLabel['financeDocument.date']} #{getLabel['label.from'].toLowerCase()}"/>
-			                    	<p:calendar id="financeDocumentDateFromCalendar"
-			                    		value="#{farmFinances.query.dateFrom}"
-			                    		locale="#{farmFinances.currentLocale}"
-			                    		pattern="#{getLabel['pattern.date.withoutTime']}"
-			                    		navigator="true"
-			                    		readonlyInput="true"
-			                    		autocomplete="off"/>
-			                    		
-			                    		
-			                    	<p:outputLabel value="#{getLabel['label.to']}"/>
-			                    	<p:calendar id="financeDocumentDateToCalendar"
-			                    		value="#{farmFinances.query.dateTo}"
-			                    		locale="#{farmFinances.currentLocale}"
-			                    		pattern="#{getLabel['pattern.date.withoutTime']}"
-			                    		navigator="true"
-			                    		readonlyInput="true"
-			                    		autocomplete="off"/>
-			                    	
-								</p:panelGrid>
-								
-								<div style="text-align:right">
-									<h:panelGrid id="criteriaActionsGrid"
-										columns="2"
-										layout="grid" 
-										columnClasses="ui-grid-col-6, ui-grid-col-6"
-				                    	styleClass="ui-panelgrid-blank" 
-				                    	style="border:0px none; background-color:transparent; float:right">
-				                    	
-										<p:commandButton id="farmFinancesSearch"
-											value="#{getLabel['label.search']}"
-											action="#{farmFinances.search}"
-											update="farmFinancesTable"
-											style="width:auto;"/>
-											
-										<p:commandButton id="farmFinancesClear"
-											value="#{getLabel['label.clear']}"
-											action="#{farmFinances.clear}"
-											update="farmFinancesTable 
-												farmFinancesCriteriaGrid"
-											style="width:auto"/>
-										
-									</h:panelGrid>
-								</div>
-								
-							</p:fieldset>
-							
-							<p:dataTable id="farmFinancesTable"
-								value="#{farmFinances.list}"
-								var="financeDocument"
-								styleClass="marginTop10"
-								reflow="true"
-								paginator="true"
-								paginatorPosition="bottom"
-								paginatorTemplate="#{getLabel['table.paginator.template']}"
-								currentPageReportTemplate="#{getLabel['table.paginator.currentPage.template']}"
-								rows="10"
-								rowsPerPageTemplate="#{getLabel['table.paginator.rows.5_50']}"
-								emptyMessage="#{getLabel['label.lack.ofRecords']}"
-								stickyHeader="true">
-								
-								
-								<p:column headerText="#{getLabel['financeDocument.name']}"
-									sortBy="#{financeDocument.name}">
-									<h:outputText value="#{financeDocument.name}"/>
-								</p:column>
-								
-								<p:column headerText="#{getLabel['financeDocument.description']}"
-									sortBy="#{financeDocument.description}">
-									<h:outputText value="#{financeDocument.description}"/>
-								</p:column>
-								
-								<p:column headerText="#{getLabel['financeDocument.date']}"
-									sortBy="#{financeDocument.date}">
-									<h:outputText value="#{financeDocument.date}">
-										<f:convertDateTime type="localDate" dateStyle="short"/>
-									</h:outputText>
-								</p:column>
-								
-								<p:column headerText="#{getLabel['financeDocument.quantity']}"
-									sortBy="#{financeDocument.quantity}">
-									<h:outputText value="#{financeDocument.quantity}">
-										<f:convertNumber locale="#{farmFinances.currentLocale}"
-											type="number"/>
-									</h:outputText>
-								</p:column>
-								
-								<p:column headerText="#{getLabel['financeDocument.netUnitAmount']}"
-									sortBy="#{financeDocument.netUnitAmount}">
-									<h:outputText value="#{financeDocument.netUnitAmount}">
-										<f:convertNumber currencySymbol="#{financeDocument.currency}" 
-											locale="#{farmFinances.currentLocale}"
-											type="currency"/>
-									</h:outputText>
-								</p:column>
-								
-								<p:column headerText="#{getLabel['financeDocument.systemCurrencyNetUnitAmount']}"
-									sortBy="#{financeDocument.systemCurrencyNetUnitAmount}">
-									<h:outputText value="#{financeDocument.systemCurrencyNetUnitAmount}">
-										<f:convertNumber currencySymbol="#{getSystemProperty['currency']}" 
-											locale="#{farmFinances.currentLocale}"
-											type="currency"/>
-									</h:outputText>
-								</p:column>
-								
-								<p:column headerText="#{getLabel['financeDocument.vatPercent']}"
-									sortBy="#{financeDocument.vatPercent}">
-									<h:outputText value="#{financeDocument.vatPercent}">
-										<f:convertNumber locale="#{farmFinances.currentLocale}"
-											type="percent"/>
-									</h:outputText>
-								</p:column>
-								
-								<p:column headerText="#{getLabel['financeDocument.kind']}"
-									sortBy="#{financeDocument.kind.label}">
-									<h:outputText value="#{financeDocument.kind.label}"/>
-								</p:column>
-								
-								<p:column headerText="#{getLabel['financeDocument.status']}"
-									sortBy="#{financeDocument.status.label}">
-									<h:outputText value="#{financeDocument.status.label}"/>
-								</p:column>
-								
-								<p:column headerText="#{getLabel['financeDocument.type']}"
-									sortBy="#{financeDocument.type.label}">
-									<h:outputText value="#{financeDocument.type.label}"/>
-								</p:column>
-								
-							</p:dataTable>
-							
-						</h:form>
+	
+						<ui:include src="/views/common/finances.xhtml" />
 						
 					</p:fieldset>
-					
+				
 				</ui:fragment>
 				
-				<ui:fragment rendered="#{not farmFinances.initialized}">
+				<ui:fragment rendered="#{not finances.initialized}">
 				  	<p:outputLabel value="Bean niezainicjowany"/>
 				</ui:fragment>
 				
@@ -258,3 +41,4 @@
 	</h:body>
 	
 </html>
+			

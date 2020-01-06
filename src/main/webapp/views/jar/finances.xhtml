@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" 
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="#{jarFinances.currentLocale.language}"
+	xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:c="http://java.sun.com/jsp/jstl/core">
+	
+	<h:body>
+	
+		<ui:composition template="/resources/layouts/commonLayout.xhtml">
+		
+			<ui:define name="title">#{getLabel['jaroszowka.finances.title']}</ui:define>
+			
+			<ui:define name="content"> 
+			
+				<c:set var="finances" value="#{jarFinances}" scope="request" /> 
+			
+				<ui:fragment rendered="#{finances.initialized}">
+				
+					<p:fieldset id="jarFinancesFieldset"
+						legend="#{getLabel['menu.jaroszowka.finances']}">
+	
+						<ui:include src="/views/common/finances.xhtml" />
+						
+					</p:fieldset>
+				
+				</ui:fragment>
+				
+				<ui:fragment rendered="#{not finances.initialized}">
+				  	<p:outputLabel value="Bean niezainicjowany"/>
+				</ui:fragment>
+				
+			</ui:define>
+			
+		</ui:composition>
+		
+	</h:body>
+	
+</html>
+			

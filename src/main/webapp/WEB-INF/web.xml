@@ -182,6 +182,11 @@
 		<param-name>page.farmFinances</param-name>
 		<param-value>/views/farm/finances.xhtml</param-value>
 	</context-param>
+	
+	<context-param>
+		<param-name>page.jarFinances</param-name>
+		<param-value>/views/jar/finances.xhtml</param-value>
+	</context-param>
 
 	
 	<welcome-file-list>

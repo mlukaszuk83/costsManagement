@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" 
 "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
-<html xmlns="http://www.w3.org/1999/xhtml"
+<html lang="#{menu.currentLocale.language}"
+	xmlns="http://www.w3.org/1999/xhtml"
 	xmlns:ui="http://java.sun.com/jsf/facelets"
 	xmlns:h="http://java.sun.com/jsf/html"
 	xmlns:f="http://java.sun.com/jsf/core"
@@ -17,41 +18,77 @@
 				
 				<h:form id="menuForm">
 
-				    <p:panelMenu id="menu">
+				    <p:panelMenu id="menu" widgetVar="menuWidget">
+
+						<c:set var="adminText" value="#{getLabel['menu.administration']}" scope="session" />
+						<c:set var="farmText" value="#{getLabel['menu.farm']}" scope="session" />
+						<c:set var="jarText" value="#{getLabel['menu.jaroszowka']}" scope="session" />
 						
 						<p:submenu id="administrationMenu" 
-							label="#{getLabel['menu.administration']}"
-							expanded="false">
+							label="#{adminText}"
+							expanded="#{menu.isSubmenuExpanded(adminText)}">
 							
 							<p:menuitem id="createUserSubmenu" 
-								value="#{getLabel['menu.administration.addUser']}" 
+								value="#{getLabel['menu.administration.addUser']}"
 								icon="far fa-user" 
-								action="#{menu.redirectTo('page.addUser')}"/>
+								action="#{menu.navigateTo('page.addUser', adminText)}"/>
 								
 							<p:menuitem id="usersSubmenu" 
 								value="#{getLabel['menu.administration.users']}" 
 								icon="fas fa-users" 
-								action="#{menu.redirectTo('page.users')}"/>
+								action="#{menu.navigateTo('page.users', adminText)}"/>
 								
 							<p:menuitem id="userRolesSubmenu" 
 								value="#{getLabel['menu.administration.userRoles']}" 
 								icon="far fa-address-card" 
-								action="#{menu.redirectTo('page.userRoles')}"/>
+								action="#{menu.navigateTo('page.userRoles', adminText)}"/>
 								
 						</p:submenu>
 						
 						<p:submenu id="farmMenu" 
 							label="#{getLabel['menu.farm']}"
-							expanded="false">
+							expanded="#{menu.isSubmenuExpanded(farmText)}">
 							
 							<p:menuitem id="farmFinancesSubmenu" 
 								value="#{getLabel['menu.farm.finances']}" 
 								icon="fas fa-dollar-sign" 
-								action="#{menu.redirectTo('page.farmFinances')}"/>
+								action="#{menu.navigateTo('page.farmFinances', farmText)}"/>
+								
+						</p:submenu>
+						
+						<p:submenu id="jarMenu" 
+							label="#{getLabel['menu.jaroszowka']}"
+							expanded="#{menu.isSubmenuExpanded(jarText)}">
+							
+							<p:menuitem id="jarFinancesSubmenu" 
+								value="#{getLabel['menu.jaroszowka.finances']}" 
+								icon="fas fa-dollar-sign" 
+								action="#{menu.navigateTo('page.jarFinances', jarText)}"/>
 								
 						</p:submenu>
 	
 				    </p:panelMenu>
+				    
+				    <script>
+				    	$(document).ready(function()
+				    	{
+							var mw = PF('menuWidget')
+							var headers = mw.headers;
+							headers.click(function(e) 
+							{
+								var currHeaderText = $(this).text();
+								headers.each(function() 
+								{
+									var header = $(this);
+									if(header.text() !== currHeaderText) 
+									{
+										mw.collapseRootSubmenu(header);
+										header.removeClass('ui-state-hover');
+									}
+								});
+							});
+				    	});
+					</script>
 				    
 				</h:form>
 				

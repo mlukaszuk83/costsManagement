@@ -62,4 +62,8 @@ public class PFTools {
 	public static void addMessage(FacesMessage message) {
 		getCurrentFC().addMessage(null, message);
 	}
+	
+	public static String getRequestParameter(String name) {
+		return getExternalContext().getRequestParameterMap().get(name);
+	}
 }
