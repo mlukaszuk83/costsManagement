@@ -9,7 +9,6 @@ public class Password {
 	public Password() {}
 
 	public Password(byte[] password, byte[] salt) {
-		super();
 		this.password = password;
 		this.salt = salt;
 	}

@@ -6,6 +6,8 @@ import java.security.spec.InvalidKeySpecException;
 import com.jml.cm.exception.IncorrectLoginException;
 
 public class PasswordDecoder {
+	
+	private PasswordDecoder() {}
 
 	public static void validate(String userPassword, Password dbPassword) throws NoSuchAlgorithmException, InvalidKeySpecException, IncorrectLoginException {
 		
@@ -19,6 +21,10 @@ public class PasswordDecoder {
         for(int i = 0; i < validatedPassword.length && i < dbPassword.length; i++)
         {
             diff |= validatedPassword[i] ^ dbPassword[i];
+            if (diff != 0)
+            {
+            	break;
+            }
         }
         
         if (diff != 0)

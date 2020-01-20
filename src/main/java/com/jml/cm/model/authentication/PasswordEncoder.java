@@ -12,6 +12,8 @@ public class PasswordEncoder {
 	private static final int KEY_LENGTH = 256;
 	private static final int ITERATIONS = 1000;
 	
+	private PasswordEncoder() {}
+	
 	public static Password processPassword(String password) throws NoSuchAlgorithmException, InvalidKeySpecException {
 		return processPassword(password, getSalt());
 	}

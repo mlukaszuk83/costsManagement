@@ -42,9 +42,9 @@ public class UserBusiness extends BaseBusiness<Long, User, IUserDao> implements 
 		
 		try 
 		{
-			Password encyptedPassword = PasswordEncoder.processPassword(user.getPasswordInput());
-			user.setPassword(encyptedPassword.getPassword());
-			user.setSalt(encyptedPassword.getSalt());
+			Password encryptedPassword = PasswordEncoder.processPassword(user.getPasswordInput());
+			user.setPassword(encryptedPassword.getPassword());
+			user.setSalt(encryptedPassword.getSalt());
 			user.setCreatedOn(LocalDateTime.now());
 			user.setPasswordInput(null);
 			
