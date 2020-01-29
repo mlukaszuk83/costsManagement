@@ -2,7 +2,6 @@ package com.jml.cm.managedbeans;
 
 import javax.inject.Named;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 
 import com.jml.cm.base.BaseSessionBean;
@@ -16,11 +15,16 @@ import com.jml.cm.tools.PFTools;
 public class AddUser extends BaseSessionBean {
 
 	private static final long serialVersionUID = -8866370983198810647L;
-	
-	@Autowired
-	private IUserBusiness iUserBusiness;
+
+	private final IUserBusiness iUserBusiness;
 	
 	private User user;
+	
+	public AddUser(UserSession userSession, IUserBusiness iUserBusiness) {
+		super(userSession);
+		this.iUserBusiness = iUserBusiness;
+		this.user = new User();
+	}
 
 	@Override
 	public boolean isInitialized() {
@@ -28,7 +32,6 @@ public class AddUser extends BaseSessionBean {
 		if (isFirstInit() && !initialized)
 		{
 			setInitialized(true); //TODO: uprawnienia
-			user = new User();
 		}
 		return initialized;
 	}

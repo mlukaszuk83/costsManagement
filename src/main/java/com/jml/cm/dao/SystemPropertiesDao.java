@@ -7,6 +7,7 @@ import javax.persistence.criteria.CriteriaBuilder;
 import javax.persistence.criteria.CriteriaQuery;
 import javax.persistence.criteria.Root;
 
+import org.hibernate.SessionFactory;
 import org.springframework.stereotype.Repository;
 
 import com.jml.cm.base.BaseDao;
@@ -17,8 +18,8 @@ public class SystemPropertiesDao extends BaseDao<Long, SystemProperties> impleme
 
 	private static final long serialVersionUID = 128878620226383607L;
 
-	public SystemPropertiesDao() {
-		super(SystemProperties.class);
+	public SystemPropertiesDao(SessionFactory sessionFactory) {
+		super(sessionFactory, SystemProperties.class);
 	}
 
 	@Override

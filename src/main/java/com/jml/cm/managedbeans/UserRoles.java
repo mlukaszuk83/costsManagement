@@ -4,7 +4,6 @@ import java.util.List;
 
 import javax.inject.Named;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 
 import com.jml.cm.base.BaseSessionBean;
@@ -23,14 +22,9 @@ public class UserRoles extends BaseSessionBean implements IQueryBean {
 
 	private static final long serialVersionUID = 8632199179908669127L;
 	
-	@Autowired
-	private IRoleBusiness iRoleBusiness;
-	
-	@Autowired 
-	private IUserRoleBusiness iUserRoleBusiness;
-	
-	@Autowired
-	private IUserBusiness iUserBusiness;
+	private final IRoleBusiness iRoleBusiness;
+	private final IUserRoleBusiness iUserRoleBusiness;
+	private final IUserBusiness iUserBusiness;
 	
 	private List<Role> roles;
 	private List<UserRole> list;
@@ -38,13 +32,20 @@ public class UserRoles extends BaseSessionBean implements IQueryBean {
 	
 	private UserRole selectedUserRole;
 	private UserRoleQuery query;
+	
+	public UserRoles(UserSession userSession, IRoleBusiness iRoleBusiness, IUserRoleBusiness iUserRoleBusiness, IUserBusiness iUserBusiness) {
+		super(userSession);
+		this.iRoleBusiness = iRoleBusiness;
+		this.iUserRoleBusiness = iUserRoleBusiness;
+		this.iUserBusiness = iUserBusiness;
+		this.query = new UserRoleQuery();
+	}
 
 	@Override
 	public boolean isInitialized() {
 		
 		if (isFirstInit() && !initialized)
 		{
-			query = new UserRoleQuery();
 			setInitialized(true); //TODO: uprawnienia
 		}
 		return initialized;

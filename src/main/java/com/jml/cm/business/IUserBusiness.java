@@ -6,6 +6,7 @@ import com.jml.cm.base.IBaseBusiness;
 import com.jml.cm.dao.IUserDao;
 import com.jml.cm.exception.BusinessException;
 import com.jml.cm.exception.IncorrectLoginException;
+import com.jml.cm.exception.UserAlreadyExistsException;
 import com.jml.cm.model.authentication.User;
 import com.jml.cm.model.authentication.UserContext;
 import com.jml.cm.model.user.ext.UserQuery;
@@ -20,7 +21,7 @@ public interface IUserBusiness extends IBaseBusiness<Long, User, IUserDao> {
 	 * @param password
 	 * @throws BusinessException, RuntimeException
 	 */
-	void create(User user, UserContext context) throws BusinessException, RuntimeException;
+	void create(User user, UserContext context) throws BusinessException, UserAlreadyExistsException, RuntimeException;
 	
 	/**
 	 * Gets User for given login and checks if given password is valid.

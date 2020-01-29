@@ -1,6 +1,5 @@
 package com.jml.cm.business;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -14,7 +13,6 @@ public class UserFinanceDocumentBusiness extends BaseBusiness<Long, UserFinanceD
 
 	private static final long serialVersionUID = 3569709421402074431L;
 
-	@Autowired
 	public UserFinanceDocumentBusiness(IUserFinanceDocumentDao dao) {
 		super(dao);
 	}

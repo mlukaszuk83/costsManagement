@@ -13,6 +13,7 @@ import javax.persistence.criteria.Root;
 
 import org.hibernate.Hibernate;
 import org.hibernate.Session;
+import org.hibernate.SessionFactory;
 import org.hibernate.criterion.ProjectionList;
 import org.hibernate.criterion.Projections;
 import org.hibernate.criterion.PropertyProjection;
@@ -26,7 +27,8 @@ public abstract class BaseDao<UniqueIdentifier extends Serializable, DataModel> 
 	private final Class<DataModel> type;
 	
 	
-	public BaseDao(Class<DataModel> type) {
+	public BaseDao(SessionFactory sessionFactory, Class<DataModel> type) {
+		super(sessionFactory);
 		this.type = type;
 	}
 

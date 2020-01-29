@@ -14,6 +14,10 @@ public class Menu extends BaseBean {
 	
 	private String activeSubmenu;
 	
+	public Menu() {
+		
+	}
+	
 	@Override
 	public boolean isInitialized() {
 		return initialized;

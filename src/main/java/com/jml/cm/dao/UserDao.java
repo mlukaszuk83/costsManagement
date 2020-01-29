@@ -8,6 +8,7 @@ import javax.persistence.criteria.Predicate;
 import javax.persistence.criteria.Root;
 
 import org.apache.commons.lang3.StringUtils;
+import org.hibernate.SessionFactory;
 import org.springframework.stereotype.Repository;
 
 import com.jml.cm.base.BaseDao;
@@ -22,8 +23,8 @@ public class UserDao extends BaseDao<Long, User> implements IUserDao {
 
 	private static final long serialVersionUID = 3082803212691202377L;
 
-	public UserDao() {
-		super(User.class);
+	public UserDao(SessionFactory sessionFactory) {
+		super(sessionFactory, User.class);
 	}
 	
 	@Override

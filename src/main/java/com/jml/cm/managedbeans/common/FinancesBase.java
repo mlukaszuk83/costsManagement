@@ -2,11 +2,10 @@ package com.jml.cm.managedbeans.common;
 
 import java.util.List;
 
-import org.springframework.beans.factory.annotation.Autowired;
-
 import com.jml.cm.base.BaseSessionBean;
 import com.jml.cm.base.IQueryBean;
 import com.jml.cm.business.IFinanceDocumentBusiness;
+import com.jml.cm.managedbeans.UserSession;
 import com.jml.cm.model.enums.FinanceDocumentKind;
 import com.jml.cm.model.enums.FinanceDocumentStatus;
 import com.jml.cm.model.enums.FinanceDocumentType;
@@ -17,12 +16,16 @@ public abstract class FinancesBase extends BaseSessionBean implements IQueryBean
 
 	private static final long serialVersionUID = 8093843570508820915L;
 	
-	@Autowired
-	private IFinanceDocumentBusiness iFinanceDocumentBusiness;
+	private final IFinanceDocumentBusiness iFinanceDocumentBusiness;
 
 	private List<FinanceDocument> list;
 	
 	private FinanceDocumentQuery query;
+	
+	protected FinancesBase(UserSession userSession, IFinanceDocumentBusiness iFinanceDocumentBusiness) {
+		super(userSession);
+		this.iFinanceDocumentBusiness = iFinanceDocumentBusiness;
+	}
 	
 
 	public List<FinanceDocument> getList() {

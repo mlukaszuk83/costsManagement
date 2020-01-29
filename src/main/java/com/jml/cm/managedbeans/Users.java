@@ -4,7 +4,6 @@ import java.util.List;
 
 import javax.inject.Named;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 
 import com.jml.cm.base.BaseSessionBean;
@@ -19,18 +18,21 @@ public class Users extends BaseSessionBean implements IQueryBean {
 
 	private static final long serialVersionUID = 2355906413954158492L;
 	
-	@Autowired
-	private IUserBusiness iUserBusiness;
+	private final IUserBusiness iUserBusiness;
 	
 	private List<User> list;
 	private UserQuery query;
 
+	public Users(UserSession userSession, IUserBusiness iUserBusiness) {
+		super(userSession);
+		this.iUserBusiness = iUserBusiness;
+		this.query = new UserQuery();
+	}
 	@Override
 	public boolean isInitialized() {
 		
 		if (isFirstInit() && !initialized)
 		{
-			query = new UserQuery();
 			setInitialized(true); //TODO: uprawnienia
 		}
 		return initialized;

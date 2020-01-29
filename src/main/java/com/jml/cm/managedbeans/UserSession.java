@@ -2,7 +2,6 @@ package com.jml.cm.managedbeans;
 
 import javax.inject.Named;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 
 import com.jml.cm.base.BaseBean;
@@ -18,16 +17,19 @@ public class UserSession extends BaseBean {
 
 	private static final long serialVersionUID = -4749749876127501945L;
 	
-	@Autowired
-	private IUserBusiness iUserBusiness;
-	
-	@Autowired
-	private Menu menu;
+	private final IUserBusiness iUserBusiness;
+	private final Menu menu;
 	
 	private String login;
 	private String password;
 	
 	private UserContext userContext;
+	
+	public UserSession(IUserBusiness iUserBusiness, Menu menu) {
+		this.iUserBusiness = iUserBusiness;
+		this.menu = menu;
+		Messages.getInstance(PFTools.getLocale());
+	}
 	
 	@Override
 	public boolean isInitialized() {
@@ -35,7 +37,6 @@ public class UserSession extends BaseBean {
 		if (isFirstInit() && !initialized)
 		{
 			setInitialized(true);
-			Messages.getInstance(PFTools.getLocale());
 		}
 		
 		return initialized;

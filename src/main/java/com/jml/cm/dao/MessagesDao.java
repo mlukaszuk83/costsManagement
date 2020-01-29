@@ -8,6 +8,7 @@ import javax.persistence.criteria.CriteriaBuilder;
 import javax.persistence.criteria.CriteriaQuery;
 import javax.persistence.criteria.Root;
 
+import org.hibernate.SessionFactory;
 import org.springframework.stereotype.Repository;
 
 import com.jml.cm.base.BaseDao;
@@ -18,8 +19,8 @@ public class MessagesDao extends BaseDao<Long, Messages> implements IMessagesDao
 
 	private static final long serialVersionUID = 7603350555068824761L;
 
-	public MessagesDao() {
-		super(Messages.class);
+	public MessagesDao(SessionFactory sessionFactory) {
+		super(sessionFactory, Messages.class);
 	}
 
 	@Override

@@ -2,7 +2,6 @@ package com.jml.cm.business;
 
 import java.util.List;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -17,7 +16,6 @@ public class RoleBusiness extends BaseBusiness<Long, Role, IRoleDao> implements 
 
 	private static final long serialVersionUID = -2895519510960640014L;
 
-	@Autowired
 	public RoleBusiness(IRoleDao dao) {
 		super(dao);
 	}

@@ -5,7 +5,6 @@ import javax.faces.context.FacesContext;
 import javax.faces.convert.Converter;
 import javax.inject.Named;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 
 import com.jml.cm.base.Identifier;
@@ -14,8 +13,11 @@ import com.jml.cm.base.Identifier;
 @Scope("request")
 public class Model implements Converter<Identifier> {
 
-	@Autowired
-	private Cache cache;
+	private final Cache cache;
+	
+	public Model(Cache cache) {
+		this.cache = cache;
+	}
 
 	@Override
 	public Identifier getAsObject(FacesContext fc, UIComponent uic, String string) {

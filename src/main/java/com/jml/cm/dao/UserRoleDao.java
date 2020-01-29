@@ -10,6 +10,7 @@ import javax.persistence.criteria.Predicate;
 import javax.persistence.criteria.Root;
 
 import org.apache.commons.lang3.StringUtils;
+import org.hibernate.SessionFactory;
 import org.springframework.stereotype.Repository;
 
 import com.jml.cm.base.BaseDao;
@@ -24,8 +25,8 @@ public class UserRoleDao extends BaseDao<Long, UserRole> implements IUserRoleDao
 
 	private static final long serialVersionUID = -5659701639947976147L;
 
-	public UserRoleDao() {
-		super(UserRole.class);
+	public UserRoleDao(SessionFactory sessionFactory) {
+		super(sessionFactory, UserRole.class);
 	}
 
 	@Override

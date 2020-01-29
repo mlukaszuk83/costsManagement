@@ -3,7 +3,6 @@ package com.jml.cm.business;
 import java.util.Locale;
 import java.util.Properties;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -17,7 +16,6 @@ public class MessagesBusiness extends BaseBusiness<Long, Messages, IMessagesDao>
 
 	private static final long serialVersionUID = 3233278629745386727L;
 
-	@Autowired
 	public MessagesBusiness(IMessagesDao dao) {
 		super(dao);
 	}
