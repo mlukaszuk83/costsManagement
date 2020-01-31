@@ -11,11 +11,10 @@ import javax.persistence.criteria.Root;
 import org.hibernate.SessionFactory;
 import org.springframework.stereotype.Repository;
 
-import com.jml.cm.base.BaseDao;
 import com.jml.cm.model.utils.Messages;
 
 @Repository
-public class MessagesDao extends BaseDao<Long, Messages> implements IMessagesDao {
+class MessagesDao extends BaseDao<Long, Messages> implements IMessagesDao {
 
 	private static final long serialVersionUID = 7603350555068824761L;
 

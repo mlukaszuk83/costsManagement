@@ -2,6 +2,7 @@ package com.jml.cm.tools;
 
 import java.io.IOException;
 import java.util.Locale;
+import java.util.Map;
 
 import javax.faces.application.FacesMessage;
 import javax.faces.context.ExternalContext;
@@ -65,5 +66,9 @@ public class PFTools {
 	
 	public static String getRequestParameter(String name) {
 		return getExternalContext().getRequestParameterMap().get(name);
+	}
+	
+	public static Map<String, Object> getViewMap() {
+		return getCurrentFC().getViewRoot().getViewMap();
 	}
 }

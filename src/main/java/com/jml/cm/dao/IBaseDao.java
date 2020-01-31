@@ -1,4 +1,4 @@
-package com.jml.cm.base;
+package com.jml.cm.dao;
 
 import java.io.Serializable;
 import java.util.List;

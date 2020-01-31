@@ -2,7 +2,6 @@ package com.jml.cm.dao;
 
 import java.util.List;
 
-import com.jml.cm.base.IBaseDao;
 import com.jml.cm.model.authentication.UserContext;
 import com.jml.cm.model.finance.FinanceDocument;
 import com.jml.cm.model.finance.ext.FinanceDocumentQuery;

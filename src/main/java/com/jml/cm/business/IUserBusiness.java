@@ -2,7 +2,6 @@ package com.jml.cm.business;
 
 import java.util.List;
 
-import com.jml.cm.base.IBaseBusiness;
 import com.jml.cm.dao.IUserDao;
 import com.jml.cm.exception.BusinessException;
 import com.jml.cm.exception.IncorrectLoginException;

@@ -1,10 +1,12 @@
-package com.jml.cm.base;
+package com.jml.cm.dao;
 
 import org.hibernate.SessionFactory;
 import org.springframework.stereotype.Service;
 
+import com.jml.cm.base.JmlLogger;
+
 @Service
-public abstract class SessionFactoryBuilder extends JmlLogger implements ISessionFactoryBuilder {
+abstract class SessionFactoryBuilder extends JmlLogger implements ISessionFactoryBuilder {
 
 	private static final long serialVersionUID = 7474900643832194609L;
 

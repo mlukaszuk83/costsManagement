@@ -10,11 +10,10 @@ import javax.persistence.criteria.Root;
 import org.hibernate.SessionFactory;
 import org.springframework.stereotype.Repository;
 
-import com.jml.cm.base.BaseDao;
 import com.jml.cm.model.utils.SystemProperties;
 
 @Repository
-public class SystemPropertiesDao extends BaseDao<Long, SystemProperties> implements ISystemPropertiesDao {
+class SystemPropertiesDao extends BaseDao<Long, SystemProperties> implements ISystemPropertiesDao {
 
 	private static final long serialVersionUID = 128878620226383607L;
 

@@ -13,7 +13,6 @@ import org.apache.commons.lang3.StringUtils;
 import org.hibernate.SessionFactory;
 import org.springframework.stereotype.Repository;
 
-import com.jml.cm.base.BaseDao;
 import com.jml.cm.model.authentication.User;
 import com.jml.cm.model.authentication.UserContext;
 import com.jml.cm.model.authentication.UserRole;
@@ -21,7 +20,7 @@ import com.jml.cm.model.user.ext.UserRoleQuery;
 import com.jml.cm.tools.CollectionTools;
 
 @Repository
-public class UserRoleDao extends BaseDao<Long, UserRole> implements IUserRoleDao {
+class UserRoleDao extends BaseDao<Long, UserRole> implements IUserRoleDao {
 
 	private static final long serialVersionUID = -5659701639947976147L;
 

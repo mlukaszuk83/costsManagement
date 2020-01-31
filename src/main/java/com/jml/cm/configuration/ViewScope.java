@@ -1,35 +1,34 @@
-package com.jml.cm.viewScope;
-
-import java.util.Map;
-
-import javax.faces.context.FacesContext;
+package com.jml.cm.configuration;
 
 import org.springframework.beans.factory.ObjectFactory;
 import org.springframework.beans.factory.config.Scope;
 
-public class ViewScope implements Scope {
+import com.jml.cm.tools.PFTools;
 
+class ViewScope implements Scope {
+
+	@Override
 	public Object get(String name, ObjectFactory<?> objectFactory) {
-		return getViewMap().computeIfAbsent(name, n -> objectFactory.getObject());
+		return PFTools.getViewMap().computeIfAbsent(name, n -> objectFactory.getObject());
 	}
 
+	@Override
 	public Object remove(String name) {
-		return getViewMap().remove(name);
+		return PFTools.getViewMap().remove(name);
 	}
 
+	@Override
 	public String getConversationId() {
 		return null;
 	}
 
+	@Override
 	public void registerDestructionCallback(String name, Runnable callback) {
 		// Not supported
 	}
 
+	@Override
 	public Object resolveContextualObject(String key) {
 		return null;
-	}
-	
-	private Map<String, Object> getViewMap() {
-		return FacesContext.getCurrentInstance().getViewRoot().getViewMap();
 	}
 }

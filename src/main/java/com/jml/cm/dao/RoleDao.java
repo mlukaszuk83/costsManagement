@@ -8,12 +8,11 @@ import javax.persistence.criteria.CriteriaQuery;
 import org.hibernate.SessionFactory;
 import org.springframework.stereotype.Repository;
 
-import com.jml.cm.base.BaseDao;
 import com.jml.cm.model.authentication.Role;
 import com.jml.cm.model.authentication.UserContext;
 
 @Repository
-public class RoleDao extends BaseDao<Long, Role> implements IRoleDao {
+class RoleDao extends BaseDao<Long, Role> implements IRoleDao {
 
 	private static final long serialVersionUID = 8510894675806584423L;
 

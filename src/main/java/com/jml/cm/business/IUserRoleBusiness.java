@@ -2,7 +2,6 @@ package com.jml.cm.business;
 
 import java.util.List;
 
-import com.jml.cm.base.IBaseBusiness;
 import com.jml.cm.dao.IUserRoleDao;
 import com.jml.cm.model.authentication.UserContext;
 import com.jml.cm.model.authentication.UserRole;

@@ -1,4 +1,4 @@
-package com.jml.cm.base;
+package com.jml.cm.dao;
 
 import java.io.Serializable;
 import java.util.List;
@@ -20,7 +20,7 @@ import org.hibernate.criterion.PropertyProjection;
 import org.hibernate.query.Query;
 import org.hibernate.transform.Transformers;
 
-public abstract class BaseDao<UniqueIdentifier extends Serializable, DataModel> extends SessionFactoryBuilder implements IBaseDao<UniqueIdentifier, DataModel> {
+abstract class BaseDao<UniqueIdentifier extends Serializable, DataModel> extends SessionFactoryBuilder implements IBaseDao<UniqueIdentifier, DataModel> {
 
 	private static final long serialVersionUID = -5201817120476641588L;
 	

@@ -1,4 +1,4 @@
-package com.jml.cm.base;
+package com.jml.cm.business;
 
 import java.io.Serializable;
 import java.util.List;
@@ -6,6 +6,8 @@ import java.util.Map;
 import java.util.Set;
 
 import org.hibernate.query.Query;
+
+import com.jml.cm.dao.IBaseDao;
 
 public interface IBaseBusiness<UniqueIdentifier extends Serializable, DataModel, DataAccessObject extends IBaseDao<UniqueIdentifier, DataModel>> extends Serializable {
 

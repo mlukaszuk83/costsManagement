@@ -3,7 +3,6 @@ package com.jml.cm.dao;
 import java.util.Locale;
 import java.util.Properties;
 
-import com.jml.cm.base.IBaseDao;
 import com.jml.cm.model.utils.Messages;
 
 public interface IMessagesDao extends IBaseDao<Long, Messages> {

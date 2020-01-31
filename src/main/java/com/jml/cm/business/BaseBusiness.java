@@ -1,4 +1,4 @@
-package com.jml.cm.base;
+package com.jml.cm.business;
 
 import java.io.Serializable;
 import java.util.List;
@@ -7,7 +7,10 @@ import java.util.Set;
 
 import org.hibernate.query.Query;
 
-public abstract class BaseBusiness<UniqueIdentifier extends Serializable, DataModel, DataAccessObject extends IBaseDao<UniqueIdentifier, DataModel>> 
+import com.jml.cm.base.JmlLogger;
+import com.jml.cm.dao.IBaseDao;
+
+abstract class BaseBusiness<UniqueIdentifier extends Serializable, DataModel, DataAccessObject extends IBaseDao<UniqueIdentifier, DataModel>> 
 	extends JmlLogger implements IBaseBusiness<UniqueIdentifier, DataModel, DataAccessObject> {
 
 	private static final long serialVersionUID = -664526350799266588L;

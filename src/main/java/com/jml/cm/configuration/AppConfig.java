@@ -17,12 +17,39 @@ import org.springframework.transaction.annotation.TransactionManagementConfigure
 
 import com.jml.cm.model.authentication.PasswordDecoder;
 import com.jml.cm.model.authentication.PasswordEncoder;
-import com.jml.cm.viewScope.ViewScope;
 
 @Configuration
 @EnableTransactionManagement
-public class AppConfig implements TransactionManagementConfigurer {
+class AppConfig implements TransactionManagementConfigurer {
 
+	@Bean
+	SessionFactory sessionFactory() {
+		LocalSessionFactoryBuilder sfb = new LocalSessionFactoryBuilder(dataSource());
+		sfb.addProperties(mySqlHibernateProperties());
+		sfb.scanPackages("com.jml.cm.model");
+		return sfb.buildSessionFactory();
+	}
+	
+	@Bean
+	PersistenceExceptionTranslationPostProcessor persistenceExceptionTranslationPostProcessor() {
+		return new PersistenceExceptionTranslationPostProcessor();
+	}
+	
+	@Bean
+	CustomScopeConfigurer customScopeConfigurer() {
+		CustomScopeConfigurer csc = new CustomScopeConfigurer();
+		csc.addScope("view", new ViewScope());
+		return csc;
+	}
+	
+	@Bean
+	SystemPropertyInitializer systemPropertyInitializer() {
+		SystemPropertyInitializer spi = new SystemPropertyInitializer();
+		spi.setKeyName("org.apache.el.parser.COERCE_TO_ZERO");
+		spi.setDefaultValue("false");
+		return spi;
+	}
+	
 	@Bean
     PasswordEncoder passwordEncoder() {
         return new PasswordEncoder();
@@ -33,8 +60,16 @@ public class AppConfig implements TransactionManagementConfigurer {
         return new PasswordDecoder();
     }
 	
-	@Bean
-	BasicDataSource dataSource() {
+	@Override
+	public PlatformTransactionManager annotationDrivenTransactionManager() {
+		return transactionManager();
+	}
+	
+	private HibernateTransactionManager transactionManager() {
+		return new HibernateTransactionManager(sessionFactory());
+	}
+	
+	private BasicDataSource dataSource() {
 		BasicDataSource bds = new BasicDataSource();
 		bds.setDriverClassName("com.mysql.cj.jdbc.Driver");
 		bds.setUrl("jdbc:mysql://localhost:3306/cm_dev?characterEncoding=UTF-8&serverTimezone=UTC");
@@ -47,14 +82,6 @@ public class AppConfig implements TransactionManagementConfigurer {
 		return bds;
 	}
 	
-	@Bean
-	SessionFactory sessionFactory() {
-		LocalSessionFactoryBuilder sfb = new LocalSessionFactoryBuilder(dataSource());
-		sfb.addProperties(mySqlHibernateProperties());
-		sfb.scanPackages("com.jml.cm.model");
-		return sfb.buildSessionFactory();
-	}
-	
 	private Properties mySqlHibernateProperties() {
 		Properties p = new Properties();
 		p.put("hibernate.dialect", "org.hibernate.dialect.MySQLDialect");
@@ -63,41 +90,5 @@ public class AppConfig implements TransactionManagementConfigurer {
 		p.put("hibernate.hbm2ddl.auto", "validate");
 		p.put("hibernate.default_schema", "cm_dev");
 		return p;
-	}
-	
-	@Bean
-	HibernateTransactionManager transactionManager() {
-		return new HibernateTransactionManager(sessionFactory());
-	}
-	
-
-	@Override
-	public PlatformTransactionManager annotationDrivenTransactionManager() {
-		return transactionManager();
-	}
-	
-	@Bean
-	PersistenceExceptionTranslationPostProcessor persistenceExceptionTranslationPostProcessor() {
-		return new PersistenceExceptionTranslationPostProcessor();
-	}
-	
-	@Bean
-	ViewScope viewScope() {
-		return new ViewScope();
-	}
-	
-	@Bean
-	CustomScopeConfigurer customScopeConfigurer() {
-		CustomScopeConfigurer csc = new CustomScopeConfigurer();
-		csc.addScope("view", viewScope());
-		return csc;
-	}
-	
-	@Bean
-	SystemPropertyInitializer systemPropertyInitializer() {
-		SystemPropertyInitializer spi = new SystemPropertyInitializer();
-		spi.setKeyName("org.apache.el.parser.COERCE_TO_ZERO");
-		spi.setDefaultValue("false");
-		return spi;
 	}
 }

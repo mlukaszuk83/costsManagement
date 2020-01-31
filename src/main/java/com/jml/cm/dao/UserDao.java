@@ -11,7 +11,6 @@ import org.apache.commons.lang3.StringUtils;
 import org.hibernate.SessionFactory;
 import org.springframework.stereotype.Repository;
 
-import com.jml.cm.base.BaseDao;
 import com.jml.cm.model.authentication.User;
 import com.jml.cm.model.authentication.UserContext;
 import com.jml.cm.model.user.ext.UserQuery;
@@ -19,7 +18,7 @@ import com.jml.cm.tools.StringTools;
 import com.jml.cm.tools.StringTools.MATCH_MODE;
 
 @Repository
-public class UserDao extends BaseDao<Long, User> implements IUserDao {
+class UserDao extends BaseDao<Long, User> implements IUserDao {
 
 	private static final long serialVersionUID = 3082803212691202377L;
 
