@@ -19,9 +19,9 @@ public class SystemProperties extends BaseModel<Long> {
 	private String value;
 	
 	
-	public SystemProperties() {};
+	public SystemProperties() {}
 	
-	public SystemProperties(long id) {
+	public SystemProperties(Long id) {
 		super(id);
 	}
 
@@ -40,5 +40,15 @@ public class SystemProperties extends BaseModel<Long> {
 
 	public void setValue(String value) {
 		this.value = value;
+	}
+	
+	@Override
+	public int hashCode() {
+		return super.hashCode();
+	}
+
+	@Override
+	public boolean equals(Object obj) {
+		return obj instanceof SystemProperties && super.equals(obj);
 	}
 }

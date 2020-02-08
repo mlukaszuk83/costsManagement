@@ -85,8 +85,8 @@ class AppConfig implements TransactionManagementConfigurer {
 	private Properties mySqlHibernateProperties() {
 		Properties p = new Properties();
 		p.put("hibernate.dialect", "org.hibernate.dialect.MySQLDialect");
-		p.put("hibernate.show_sql", true);
-		p.put("hibernate.format_sql", false);
+		p.put("hibernate.show_sql", Boolean.TRUE);
+		p.put("hibernate.format_sql", Boolean.FALSE);
 		p.put("hibernate.hbm2ddl.auto", "validate");
 		p.put("hibernate.default_schema", "cm_dev");
 		return p;

@@ -41,7 +41,7 @@ public class UserRole extends BaseModel<Long> {
 	
 	public UserRole() {}
 	
-	public UserRole(long id) {
+	public UserRole(Long id) {
 		super(id);
 	}
 
@@ -92,5 +92,15 @@ public class UserRole extends BaseModel<Long> {
 
 	public void setModifiedOn(LocalDateTime modifiedOn) {
 		this.modifiedOn = modifiedOn;
+	}
+	
+	@Override
+	public int hashCode() {
+		return super.hashCode();
+	}
+
+	@Override
+	public boolean equals(Object obj) {
+		return obj instanceof UserRole && super.equals(obj);
 	}
 }

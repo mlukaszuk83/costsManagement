@@ -1,6 +1,5 @@
 package com.jml.cm.configuration;
 
-import java.io.IOException;
 import java.util.Enumeration;
 import java.util.Locale;
 import java.util.Properties;
@@ -42,11 +41,9 @@ public abstract class DBResourceBundle extends ResourceBundle {
 	protected static class DBControl extends Control {
 
 		@Override
-        public ResourceBundle newBundle(String baseName, Locale locale, String format, ClassLoader loader, boolean reload)
-                throws IllegalAccessException, InstantiationException, IOException
-        {
-			DBResourceBundle bundle = null;
+        public ResourceBundle newBundle(String baseName, Locale locale, String format, ClassLoader loader, boolean reload) {
 			
+			DBResourceBundle bundle = null;
 			if (locale != null 
 					&& StringUtils.isNotBlank(locale.getLanguage()) 
 					&& StringUtils.isNotBlank(locale.getCountry()))

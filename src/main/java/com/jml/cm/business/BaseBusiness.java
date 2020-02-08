@@ -10,8 +10,8 @@ import org.hibernate.query.Query;
 import com.jml.cm.base.JmlLogger;
 import com.jml.cm.dao.IBaseDao;
 
-abstract class BaseBusiness<UniqueIdentifier extends Serializable, DataModel, DataAccessObject extends IBaseDao<UniqueIdentifier, DataModel>> 
-	extends JmlLogger implements IBaseBusiness<UniqueIdentifier, DataModel, DataAccessObject> {
+abstract class BaseBusiness<ModelId extends Serializable, DataModel, DataAccessObject extends IBaseDao<ModelId, DataModel>> 
+	extends JmlLogger implements IBaseBusiness<ModelId, DataModel, DataAccessObject> {
 
 	private static final long serialVersionUID = -664526350799266588L;
 
@@ -24,7 +24,7 @@ abstract class BaseBusiness<UniqueIdentifier extends Serializable, DataModel, Da
 
 
 	@Override
-	public DataModel get(UniqueIdentifier id) {
+	public DataModel get(ModelId id) {
 		return dao.get(id);
 	}
 

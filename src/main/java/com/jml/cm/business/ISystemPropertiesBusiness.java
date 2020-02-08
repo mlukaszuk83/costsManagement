@@ -8,5 +8,6 @@ import com.jml.cm.model.utils.SystemProperties;
 
 public interface ISystemPropertiesBusiness extends IBaseBusiness<Long, SystemProperties, ISystemPropertiesDao>, IResources {
 
+	@Override
 	Properties fetchAllFor(Locale locale);
 }

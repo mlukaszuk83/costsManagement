@@ -1,7 +1,6 @@
 package com.jml.cm.configuration;
 
 import java.io.IOException;
-import java.util.Iterator;
 
 import javax.servlet.Filter;
 import javax.servlet.FilterChain;
@@ -24,8 +23,8 @@ public class AuthenticationFilter implements Filter {
 	private FilterConfig filterConfig;
 
 	@Override
-	public void init(FilterConfig filterConfig) throws ServletException {
-		this.filterConfig = filterConfig;
+	public void init(FilterConfig fc) {
+		this.filterConfig = fc;
 	}
 
 	@Override
@@ -63,18 +62,16 @@ public class AuthenticationFilter implements Filter {
 		{
 			if (userContext == null && !uriWithoutContextPath.equals(filterConfig.getInitParameter("page.login")))
 			{
-				if (sendRedirect = !uriWithoutContextPath.equals(pageDefault))
+				if (!uriWithoutContextPath.equals(pageDefault))
 				{
+					sendRedirect = true;
 					redirectPage = pageDefault;
 				}
 			}
-			else if (sendRedirect = sendRedirectToStartPage(uriWithoutContextPath, pageDefault))
+			else if (sendRedirectToStartPage(uriWithoutContextPath, pageDefault))
 			{
+				sendRedirect = true;
 				redirectPage = filterConfig.getInitParameter("page.start");
-			}
-			else
-			{
-				sendRedirect = isUriAnInitParam(sendRedirect, uriWithoutContextPath);
 			}
 					
 			if (sendRedirect)
@@ -83,40 +80,16 @@ public class AuthenticationFilter implements Filter {
 			}
 			else
 			{
-				chain.doFilter(request, response);
+				doFilter(httpRequest, response, chain, httpResponse, contextPath);
 			}
 		}
 	}
 	
 	private boolean sendRedirectToStartPage(String uri, String pageDefault) {
-		
 		return uri.equals(pageDefault) 
 				|| uri.isEmpty() 
 				|| uri.equals("/")
 				|| !uri.endsWith(".xhtml");
-	}
-	
-	private boolean isUriAnInitParam(boolean sendRedirect, String uri) {
-		
-		if (sendRedirect)
-		{
-			String facesResources = filterConfig.getInitParameter("path.facesResources");
-			String resources = filterConfig.getInitParameter("path.resources");
-			
-			Iterator<String> filterParams = filterConfig.getInitParameterNames().asIterator();
-			while (filterParams.hasNext())
-			{
-				String filterParam = filterConfig.getInitParameter(filterParams.next());
-				if ((filterParam.equals(facesResources) || filterParam.equals(resources)) && uri.startsWith(filterParam)
-						|| uri.equals(filterParam))
-				{
-					sendRedirect = false;
-					break;
-				}
-			}
-		}
-		
-		return sendRedirect;
 	}
 	
 	private boolean isUriAResource(String uri) {
@@ -125,5 +98,17 @@ public class AuthenticationFilter implements Filter {
 		String resources = filterConfig.getInitParameter("path.resources");
 		
 		return uri.startsWith(facesResources) || uri.startsWith(resources);
+	}
+	
+	private void doFilter(ServletRequest request, ServletResponse response, FilterChain chain, HttpServletResponse httpResponse, String contextPath) throws IOException {
+		
+		try
+		{
+			chain.doFilter(request, response);
+		}
+		catch (Exception e) 
+		{
+			httpResponse.sendRedirect(contextPath.concat(filterConfig.getInitParameter("page.start"))); //TODO: page does not exists view
+		}
 	}
 }

@@ -69,13 +69,13 @@ public class UserSession extends BaseBean {
 			User user = iUserBusiness.authenticateUser(login, password);
 			userContext = new UserContext(user);
 			menu.setInitialized(true);
-			PFTools.addCallbackParam("notLoggedIn", false);
+			PFTools.addCallbackParam("notLoggedIn", Boolean.FALSE);
 			redirectTo("page.start");
 		} 
 		catch (Exception e) 
 		{
 			menu.setInitialized(false);
-			PFTools.addCallbackParam("notLoggedIn", true);
+			PFTools.addCallbackParam("notLoggedIn", Boolean.TRUE);
 		}
 		
 		login = null;

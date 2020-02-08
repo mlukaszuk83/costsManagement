@@ -11,7 +11,7 @@ import com.jml.cm.base.Identifier;
 
 @Named
 @Scope("request")
-public class Model implements Converter<Identifier> {
+public class Model implements Converter<Identifier<Long>> {
 
 	private final Cache cache;
 	
@@ -20,12 +20,12 @@ public class Model implements Converter<Identifier> {
 	}
 
 	@Override
-	public Identifier getAsObject(FacesContext fc, UIComponent uic, String string) {
+	public Identifier<Long> getAsObject(FacesContext fc, UIComponent uic, String string) {
 		return cache.getValue(string);
 	}
 
 	@Override
-	public String getAsString(FacesContext fc, UIComponent uic, Identifier value) {
+	public String getAsString(FacesContext fc, UIComponent uic, Identifier<Long> value) {
 		return cache.getKey(value);
 	}
 }

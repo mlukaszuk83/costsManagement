@@ -9,45 +9,39 @@ import javax.persistence.Id;
 import javax.persistence.MappedSuperclass;
 
 @MappedSuperclass
-public abstract class BaseModel<UniqueIdentifier extends Serializable> extends JmlLogger implements Identifier {
+public abstract class BaseModel<ModelId extends Serializable> extends JmlLogger implements Identifier<ModelId> {
 
 	private static final long serialVersionUID = -8190711866723561530L;
 	
 	@Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id")
-	protected long id;
+	protected ModelId id;
 	
 	
 	public BaseModel() {}
 	
-	public BaseModel(long id) {
+	public BaseModel(ModelId id) {
 		this.id = id;
 	}
 	
 	
 	@Override
-	public long getId() {
+	public ModelId getId() {
 		return this.id;
 	}
 	
-	public void setId(long id) {
+	public void setId(ModelId id) {
 		this.id = id;
 	}
 
 	@Override
 	public int hashCode() {
-		return Long.hashCode(this.id);
+		return this.id.hashCode();
 	}
 
 	@Override
 	public boolean equals(Object obj) {
-		
-		if (obj == null || obj.getClass() != this.getClass())
-		{
-			return false;
-		}
-		
-		return this.id == ((Identifier)obj).getId();
+		return this.id == Identifier.class.cast(obj).getId();
 	}
 }

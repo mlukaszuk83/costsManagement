@@ -2,7 +2,7 @@ package com.jml.cm.base;
 
 import java.io.Serializable;
 
-public interface Identifier extends Serializable {
+public interface Identifier<ModelId> extends Serializable {
 
-	long getId();
+	ModelId getId();
 }

@@ -22,7 +22,7 @@ public class Role extends BaseModel<Long> {
 	
 	public Role() {}
 	
-	public Role(long id) {
+	public Role(Long id) {
 		super(id);
 	}
 
@@ -33,5 +33,15 @@ public class Role extends BaseModel<Long> {
 
 	public void setCode(RoleCode code) {
 		this.code = code;
+	}
+	
+	@Override
+	public int hashCode() {
+		return super.hashCode();
+	}
+
+	@Override
+	public boolean equals(Object obj) {
+		return obj instanceof Role && super.equals(obj);
 	}
 }

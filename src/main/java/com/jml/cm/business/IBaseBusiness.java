@@ -9,7 +9,7 @@ import org.hibernate.query.Query;
 
 import com.jml.cm.dao.IBaseDao;
 
-public interface IBaseBusiness<UniqueIdentifier extends Serializable, DataModel, DataAccessObject extends IBaseDao<UniqueIdentifier, DataModel>> extends Serializable {
+public interface IBaseBusiness<ModelId extends Serializable, DataModel, DataAccessObject extends IBaseDao<ModelId, DataModel>> extends Serializable {
 
 	/**
 	 * Get DataModel by id (without projections)
@@ -17,7 +17,7 @@ public interface IBaseBusiness<UniqueIdentifier extends Serializable, DataModel,
 	 * @param id
 	 * @return
 	 */
-	DataModel get(UniqueIdentifier id);
+	DataModel get(ModelId id);
 
 	/**
 	 * Delete DataModel from database

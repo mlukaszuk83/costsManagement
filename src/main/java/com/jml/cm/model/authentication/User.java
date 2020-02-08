@@ -53,7 +53,7 @@ public class User extends BaseModel<Long> {
 	
 	public User() {}
 	
-	public User(long id) {
+	public User(Long id) {
 		super(id);
 	}
 
@@ -137,5 +137,15 @@ public class User extends BaseModel<Long> {
 
 	public void setFullName(String fullName) {
 		this.fullName = fullName;
+	}
+	
+	@Override
+	public int hashCode() {
+		return super.hashCode();
+	}
+
+	@Override
+	public boolean equals(Object obj) {
+		return obj instanceof User && super.equals(obj);
 	}
 }

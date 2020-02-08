@@ -18,7 +18,7 @@ public class CollectionTools {
 		return !isEmpty(collection);
 	}
 	
-	public static List<Long> getIds(Collection<? extends Identifier> collection) {
+	public static List<Long> getIds(Collection<? extends Identifier<Long>> collection) {
 		return collection
 				.stream()
 				.map(Identifier::getId)

@@ -9,7 +9,7 @@ import javax.persistence.criteria.CriteriaQuery;
 
 import org.hibernate.query.Query;
 
-public interface IBaseDao <UniqueIdentifier extends Serializable, DataModel> extends Serializable {
+public interface IBaseDao <ModelId extends Serializable, DataModel> extends Serializable {
 
 	/**
 	 * Get DataModel by id (without projections)
@@ -17,7 +17,7 @@ public interface IBaseDao <UniqueIdentifier extends Serializable, DataModel> ext
 	 * @param id
 	 * @return
 	 */
-	DataModel get(UniqueIdentifier id);
+	DataModel get(ModelId id);
 
 	/**
 	 * Delete DataModel from database

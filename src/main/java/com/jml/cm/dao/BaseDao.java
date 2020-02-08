@@ -20,7 +20,7 @@ import org.hibernate.criterion.PropertyProjection;
 import org.hibernate.query.Query;
 import org.hibernate.transform.Transformers;
 
-abstract class BaseDao<UniqueIdentifier extends Serializable, DataModel> extends SessionFactoryBuilder implements IBaseDao<UniqueIdentifier, DataModel> {
+abstract class BaseDao<ModelId extends Serializable, DataModel> extends SessionFactoryBuilder implements IBaseDao<ModelId, DataModel> {
 
 	private static final long serialVersionUID = -5201817120476641588L;
 	
@@ -34,8 +34,8 @@ abstract class BaseDao<UniqueIdentifier extends Serializable, DataModel> extends
 
 	
 	@Override
-	public DataModel get(UniqueIdentifier id) {
-		return (DataModel) getSession().get(type, id);
+	public DataModel get(ModelId id) {
+		return getSession().get(type, id);
 	}
 
 	@Override
@@ -96,7 +96,6 @@ abstract class BaseDao<UniqueIdentifier extends Serializable, DataModel> extends
 	@Override
 	@SuppressWarnings({ "deprecation", "unchecked" })
 	public List<Map<String, Object>> executeQuery(String query) {
-		
 		return getSession()
 				.createSQLQuery(query)
 				.setResultTransformer(Transformers.ALIAS_TO_ENTITY_MAP)
@@ -106,7 +105,6 @@ abstract class BaseDao<UniqueIdentifier extends Serializable, DataModel> extends
 	@Override
 	@SuppressWarnings("deprecation")
 	public Query<?> prepareQuery(String query) {
-		
 		return getSession()
 				.createSQLQuery(query)
 				.setResultTransformer(Transformers.ALIAS_TO_ENTITY_MAP);
@@ -114,7 +112,6 @@ abstract class BaseDao<UniqueIdentifier extends Serializable, DataModel> extends
 
 	@Override
 	public void executeUpdate(String statement) {
-		
 		getSession()
 			.createSQLQuery(statement)
 			.executeUpdate();
@@ -152,17 +149,16 @@ abstract class BaseDao<UniqueIdentifier extends Serializable, DataModel> extends
 	}
 	
 	public ProjectionList prepareProjectionList(String[]... fields) {	
-		return prepareProjections(f -> Projections.property(f), fields);
+		return prepareProjections(Projections::property, fields);
 	}
 	
 	public ProjectionList prepareProjectionListGroupBy(String[]... fields) {
-		return prepareProjections(f -> Projections.groupProperty(f), fields);
+		return prepareProjections(Projections::groupProperty, fields);
 	}
 	
 	private ProjectionList prepareProjections(Function<String, PropertyProjection> projection, String[]... fields) {
 		
 		ProjectionList projList = Projections.projectionList();
-		
 		for (String[] array : fields)
 		{
 			for (String f : array)

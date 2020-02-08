@@ -39,7 +39,7 @@ public class UserFinanceDocument extends BaseModel<Long> {
 	
 	public UserFinanceDocument() {}
 	
-	public UserFinanceDocument(long id) {
+	public UserFinanceDocument(Long id) {
 		super(id);
 	}
 
@@ -82,5 +82,15 @@ public class UserFinanceDocument extends BaseModel<Long> {
 
 	public void setCreatedOn(LocalDateTime createdOn) {
 		this.createdOn = createdOn;
+	}
+	
+	@Override
+	public int hashCode() {
+		return super.hashCode();
+	}
+
+	@Override
+	public boolean equals(Object obj) {
+		return obj instanceof UserFinanceDocument && super.equals(obj);
 	}
 }

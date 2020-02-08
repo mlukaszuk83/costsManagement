@@ -27,7 +27,7 @@ public class Messages extends BaseModel<Long> {
 	
 	public Messages() {}
 	
-	public Messages(long id) {
+	public Messages(Long id) {
 		super(id);
 	}
 
@@ -62,5 +62,15 @@ public class Messages extends BaseModel<Long> {
 
 	public void setValue(String value) {
 		this.value = value;
-	}	
+	}
+	
+	@Override
+	public int hashCode() {
+		return super.hashCode();
+	}
+
+	@Override
+	public boolean equals(Object obj) {
+		return obj instanceof Messages && super.equals(obj);
+	}
 }

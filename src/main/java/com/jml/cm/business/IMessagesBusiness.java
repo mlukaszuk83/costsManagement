@@ -13,5 +13,6 @@ public interface IMessagesBusiness extends IBaseBusiness<Long, Messages, IMessag
 	 * @param locale
 	 * @return
 	 */
+	@Override
 	Properties fetchAllFor(Locale locale);
 }
