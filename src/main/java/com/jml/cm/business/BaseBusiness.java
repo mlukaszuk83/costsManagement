@@ -7,89 +7,111 @@ import java.util.Set;
 
 import org.hibernate.query.Query;
 
-import com.jml.cm.base.JmlLogger;
-import com.jml.cm.dao.IBaseDao;
+import com.jml.cm.dao.BaseDao;
 
-abstract class BaseBusiness<ModelId extends Serializable, DataModel, DataAccessObject extends IBaseDao<ModelId, DataModel>> 
-	extends JmlLogger implements IBaseBusiness<ModelId, DataModel, DataAccessObject> {
+public interface BaseBusiness<ModelId extends Serializable, DataModel, DataAccessObject extends BaseDao<ModelId, DataModel>> extends Serializable {
 
-	private static final long serialVersionUID = -664526350799266588L;
+	/**
+	 * Get DataModel by id (without projections)
+	 * 
+	 * @param id
+	 * @return
+	 */
+	DataModel get(ModelId id);
 
-	protected final DataAccessObject dao;
+	/**
+	 * Delete DataModel from database
+	 * 
+	 * @param model
+	 */
+	void delete(DataModel model);
 
+	/**
+	 * Save new DataModel or update existing
+	 * 
+	 * @param model
+	 */
+	void saveOrUpdate(DataModel model);
 	
-	public BaseBusiness(DataAccessObject dao) {
-		this.dao = dao;
-	}
+	/**
+	 * Update existing DataModel
+	 * 
+	 * @param model
+	 */
+	void update(DataModel model);
+	
+	/**
+	 * Update DataModel
+	 * 
+	 * @param model
+	 * @return
+	 */
+	DataModel merge(DataModel model);
 
-
-	@Override
-	public DataModel get(ModelId id) {
-		return dao.get(id);
-	}
-
-	@Override
-	public void delete(DataModel model) {
-		dao.delete(model);
-	}
-
-	@Override
-	public void saveOrUpdate(DataModel model) {
-		dao.saveOrUpdate(model);
-	}
-
-	@Override
-	public void refresh(DataModel model) {
-		dao.refresh(model);
-	}
+	/**
+	 * Update DataModel with values from database
+	 * 
+	 * @param model
+	 */
+	void refresh(DataModel model);
 	
-	@Override
-	public DataModel merge(DataModel model) {
-		return dao.merge(model);
-	}
+	/**
+	 * Initialize collection of DataModel's
+	 * 
+	 * @param set
+	 */
+	void initialize(Set<DataModel> set);
 	
-	@Override
-	public void initialize(Set<DataModel> set) {
-		dao.initialize(set);
-	}
-
-	@Override
-	public void initilizeIfNot(Set<DataModel> set) {
-		dao.initilizeIfNot(set);
-	}
+	/**
+	 * Initialize collection of DataModel's if not already initialized
+	 * 
+	 * @param set
+	 */
+	void initilizeIfNot(Set<DataModel> set);
 	
-	@Override
-	public void clear(){
-		dao.clear();
-	}
+	/**
+	 * Completely clears the session. 
+	 * Evicts all loaded instances and cancels all pending saves, updates and deletions.
+	 */
+	void clear();
 	
-	@Override
-	public void update(DataModel model) {
-		dao.update(model);
-	}
+	/**
+	 * Remove this instance from the session cache. 
+	 * Changes to the instance will not be synchronized with the database.
+	 * 
+	 * @param object
+	 */
+	void evict(DataModel object);
 	
-	@Override
-	public void flush() {
-		dao.flush();
-	}
+	/**
+	 * Force this session to flush.
+	 * Synchronizes the underlying persistent store with persistable state held in memory.
+	 */
+	void flush();
 	
-	@Override
-	public void evict(DataModel model) {
-		dao.evict(model);
-	}
+	/**
+	 * Executes given SQL query and returns List of mappings <alias> - <Object>.
+	 * Uses Transformers.ALIAS_TO_ENTITY_MAP.
+	 * 
+	 * @param query
+	 * @return
+	 */
+	List<Map<String, Object>> executeQuery(String query);
 	
-	@Override
-	public List<Map<String, Object>> executeQuery(String query) {
-		return dao.executeQuery(query);
-	}
+	/**
+	 * Prepares given SQL query to be executed.
+	 * After preparing you can set parameters.
+	 * Uses Transformers.ALIAS_TO_ENTITY_MAP.
+	 * 
+	 * @param query
+	 * @return
+	 */
+	Query<?> prepareQuery(String query);
 	
-	@Override
-	public Query<?> prepareQuery(String query) {
-		return dao.prepareQuery(query);
-	}
-	
-	@Override
-	public void executeUpdate(String query) {
-		dao.executeUpdate(query);
-	}
+	/**
+	 * Executes given SQL INSERT/UPDATE/DELETE statement.
+	 * 
+	 * @param statement
+	 */
+	void executeUpdate(String statement);
 }

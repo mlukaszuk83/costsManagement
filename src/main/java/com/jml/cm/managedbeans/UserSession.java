@@ -5,7 +5,7 @@ import javax.inject.Named;
 import org.springframework.context.annotation.Scope;
 
 import com.jml.cm.base.BaseBean;
-import com.jml.cm.business.IUserBusiness;
+import com.jml.cm.business.UserBusiness;
 import com.jml.cm.model.authentication.User;
 import com.jml.cm.model.authentication.UserContext;
 import com.jml.cm.tools.Messages;
@@ -17,7 +17,7 @@ public class UserSession extends BaseBean {
 
 	private static final long serialVersionUID = -4749749876127501945L;
 	
-	private final IUserBusiness iUserBusiness;
+	private final UserBusiness iUserBusiness;
 	private final Menu menu;
 	
 	private String login;
@@ -25,7 +25,7 @@ public class UserSession extends BaseBean {
 	
 	private UserContext userContext;
 	
-	public UserSession(IUserBusiness iUserBusiness, Menu menu) {
+	public UserSession(UserBusiness iUserBusiness, Menu menu) {
 		this.iUserBusiness = iUserBusiness;
 		this.menu = menu;
 		Messages.getInstance(PFTools.getLocale());

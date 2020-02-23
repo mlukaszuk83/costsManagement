@@ -5,7 +5,7 @@ import javax.inject.Named;
 import org.springframework.context.annotation.Scope;
 
 import com.jml.cm.base.BaseSessionBean;
-import com.jml.cm.business.IUserBusiness;
+import com.jml.cm.business.UserBusiness;
 import com.jml.cm.model.authentication.User;
 import com.jml.cm.tools.Messages;
 import com.jml.cm.tools.PFTools;
@@ -16,11 +16,11 @@ public class AddUser extends BaseSessionBean {
 
 	private static final long serialVersionUID = -8866370983198810647L;
 
-	private final IUserBusiness iUserBusiness;
+	private final UserBusiness iUserBusiness;
 	
 	private User user;
 	
-	public AddUser(UserSession userSession, IUserBusiness iUserBusiness) {
+	public AddUser(UserSession userSession, UserBusiness iUserBusiness) {
 		super(userSession);
 		this.iUserBusiness = iUserBusiness;
 		this.user = new User();

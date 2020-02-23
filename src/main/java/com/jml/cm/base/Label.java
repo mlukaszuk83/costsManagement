@@ -1,6 +1,6 @@
 package com.jml.cm.base;
 
-public interface ILabel {
+public interface Label {
 
 	String getLabel();
 }

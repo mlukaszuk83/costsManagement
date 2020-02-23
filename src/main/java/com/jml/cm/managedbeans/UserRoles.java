@@ -7,10 +7,10 @@ import javax.inject.Named;
 import org.springframework.context.annotation.Scope;
 
 import com.jml.cm.base.BaseSessionBean;
-import com.jml.cm.base.IQueryBean;
-import com.jml.cm.business.IRoleBusiness;
-import com.jml.cm.business.IUserBusiness;
-import com.jml.cm.business.IUserRoleBusiness;
+import com.jml.cm.base.QueryBean;
+import com.jml.cm.business.RoleBusiness;
+import com.jml.cm.business.UserBusiness;
+import com.jml.cm.business.UserRoleBusiness;
 import com.jml.cm.model.authentication.Role;
 import com.jml.cm.model.authentication.User;
 import com.jml.cm.model.authentication.UserRole;
@@ -18,13 +18,13 @@ import com.jml.cm.model.user.ext.UserRoleQuery;
 
 @Named
 @Scope("view")
-public class UserRoles extends BaseSessionBean implements IQueryBean {
+public class UserRoles extends BaseSessionBean implements QueryBean {
 
 	private static final long serialVersionUID = 8632199179908669127L;
 	
-	private final IRoleBusiness iRoleBusiness;
-	private final IUserRoleBusiness iUserRoleBusiness;
-	private final IUserBusiness iUserBusiness;
+	private final RoleBusiness iRoleBusiness;
+	private final UserRoleBusiness iUserRoleBusiness;
+	private final UserBusiness iUserBusiness;
 	
 	private List<Role> roles;
 	private List<UserRole> list;
@@ -33,7 +33,7 @@ public class UserRoles extends BaseSessionBean implements IQueryBean {
 	private UserRole selectedUserRole;
 	private UserRoleQuery query;
 	
-	public UserRoles(UserSession userSession, IRoleBusiness iRoleBusiness, IUserRoleBusiness iUserRoleBusiness, IUserBusiness iUserBusiness) {
+	public UserRoles(UserSession userSession, RoleBusiness iRoleBusiness, UserRoleBusiness iUserRoleBusiness, UserBusiness iUserBusiness) {
 		super(userSession);
 		this.iRoleBusiness = iRoleBusiness;
 		this.iUserRoleBusiness = iUserRoleBusiness;

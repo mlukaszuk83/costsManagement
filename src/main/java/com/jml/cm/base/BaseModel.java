@@ -9,7 +9,7 @@ import javax.persistence.Id;
 import javax.persistence.MappedSuperclass;
 
 @MappedSuperclass
-public abstract class BaseModel<ModelId extends Serializable> extends JmlLogger implements Identifier<ModelId> {
+public abstract class BaseModel<ModelId extends Comparable<ModelId> & Serializable> extends JmlLogger implements Identifier<ModelId> {
 
 	private static final long serialVersionUID = -8190711866723561530L;
 	
@@ -43,5 +43,9 @@ public abstract class BaseModel<ModelId extends Serializable> extends JmlLogger 
 	@Override
 	public boolean equals(Object obj) {
 		return this.id == Identifier.class.cast(obj).getId();
+	}
+	
+	public boolean isNew(ModelId value) {
+		return id == null || id.compareTo(value) == 0;
 	}
 }

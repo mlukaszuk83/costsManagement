@@ -4,13 +4,14 @@ import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.List;
 
-import com.jml.cm.base.IFilter;
+import com.jml.cm.base.Filter;
+import com.jml.cm.managedbeans.common.FinancesBase;
 import com.jml.cm.model.enums.FinanceDocumentKind;
 import com.jml.cm.model.enums.FinanceDocumentStatus;
 import com.jml.cm.model.enums.FinanceDocumentType;
 import com.jml.cm.model.enums.RoleCode;
 
-public class FinanceDocumentQuery implements IFilter {
+public class FinanceDocumentQuery implements Filter {
 
 	private static final long serialVersionUID = -8097793783449168678L;
 
@@ -116,15 +117,7 @@ public class FinanceDocumentQuery implements IFilter {
 		statuses = null;	
 	}
 	
-	public static FinanceDocumentQuery createForFM() {
-		return new FinanceDocumentQuery(RoleCode.FM);
-	}
-	
-	public static FinanceDocumentQuery createForJAR() {
-		return new FinanceDocumentQuery(RoleCode.JAR);
-	}
-	
-	public static FinanceDocumentQuery createForJML() {
-		return new FinanceDocumentQuery(RoleCode.JML);
+	public static FinanceDocumentQuery create(FinancesBase base) {
+		return new FinanceDocumentQuery(base.getType());
 	}
 }

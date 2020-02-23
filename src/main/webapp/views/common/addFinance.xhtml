@@ -1,0 +1,186 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:pe="http://primefaces.org/ui/extensions"
+	xmlns:c="http://java.sun.com/jsp/jstl/core">
+				
+	<h:form id="addFinanceForm">
+	
+		<p:dialog id="addFinanceDialog"
+			dynamic="true"
+			header="#{getLabel['financeDocument']} - #{getLabel[selected.isNew() ? 'label.add' : 'label.edit'].toLowerCase()}"
+			modal="true"
+			position="center">
+			
+			<p:panelGrid id="addFinanceGrid"
+				columns="2"
+				layout="grid" 
+				columnClasses="topMargin6AlignRight ui-grid-col-1, inputsColumn ui-grid-col-2"
+               	styleClass="ui-panelgrid-blank" 
+               	style="border:0px none; background-color:transparent;">
+               	
+               	<p:outputLabel value="#{getLabel['financeDocument.name']}"
+               		for="nameIT"/>
+               	<p:inputText id="nameIT"
+               		value="#{selected.name]"
+               		autocomplete="off"
+               		required="true"
+               		requiredMessage="#{getLabel['financeDocument.name._requiredMessage']}"
+               		maxlength="45"
+               		label="#{getLabel['financeDocument.name']}"/>
+               		
+               	<p:outputLabel value="#{getLabel['financeDocument.description']}"
+               		for="descriptionITA"/>
+               	<p:outputPanel>
+	               	<p:inputTextarea id="descriptionITA"
+	               		value="#{selected.description]"
+	               		autoResize="false"
+	               		maxlength="1000"
+	               		rows="5"
+	               		cols="10"
+	               		counter="counter"
+	               		counterTemplate="#{getLabel['pattern.counter.textArea']}"/>
+	               	<br/>
+	               	<h:outputText id="counter" />
+               	</p:outputPanel>
+               		
+               	<p:outputLabel value="#{getLabel['financeDocument.kind']}"
+               		for="kindSOM"/>
+               	<p:selectOneMenu id="kindSOM" 
+               		value="#{selected.kind}"
+               		required="true"
+               		requiredMessage="#{getLabel['financeDocument.kind._requiredMessage']}"
+               		converter="#{enums}">
+               		
+               		<f:selectItem itemValue="#{null}" itemLabel="#{getLabel['label.choose']}"/>
+               		<f:selectItems var="kind" 
+               			value="#{finances.kinds}" 
+               			itemLabel="#{kind.label}" 
+               			itemValue="#{kind}"/>
+               			
+               	</p:selectCheckboxMenu>
+               	
+               	<p:outputLabel value="#{getLabel['financeDocument.type']}"
+               		for="typeSOM"/>
+               	<p:selectOneMenu id="typeSOM" 
+               		value="#{selected.type}"
+               		required="true"
+               		requiredMessage="#{getLabel['financeDocument.type._requiredMessage']}"
+               		converter="#{enums}">
+               		
+               		<f:selectItem itemValue="#{null}" itemLabel="#{getLabel['label.choose']}"/>
+               		<f:selectItems var="type" 
+               			value="#{finances.types}" 
+               			itemLabel="#{type.label}" 
+               			itemValue="#{type}"/>
+               			
+               	</p:selectCheckboxMenu>
+               	
+               	<p:outputLabel value="#{getLabel['financeDocument.status']}"
+               		for="statusSOM"/>
+               	<p:selectCheckboxMenu id="statusSOM" 
+               		value="#{selected.status}"
+               		required="true"
+               		requiredMessage="#{getLabel['financeDocument.status._requiredMessage']}"
+               		converter="#{enums}">
+               		
+               		<f:selectItem itemValue="#{null}" itemLabel="#{getLabel['label.choose']}"/>
+               		<f:selectItems var="status" 
+               			value="#{finances.statuses}" 
+               			itemLabel="#{status.label}" 
+               			itemValue="#{status}"/>
+               			
+               	</p:selectCheckboxMenu>
+               	
+               	<p:outputLabel value="#{getLabel['financeDocument.date']}"
+               		for="dateCalendar"/>
+               	<p:calendar id="dateCalendar"
+               		value="#{selected.date}"
+               		required="true"
+               		requiredMessage="#{getLabel['financeDocument.date._requiredMessage']}"
+               		locale="#{finances.currentLocale}"
+               		pattern="#{getLabel['pattern.date.withoutTime']}"
+               		navigator="true"
+               		readonlyInput="true"
+               		autocomplete="off"/>
+               	
+               	<p:outputLabel value="#{getLabel['financeDocument.currency']}"
+               		for="currencyIT"/>
+               	<p:inputText id="currencyIT"
+               		value="#{selected.currency]"
+               		autocomplete="off"
+               		required="true"
+               		requiredMessage="#{getLabel['financeDocument.currency._requiredMessage']}"
+               		maxlength="3"/>
+               	
+               	<p:outputLabel value="#{getLabel['financeDocument.netUnitAmount']}"
+               		for="netUnitAmountIN"/>
+               	<p:inputNumber id="netUnitAmountIN" 
+               		value="#{selected.netUnitAmount}"
+               		required="true"
+               		requiredMessage="#{getLabel['financeDocument.netUnitAmount._requiredMessage']}"
+               		autocomplete="off"
+               		decimalPlaces="2"
+               		decimalSeparator="#{getLabel['pattern.decimal.separator']}"
+               		thousandSeparator="#{getLabel['pattern.decimal.thousand.separator']}"
+               		symbolPosition="suffix"
+               		symbol="#{empty selected.currency ? getSystemProperty['currency'] : selected.currency}"/>
+               		
+               	<p:outputLabel value="#{getLabel['financeDocument.vatPercent']}"
+               		for="vatPercentIN"/>
+               	<p:inputNumber id="vatPercentIN" 
+               		value="#{selected.vatPercent}"
+               		required="true"
+               		requiredMessage="#{getLabel['financeDocument.vatPercent._requiredMessage']}"
+               		autocomplete="off"
+               		decimalPlaces="0"
+					maxValue="100"
+					minValue="0"
+               		symbolPosition="suffix"
+               		symbol="%"/>
+               		
+               	<p:outputLabel value="#{getLabel['financeDocument.quantity']}"
+               		for="quantityIN"/>
+               	<p:inputNumber id="quantityIN" 
+               		value="#{selected.quantity}"
+               		required="true"
+               		requiredMessage="#{getLabel['financeDocument.quantity._requiredMessage']}"
+               		autocomplete="off"
+               		decimalPlaces="2"
+               		decimalSeparator="#{getLabel['pattern.decimal.separator']}"
+               		thousandSeparator="#{getLabel['pattern.decimal.thousand.separator']}"/>
+               		
+               	<p:outputLabel value="#{getLabel['financeDocument.exchangeRate']}"
+               		for="netUnitAmountIN"/>
+               	<p:inputNumber id="netUnitAmountIN" 
+               		value="#{selected.netUnitAmount}"
+               		required="true"
+               		requiredMessage="#{getLabel['financeDocument.exchangeRate._requiredMessage']}"
+               		autocomplete="off"
+               		decimalPlaces="4"
+               		decimalSeparator="#{getLabel['pattern.decimal.separator']}"
+               		thousandSeparator="#{getLabel['pattern.decimal.thousand.separator']}"
+               		rendered="#{not empty selected.currency and getSystemProperty['currency'] ne selected.currency}"/>
+               		
+               	<p:outputLabel value="#{getLabel['financeDocument.systemCurrencyNetUnitAmount']}"
+               		for="systemCurrencyNetUnitAmountIN"/>
+               	<p:inputNumber id="systemCurrencyNetUnitAmountIN" 
+               		value="#{selected.systemCurrencyNetUnitAmount}"
+               		readonly="true"
+               		rendered="#{not empty selected.currency and getSystemProperty['currency'] ne selected.currency}"
+               		decimalPlaces="2"
+               		decimalSeparator="#{getLabel['pattern.decimal.separator']}"
+               		thousandSeparator="#{getLabel['pattern.decimal.thousand.separator']}"
+               		symbolPosition="suffix"
+               		symbol="#{getSystemProperty['currency']}"/>
+			
+			</p:panelGrid>
+		
+		</p:dialog>
+	
+	</h:form>
+	
+</ui:composition>

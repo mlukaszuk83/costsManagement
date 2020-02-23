@@ -3,28 +3,34 @@ package com.jml.cm.managedbeans.common;
 import java.util.List;
 
 import com.jml.cm.base.BaseSessionBean;
-import com.jml.cm.base.IQueryBean;
-import com.jml.cm.business.IFinanceDocumentBusiness;
+import com.jml.cm.base.QueryBean;
+import com.jml.cm.business.FinanceDocumentBusiness;
 import com.jml.cm.managedbeans.UserSession;
 import com.jml.cm.model.enums.FinanceDocumentKind;
 import com.jml.cm.model.enums.FinanceDocumentStatus;
 import com.jml.cm.model.enums.FinanceDocumentType;
+import com.jml.cm.model.enums.RoleCode;
 import com.jml.cm.model.finance.FinanceDocument;
 import com.jml.cm.model.finance.ext.FinanceDocumentQuery;
 
-public abstract class FinancesBase extends BaseSessionBean implements IQueryBean {
+public abstract class FinancesBase extends BaseSessionBean implements QueryBean {
 
 	private static final long serialVersionUID = 8093843570508820915L;
 	
-	private final IFinanceDocumentBusiness iFinanceDocumentBusiness;
+	private final FinanceDocumentBusiness iFinanceDocumentBusiness;
 
+	private FinanceDocument selected;
 	private List<FinanceDocument> list;
 	
 	private FinanceDocumentQuery query;
 	
-	protected FinancesBase(UserSession userSession, IFinanceDocumentBusiness iFinanceDocumentBusiness) {
+	private RoleCode type;
+	
+	protected FinancesBase(UserSession userSession, FinanceDocumentBusiness iFinanceDocumentBusiness, RoleCode type) {
 		super(userSession);
 		this.iFinanceDocumentBusiness = iFinanceDocumentBusiness;
+		this.type = type;
+		this.query = FinanceDocumentQuery.create(this);
 	}
 	
 
@@ -35,10 +41,6 @@ public abstract class FinancesBase extends BaseSessionBean implements IQueryBean
 			list = iFinanceDocumentBusiness.fetch(query, getUserContext());
 		}
 		return list;
-	}
-	
-	protected void setQuery(FinanceDocumentQuery query) {
-		this.query = query;
 	}
 
 	@Override
@@ -67,5 +69,17 @@ public abstract class FinancesBase extends BaseSessionBean implements IQueryBean
 	
 	public FinanceDocumentStatus[] getStatuses() {
 		return FinanceDocumentStatus.values();
+	}
+
+	public RoleCode getType() {
+		return type;
+	}
+
+	public FinanceDocument getSelected() {
+		return selected;
+	}
+
+	public void setSelected(FinanceDocument selected) {
+		this.selected = selected;
 	}
 }

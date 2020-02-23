@@ -9,16 +9,16 @@ import org.apache.commons.lang3.StringUtils;
 import org.springframework.context.ApplicationContext;
 import org.springframework.web.context.ContextLoader;
 
-import com.jml.cm.business.IMessagesBusiness;
-import com.jml.cm.business.IResources;
-import com.jml.cm.business.ISystemPropertiesBusiness;
+import com.jml.cm.business.MessagesBusiness;
+import com.jml.cm.business.Resources;
+import com.jml.cm.business.SystemPropertiesBusiness;
 import com.jml.cm.tools.PFTools;
 
 public abstract class DBResourceBundle extends ResourceBundle {
 
 	private static ApplicationContext context = ContextLoader.getCurrentWebApplicationContext();
 	public static final ResourceBundle.Control DB_CONTROL = new DBControl();
-	protected Class<? extends IResources> _class;
+	protected Class<? extends Resources> _class;
 	
 	private Properties properties;
 	
@@ -50,12 +50,12 @@ public abstract class DBResourceBundle extends ResourceBundle {
 			{
 				if (baseName.equals("messages"))
 				{
-		            bundle = new MessagesResourceBundle(IMessagesBusiness.class);
+		            bundle = new MessagesResourceBundle(MessagesBusiness.class);
 		            bundle.loadProperties(locale);
 				}
 				else if (baseName.equals("systemProperties"))
 				{
-		            bundle = new SystemPropertiesResourceBundle(ISystemPropertiesBusiness.class);
+		            bundle = new SystemPropertiesResourceBundle(SystemPropertiesBusiness.class);
 		            bundle.loadProperties(locale);
 				}
 			}

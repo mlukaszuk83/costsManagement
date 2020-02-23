@@ -1,6 +1,7 @@
 package com.jml.cm.configuration;
 
 import java.io.IOException;
+import java.util.Optional;
 
 import javax.servlet.Filter;
 import javax.servlet.FilterChain;
@@ -33,26 +34,11 @@ public class AuthenticationFilter implements Filter {
 	}
 	
 	@Override
-	public void doFilter(ServletRequest request, ServletResponse response, FilterChain chain)
-			throws IOException, ServletException {
+	public void doFilter(ServletRequest request, ServletResponse response, FilterChain chain) throws IOException, ServletException {
 		
 		HttpServletRequest httpRequest = (HttpServletRequest) request;
-		HttpServletResponse httpResponse = (HttpServletResponse) response;
-		HttpSession session = httpRequest.getSession(false);
-
-		UserSession loginBean = session == null
-				? null
-				: (UserSession) session.getAttribute("userSession");
-				
-		UserContext userContext = loginBean == null
-				? null
-				: loginBean.getUserContext();
-
-		String pageDefault = filterConfig.getInitParameter("page.default");
 		String contextPath = httpRequest.getContextPath();
 		String uriWithoutContextPath = httpRequest.getRequestURI().replaceFirst(contextPath, StringUtils.EMPTY);
-		String redirectPage = null;
-		boolean sendRedirect = false;
 		
 		if (isUriAResource(uriWithoutContextPath))
 		{
@@ -60,29 +46,52 @@ public class AuthenticationFilter implements Filter {
 		}
 		else
 		{
-			if (userContext == null && !uriWithoutContextPath.equals(filterConfig.getInitParameter("page.login")))
-			{
-				if (!uriWithoutContextPath.equals(pageDefault))
-				{
-					sendRedirect = true;
-					redirectPage = pageDefault;
-				}
-			}
-			else if (sendRedirectToStartPage(uriWithoutContextPath, pageDefault))
+			processPageAccess(httpRequest, response, chain, contextPath, uriWithoutContextPath);
+		}
+	}
+	
+	private void processPageAccess(HttpServletRequest httpRequest, ServletResponse response, FilterChain chain, String contextPath, String uriWithoutContextPath) throws IOException {
+		
+		HttpServletResponse httpResponse = (HttpServletResponse) response;
+		String pageDefault = getUri("page.default");
+		String redirectPage = null;
+		boolean sendRedirect = false;
+		
+		if (isUserNotLoggedIn(httpRequest) && !uriWithoutContextPath.equals(getUri("page.login")))
+		{
+			if (!uriWithoutContextPath.equals(pageDefault))
 			{
 				sendRedirect = true;
-				redirectPage = filterConfig.getInitParameter("page.start");
-			}
-					
-			if (sendRedirect)
-			{
-				httpResponse.sendRedirect(contextPath.concat(redirectPage));
-			}
-			else
-			{
-				doFilter(httpRequest, response, chain, httpResponse, contextPath);
+				redirectPage = pageDefault;
 			}
 		}
+		else if (sendRedirectToStartPage(uriWithoutContextPath, pageDefault))
+		{
+			sendRedirect = true;
+			redirectPage = getUri("page.start");
+		}
+				
+		if (sendRedirect)
+		{
+			httpResponse.sendRedirect(contextPath.concat(redirectPage));
+		}
+		else
+		{
+			doFilter(httpRequest, response, chain, httpResponse, contextPath);
+		}
+	}
+	
+	private String getUri(String paramName) {
+		return filterConfig.getInitParameter(paramName);
+	}
+	
+	private boolean isUserNotLoggedIn(HttpServletRequest httpRequest) {
+		Optional<HttpSession> session = Optional.ofNullable(httpRequest.getSession(false));
+		return session.isPresent() && getUserContext(session.get()).isEmpty();	
+	}
+	
+	private Optional<UserContext> getUserContext(HttpSession session) {
+		return  Optional.ofNullable(UserSession.class.cast(session.getAttribute("userSession")).getUserContext());
 	}
 	
 	private boolean sendRedirectToStartPage(String uri, String pageDefault) {
@@ -94,8 +103,8 @@ public class AuthenticationFilter implements Filter {
 	
 	private boolean isUriAResource(String uri) {
 		
-		String facesResources = filterConfig.getInitParameter("path.facesResources");
-		String resources = filterConfig.getInitParameter("path.resources");
+		String facesResources = getUri("path.facesResources");
+		String resources = getUri("path.resources");
 		
 		return uri.startsWith(facesResources) || uri.startsWith(resources);
 	}
@@ -108,7 +117,7 @@ public class AuthenticationFilter implements Filter {
 		}
 		catch (Exception e) 
 		{
-			httpResponse.sendRedirect(contextPath.concat(filterConfig.getInitParameter("page.start"))); //TODO: page does not exists view
+			httpResponse.sendRedirect(contextPath.concat(getUri("page.start"))); //TODO: page does not exists view
 		}
 	}
 }

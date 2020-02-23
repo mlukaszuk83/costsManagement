@@ -4,7 +4,7 @@ import java.io.Serializable;
 import java.util.Locale;
 import java.util.Properties;
 
-public interface IResources extends Serializable {
+public interface Resources extends Serializable {
 
 	Properties fetchAllFor(Locale locale);
 }

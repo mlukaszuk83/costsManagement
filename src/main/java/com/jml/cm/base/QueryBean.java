@@ -1,8 +1,8 @@
 package com.jml.cm.base;
 
-public interface IQueryBean {
+public interface QueryBean {
 
 	void search();
 	void clear();
-	IFilter getQuery();
+	Filter getQuery();
 }

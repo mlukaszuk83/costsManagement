@@ -1,6 +1,6 @@
 package com.jml.cm.base;
 
-public interface IDescription {
+public interface Description {
 
 	String getDescription();
 }

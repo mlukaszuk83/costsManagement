@@ -3,24 +3,16 @@ package com.jml.cm.business;
 import java.util.Locale;
 import java.util.Properties;
 
-import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
-
-import com.jml.cm.dao.IMessagesDao;
+import com.jml.cm.dao.MessagesDao;
 import com.jml.cm.model.utils.Messages;
 
-@Service
-@Transactional
-class MessagesBusiness extends BaseBusiness<Long, Messages, IMessagesDao> implements IMessagesBusiness {
+public interface MessagesBusiness extends BaseBusiness<Long, Messages, MessagesDao>, Resources {
 
-	private static final long serialVersionUID = 3233278629745386727L;
-
-	public MessagesBusiness(IMessagesDao dao) {
-		super(dao);
-	}
-
+	/**
+	 * Fetches properties (key -> value) for given Locale's language
+	 * @param locale
+	 * @return
+	 */
 	@Override
-	public Properties fetchAllFor(Locale locale) {
-		return dao.fetchAllFor(locale);
-	}
+	Properties fetchAllFor(Locale locale);
 }

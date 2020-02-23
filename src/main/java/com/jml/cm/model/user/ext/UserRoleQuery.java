@@ -2,10 +2,10 @@ package com.jml.cm.model.user.ext;
 
 import java.util.List;
 
-import com.jml.cm.base.IFilter;
+import com.jml.cm.base.Filter;
 import com.jml.cm.model.authentication.Role;
 
-public class UserRoleQuery implements IFilter {
+public class UserRoleQuery implements Filter {
 
 	private static final long serialVersionUID = -6887932992874925299L;
 	

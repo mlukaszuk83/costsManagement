@@ -4,169 +4,122 @@ import java.io.Serializable;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
-import java.util.function.Function;
 
-import javax.persistence.criteria.CriteriaBuilder;
 import javax.persistence.criteria.CriteriaQuery;
-import javax.persistence.criteria.Predicate;
-import javax.persistence.criteria.Root;
 
-import org.hibernate.Hibernate;
-import org.hibernate.Session;
-import org.hibernate.SessionFactory;
-import org.hibernate.criterion.ProjectionList;
-import org.hibernate.criterion.Projections;
-import org.hibernate.criterion.PropertyProjection;
 import org.hibernate.query.Query;
-import org.hibernate.transform.Transformers;
 
-abstract class BaseDao<ModelId extends Serializable, DataModel> extends SessionFactoryBuilder implements IBaseDao<ModelId, DataModel> {
+public interface BaseDao <ModelId extends Serializable, DataModel> extends Serializable {
 
-	private static final long serialVersionUID = -5201817120476641588L;
+	/**
+	 * Get DataModel by id (without projections)
+	 * 
+	 * @param id
+	 * @return
+	 */
+	DataModel get(ModelId id);
+
+	/**
+	 * Delete DataModel from database
+	 * 
+	 * @param model
+	 */
+	void delete(DataModel model);
+
+	/**
+	 * Save new DataModel or update existing
+	 * 
+	 * @param model
+	 */
+	void saveOrUpdate(DataModel model);
 	
-	private final Class<DataModel> type;
+	/**
+	 * Update existing DataModel
+	 * 
+	 * @param model
+	 */
+	void update(DataModel model);
 	
+	/**
+	 * Update DataModel
+	 * 
+	 * @param model
+	 * @return
+	 */
+	DataModel merge(DataModel model);
+
+	/**
+	 * Update DataModel with values from database
+	 * 
+	 * @param model
+	 */
+	void refresh(DataModel model);
 	
-	public BaseDao(SessionFactory sessionFactory, Class<DataModel> type) {
-		super(sessionFactory);
-		this.type = type;
-	}
-
+	/**
+	 * Initialize collection of DataModel's
+	 * 
+	 * @param set
+	 */
+	void initialize(Set<DataModel> set);
 	
-	@Override
-	public DataModel get(ModelId id) {
-		return getSession().get(type, id);
-	}
-
-	@Override
-	public void delete(DataModel model) {
-		getSession().delete(model);	
-	}
-
-	@Override
-	public void saveOrUpdate(DataModel model) {
-		getSession().saveOrUpdate(model);
-	}
-
-	@Override
-	public void update(DataModel model) {
-		getSession().update(model);
-	}
+	/**
+	 * Initialize collection of DataModel's if not already initialized
+	 * 
+	 * @param set
+	 */
+	void initilizeIfNot(Set<DataModel> set);
 	
-	@Override
-	@SuppressWarnings("unchecked")
-	public DataModel merge(DataModel model) {
-		return (DataModel) getSession().merge(model);
-	}
-
-	@Override
-	public void refresh(DataModel model) {
-		getSession().refresh(model);
-	}
-
-	@Override
-	public void initialize(Set<DataModel> set) {
-		Hibernate.initialize(set);
-	}
-
-	@Override
-	public void initilizeIfNot(Set<DataModel> set) {
-		
-		if (!Hibernate.isInitialized(set))
-		{
-			initialize(set);
-		}
-	}
-
-	@Override
-	public void clear() {
-		getSession().clear();
-	}
-
-	@Override
-	public void evict(DataModel object) {
-		getSession().evict(object);
-	}
-
-	@Override
-	public void flush() {
-		getSession().flush();
-	}
-
-	@Override
-	@SuppressWarnings({ "deprecation", "unchecked" })
-	public List<Map<String, Object>> executeQuery(String query) {
-		return getSession()
-				.createSQLQuery(query)
-				.setResultTransformer(Transformers.ALIAS_TO_ENTITY_MAP)
-				.list();
-	}
-
-	@Override
-	@SuppressWarnings("deprecation")
-	public Query<?> prepareQuery(String query) {
-		return getSession()
-				.createSQLQuery(query)
-				.setResultTransformer(Transformers.ALIAS_TO_ENTITY_MAP);
-	}
-
-	@Override
-	public void executeUpdate(String statement) {
-		getSession()
-			.createSQLQuery(statement)
-			.executeUpdate();
-	}
+	/**
+	 * Completely clears the session. 
+	 * Evicts all loaded instances and cancels all pending saves, updates and deletions.
+	 */
+	void clear();
 	
-	@Override
-	public Query<DataModel> createQuery(CriteriaQuery<DataModel> criteria) {
-		return getSession().createQuery(criteria);
-	}
+	/**
+	 * Remove this instance from the session cache. 
+	 * Changes to the instance will not be synchronized with the database.
+	 * 
+	 * @param object
+	 */
+	void evict(DataModel object);
 	
-	protected Session getSession() {
-		return getSessionFactory().getCurrentSession();
-	}
+	/**
+	 * Force this session to flush.
+	 * Synchronizes the underlying persistent store with persistable state held in memory.
+	 */
+	void flush();
 	
-	protected CriteriaBuilder getCriteriaBuilder() {
-		return getSession().getCriteriaBuilder();
-	}
+	/**
+	 * Executes given SQL query and returns List of mappings <alias> - <Object>.
+	 * Uses Transformers.ALIAS_TO_ENTITY_MAP.
+	 * 
+	 * @param query
+	 * @return
+	 */
+	List<Map<String, Object>> executeQuery(String query);
 	
-	protected CriteriaQuery<DataModel> getRootCriteria(CriteriaBuilder cb) {
-		return cb.createQuery(type);
-	}
+	/**
+	 * Prepares given SQL query to be executed.
+	 * After preparing you can set parameters.
+	 * Uses Transformers.ALIAS_TO_ENTITY_MAP.
+	 * 
+	 * @param query
+	 * @return
+	 */
+	Query<?> prepareQuery(String query);
 	
-	protected Root<DataModel> getRoot(CriteriaQuery<DataModel> criteriaQuery) {
-		return criteriaQuery.from(type);
-	}
+	/**
+	 * Executes given SQL INSERT/UPDATE/DELETE statement.
+	 * 
+	 * @param statement
+	 */
+	void executeUpdate(String statement);
 	
-	protected DataModel getSingleResult(CriteriaQuery<DataModel> criteriaQuery, Root<DataModel> root, Predicate whereClause) {
-		
-		criteriaQuery
-    		.select(root)
-    		.where(whereClause);
-    
-		return createQuery(criteriaQuery)
-					.getSingleResult();
-	}
-	
-	public ProjectionList prepareProjectionList(String[]... fields) {	
-		return prepareProjections(Projections::property, fields);
-	}
-	
-	public ProjectionList prepareProjectionListGroupBy(String[]... fields) {
-		return prepareProjections(Projections::groupProperty, fields);
-	}
-	
-	private ProjectionList prepareProjections(Function<String, PropertyProjection> projection, String[]... fields) {
-		
-		ProjectionList projList = Projections.projectionList();
-		for (String[] array : fields)
-		{
-			for (String f : array)
-			{
-				projList.add(projection.apply(f), f);
-			}
-		}
-		
-		return projList;
-	}
+	/**
+	 * Create an instance of <code>TypedQuery</code> for executing a criteria query.
+     * 
+	 * @param criteria
+	 * @return
+	 */
+	Query<DataModel> createQuery(CriteriaQuery<DataModel> criteria);
 }

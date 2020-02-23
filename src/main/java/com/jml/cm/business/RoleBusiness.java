@@ -2,25 +2,17 @@ package com.jml.cm.business;
 
 import java.util.List;
 
-import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
-
-import com.jml.cm.dao.IRoleDao;
+import com.jml.cm.dao.RoleDao;
 import com.jml.cm.model.authentication.Role;
 import com.jml.cm.model.authentication.UserContext;
 
-@Service
-@Transactional
-class RoleBusiness extends BaseBusiness<Long, Role, IRoleDao> implements IRoleBusiness {
+public interface RoleBusiness extends BaseBusiness<Long, Role, RoleDao> {
 
-	private static final long serialVersionUID = -2895519510960640014L;
-
-	public RoleBusiness(IRoleDao dao) {
-		super(dao);
-	}
-
-	@Override
-	public List<Role> fetchAll(UserContext userContext) {
-		return dao.fetchAll(userContext);
-	}
+	/**
+	 * Gets all roles.
+	 * 
+	 * @param userContext
+	 * @return
+	 */
+	List<Role> fetchAll(UserContext userContext);
 }
