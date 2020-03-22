@@ -9,6 +9,9 @@
 				
 	<h:form id="financesForm">
 	
+		<p:defaultCommand target="#{p:resolveClientId('@id(farmFinancesSearch)', view)}" />
+		<p:focus for="#{p:resolveClientId('@id(financeDocumentNameInput)', view)}"/>
+		
 		<p:fieldset id="financesCriteriaFieldset"
 			legend="#{getLabel['label.filter._plural']}"
 			toggleable="true"
@@ -129,22 +132,23 @@
 					<p:commandButton id="farmFinancesSearch"
 						value="#{getLabel['label.search']}"
 						action="#{finances.search}"
-						update="farmFinancesTable"
-						style="width:auto;"/>
+						styleClass="ui-priority-primary"
+						style="width:auto;"
+						update="financesTable"/>
 						
 					<p:commandButton id="farmFinancesClear"
 						value="#{getLabel['label.clear']}"
 						action="#{finances.clear}"
-						update="farmFinancesTable 
-							financesCriteriaGrid"
-						style="width:auto"/>
+						style="width:auto"
+						update="financesTable 
+							financesCriteriaGrid"/>
 					
 				</h:panelGrid>
 			</div>
 			
 		</p:fieldset>
 		
-		<p:dataTable id="farmFinancesTable"
+		<p:dataTable id="financesTable"
 			value="#{finances.list}"
 			var="financeDocument"
 			styleClass="marginTop10"
@@ -155,8 +159,7 @@
 			currentPageReportTemplate="#{getLabel['table.paginator.currentPage.template']}"
 			rows="10"
 			rowsPerPageTemplate="#{getLabel['table.paginator.rows.5_50']}"
-			emptyMessage="#{getLabel['label.lack.ofRecords']}"
-			stickyHeader="true">
+			emptyMessage="#{getLabel['label.lack.ofRecords']}">
 			
 			
 			<p:column headerText="#{getLabel['financeDocument.name']}"
@@ -228,5 +231,26 @@
 		</p:dataTable>
 		
 	</h:form>
+	
+	<h:form id="addFinanceButtonForm">
+		
+		<div style="float:right; margin-top:10px">
+			<p:commandButton id="addFinanceButton"
+				value="#{getLabel['label.add']}"
+				action="#{finances.onAdd}"
+				onsuccess="showAddFinanceDialog()"/>
+		</div>
+			
+	</h:form>
+	
+	<h:form id="showAddFinanceDialogForm">
+
+		<p:remoteCommand name="showAddFinanceDialog"
+			oncomplete="PF('addFinanceDialogWidget').show()"
+			update="#{p:resolveClientId('@id(addFinanceForm)', view)}"/>
+		
+	</h:form>
+	
+	<ui:include src="addFinance.xhtml" />
 
 </ui:composition>

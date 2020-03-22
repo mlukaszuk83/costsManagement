@@ -5,9 +5,11 @@ import java.util.concurrent.ConcurrentHashMap;
 import javax.faces.component.UIComponent;
 import javax.faces.context.FacesContext;
 import javax.faces.convert.Converter;
+import javax.inject.Named;
 
 import org.apache.commons.lang3.StringUtils;
 
+@Named
 public class Enums implements Converter<Enum<?>>{
 
 	public static final String CACHE_KEY = "JSF_ENUMS_CONVERTER_OBJECT_CACHE";
@@ -40,7 +42,9 @@ public class Enums implements Converter<Enum<?>>{
 	}
 	
 	private String createKey(Enum<?> value) {
-		return value.getClass().getSimpleName() + "_" + value.ordinal();
+		return value == null
+				? StringUtils.EMPTY
+				: value.getClass().getSimpleName() + "_" + value.ordinal();
 	}
 	
 	private void computeIfAbsent(String key, Enum<?> value, FacesContext fc) {

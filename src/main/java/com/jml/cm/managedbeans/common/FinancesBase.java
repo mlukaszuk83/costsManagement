@@ -82,4 +82,8 @@ public abstract class FinancesBase extends BaseSessionBean implements QueryBean 
 	public void setSelected(FinanceDocument selected) {
 		this.selected = selected;
 	}
+	
+	public void onAdd() {
+		selected = new FinanceDocument();
+	}
 }

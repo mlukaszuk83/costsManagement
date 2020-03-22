@@ -87,7 +87,7 @@ public class AuthenticationFilter implements Filter {
 	
 	private boolean isUserNotLoggedIn(HttpServletRequest httpRequest) {
 		Optional<HttpSession> session = Optional.ofNullable(httpRequest.getSession(false));
-		return session.isPresent() && getUserContext(session.get()).isEmpty();	
+		return session.isEmpty() || getUserContext(session.get()).isEmpty();	
 	}
 	
 	private Optional<UserContext> getUserContext(HttpSession session) {

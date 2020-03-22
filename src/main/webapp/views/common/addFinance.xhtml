@@ -9,23 +9,32 @@
 				
 	<h:form id="addFinanceForm">
 	
+		<c:set var="selected" value="#{finances.selected}" scope="request" />
+		
 		<p:dialog id="addFinanceDialog"
+			widgetVar="addFinanceDialogWidget"
 			dynamic="true"
 			header="#{getLabel['financeDocument']} - #{getLabel[selected.isNew() ? 'label.add' : 'label.edit'].toLowerCase()}"
 			modal="true"
-			position="center">
+			position="center"
+			focus="#{p:resolveClientId('@id(saveButton)', component)}">
 			
+			<p:ajax event="close" 
+				immediate="true" 
+				resetValues="true" 
+				update="addFinanceForm"/>
+
 			<p:panelGrid id="addFinanceGrid"
 				columns="2"
 				layout="grid" 
-				columnClasses="topMargin6AlignRight ui-grid-col-1, inputsColumn ui-grid-col-2"
+				columnClasses="topMargin6AlignRight ui-grid-col-4, inputsColumn ui-grid-col-8"
                	styleClass="ui-panelgrid-blank" 
-               	style="border:0px none; background-color:transparent;">
+               	style="border:2px none; background-color:transparent;">
                	
                	<p:outputLabel value="#{getLabel['financeDocument.name']}"
                		for="nameIT"/>
                	<p:inputText id="nameIT"
-               		value="#{selected.name]"
+               		value="#{selected.name}"
                		autocomplete="off"
                		required="true"
                		requiredMessage="#{getLabel['financeDocument.name._requiredMessage']}"
@@ -36,7 +45,7 @@
                		for="descriptionITA"/>
                	<p:outputPanel>
 	               	<p:inputTextarea id="descriptionITA"
-	               		value="#{selected.description]"
+	               		value="#{selected.description}"
 	               		autoResize="false"
 	               		maxlength="1000"
 	               		rows="5"
@@ -61,7 +70,7 @@
                			itemLabel="#{kind.label}" 
                			itemValue="#{kind}"/>
                			
-               	</p:selectCheckboxMenu>
+               	</p:selectOneMenu>
                	
                	<p:outputLabel value="#{getLabel['financeDocument.type']}"
                		for="typeSOM"/>
@@ -77,11 +86,11 @@
                			itemLabel="#{type.label}" 
                			itemValue="#{type}"/>
                			
-               	</p:selectCheckboxMenu>
+               	</p:selectOneMenu>
                	
                	<p:outputLabel value="#{getLabel['financeDocument.status']}"
                		for="statusSOM"/>
-               	<p:selectCheckboxMenu id="statusSOM" 
+               	<p:selectOneMenu id="statusSOM" 
                		value="#{selected.status}"
                		required="true"
                		requiredMessage="#{getLabel['financeDocument.status._requiredMessage']}"
@@ -93,7 +102,7 @@
                			itemLabel="#{status.label}" 
                			itemValue="#{status}"/>
                			
-               	</p:selectCheckboxMenu>
+               	</p:selectOneMenu>
                	
                	<p:outputLabel value="#{getLabel['financeDocument.date']}"
                		for="dateCalendar"/>
@@ -107,14 +116,21 @@
                		readonlyInput="true"
                		autocomplete="off"/>
                	
-               	<p:outputLabel value="#{getLabel['financeDocument.currency']}"
+               	<p:outputLabel id="currencyITLabel"
+               		value="#{getLabel['financeDocument.currency']}"
                		for="currencyIT"/>
                	<p:inputText id="currencyIT"
-               		value="#{selected.currency]"
+               		value="#{selected.currency}"
                		autocomplete="off"
                		required="true"
                		requiredMessage="#{getLabel['financeDocument.currency._requiredMessage']}"
-               		maxlength="3"/>
+               		maxlength="3">
+               		
+               		<p:ajax update="currencyIT currencyITLabel
+               						exchangeRateIN exchangeRateINLabel
+               						systemCurrencyNetUnitAmountIN systemCurrencyNetUnitAmountINLabel"/>
+               		
+               	</p:inputText>
                	
                	<p:outputLabel value="#{getLabel['financeDocument.netUnitAmount']}"
                		for="netUnitAmountIN"/>
@@ -127,7 +143,7 @@
                		decimalSeparator="#{getLabel['pattern.decimal.separator']}"
                		thousandSeparator="#{getLabel['pattern.decimal.thousand.separator']}"
                		symbolPosition="suffix"
-               		symbol="#{empty selected.currency ? getSystemProperty['currency'] : selected.currency}"/>
+               		symbol=" #{empty selected.currency ? getSystemProperty['currency'] : selected.currency}"/>
                		
                	<p:outputLabel value="#{getLabel['financeDocument.vatPercent']}"
                		for="vatPercentIN"/>
@@ -140,7 +156,7 @@
 					maxValue="100"
 					minValue="0"
                		symbolPosition="suffix"
-               		symbol="%"/>
+               		symbol=" %"/>
                		
                	<p:outputLabel value="#{getLabel['financeDocument.quantity']}"
                		for="quantityIN"/>
@@ -153,34 +169,61 @@
                		decimalSeparator="#{getLabel['pattern.decimal.separator']}"
                		thousandSeparator="#{getLabel['pattern.decimal.thousand.separator']}"/>
                		
-               	<p:outputLabel value="#{getLabel['financeDocument.exchangeRate']}"
-               		for="netUnitAmountIN"/>
-               	<p:inputNumber id="netUnitAmountIN" 
-               		value="#{selected.netUnitAmount}"
+               	<p:outputLabel id="exchangeRateINLabel"
+               		value="#{getLabel['financeDocument.exchangeRate']}"
+               		for="exchangeRateIN"/>
+               	<p:inputNumber id="exchangeRateIN" 
+               		value="#{selected.exchangeRate}"
                		required="true"
                		requiredMessage="#{getLabel['financeDocument.exchangeRate._requiredMessage']}"
                		autocomplete="off"
                		decimalPlaces="4"
                		decimalSeparator="#{getLabel['pattern.decimal.separator']}"
                		thousandSeparator="#{getLabel['pattern.decimal.thousand.separator']}"
-               		rendered="#{not empty selected.currency and getSystemProperty['currency'] ne selected.currency}"/>
+               		disabled="#{empty selected.currency or getSystemProperty['currency'] eq selected.currency}"
+               		readonly="#{empty selected.currency or getSystemProperty['currency'] eq selected.currency}"/>
                		
-               	<p:outputLabel value="#{getLabel['financeDocument.systemCurrencyNetUnitAmount']}"
+               	<p:outputLabel id="systemCurrencyNetUnitAmountINLabel"
+               		value="#{getLabel['financeDocument.systemCurrencyNetUnitAmount']}"
                		for="systemCurrencyNetUnitAmountIN"/>
                	<p:inputNumber id="systemCurrencyNetUnitAmountIN" 
                		value="#{selected.systemCurrencyNetUnitAmount}"
                		readonly="true"
-               		rendered="#{not empty selected.currency and getSystemProperty['currency'] ne selected.currency}"
+               		disabled="true"	
                		decimalPlaces="2"
                		decimalSeparator="#{getLabel['pattern.decimal.separator']}"
                		thousandSeparator="#{getLabel['pattern.decimal.thousand.separator']}"
                		symbolPosition="suffix"
-               		symbol="#{getSystemProperty['currency']}"/>
+               		symbol=" #{getSystemProperty['currency']}"/>
 			
 			</p:panelGrid>
+			
+			<h:panelGrid id="buttonsGrid"
+				style="float:right"
+				columns="2">
+				
+				<p:commandButton id="cancelButton"
+					value="#{getLabel['label.cancel']}"
+					immediate="true"
+					onclick="PF('addFinanceDialogWidget').hide()"/>
+					
+				<p:commandButton id="saveButton"
+					value="#{getLabel['label.save']}"
+					action="#{finances.save}"
+					styleClass="ui-priority-primary"
+					onsuccess="updateFinanceTable()"/>
+						
+			</h:panelGrid>
 		
 		</p:dialog>
 	
+	</h:form>
+	
+	<h:form id="updateFinancesTableForm">
+	
+		<p:remoteCommand name="updateFinanceTable"
+			update="#{p:resolveClientId('@id(financesTable)', view)}"/>
+			
 	</h:form>
 	
 </ui:composition>

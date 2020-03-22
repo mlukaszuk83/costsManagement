@@ -41,6 +41,11 @@ body
 	background-repeat: no-repeat;
 }
 
+.ui-priority-primary {
+	background: #3498db !important;
+	color: white !important;
+}
+
 .centerDiv 
 {
   display: flex;

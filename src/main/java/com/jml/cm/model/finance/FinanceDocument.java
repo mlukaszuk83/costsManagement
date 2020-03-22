@@ -51,7 +51,7 @@ public class FinanceDocument extends BaseModel<Long> {
 	private BigDecimal systemCurrencyNetUnitAmount;
 	
 	@Column(name = "exchangeRate")
-	private BigDecimal exchangeRate;
+	private BigDecimal exchangeRate = BigDecimal.ONE;
 	
 	@Column(name = "vatPercent")
 	private BigDecimal vatPercent;
