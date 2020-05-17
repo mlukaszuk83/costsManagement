@@ -4,6 +4,7 @@ import java.security.NoSuchAlgorithmException;
 import java.security.spec.InvalidKeySpecException;
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.Optional;
 
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -20,7 +21,6 @@ import com.jml.cm.model.authentication.UserContext;
 import com.jml.cm.model.user.ext.UserQuery;
 
 @Service
-@Transactional
 class UserBusinessImpl extends BaseBusinessImpl<Long, User, UserDao> implements UserBusiness {
 
 	private static final long serialVersionUID = -6803514018732047125L;
@@ -35,6 +35,7 @@ class UserBusinessImpl extends BaseBusinessImpl<Long, User, UserDao> implements 
 	}
 	
 	@Override
+	@Transactional
 	public void create(User user, UserContext context) throws BusinessException, UserAlreadyExistsException, RuntimeException {
 		
 		if (dao.exists(user.getLogin()))
@@ -48,6 +49,7 @@ class UserBusinessImpl extends BaseBusinessImpl<Long, User, UserDao> implements 
 			user.setPassword(encryptedPassword.getPassword());
 			user.setSalt(encryptedPassword.getSalt());
 			user.setCreatedOn(LocalDateTime.now());
+			user.setCreatedBy(context.getUser());
 			user.setPasswordInput(null);
 			
 			dao.saveOrUpdate(user);
@@ -65,13 +67,11 @@ class UserBusinessImpl extends BaseBusinessImpl<Long, User, UserDao> implements 
 	}
 
 	@Override
+	@Transactional
 	public User authenticateUser(String login, String password) throws IncorrectLoginException {
 		
-		User u = dao.getByLogin(login);
-		if (u == null) 
-		{
-			throw new IncorrectLoginException();
-		}
+		User u = Optional.ofNullable(dao.getByLogin(login))
+					.orElseThrow(IncorrectLoginException::new);
 		
 		try 
 		{
@@ -87,18 +87,9 @@ class UserBusinessImpl extends BaseBusinessImpl<Long, User, UserDao> implements 
 	}
 	
 	@Override
-	public void save(User user, UserContext context) throws Exception {
-		
-		try
-		{
-			user.setCreatedOn(LocalDateTime.now());
-			dao.saveOrUpdate(user);
-		}
-		catch (Exception e) 
-		{
-			logError(e);
-			throw new RuntimeException("error.unknown");
-		}
+	@Transactional
+	public void save(User user, UserContext context) {
+		dao.saveOrUpdate(user);
 	}
 	
 	@Override

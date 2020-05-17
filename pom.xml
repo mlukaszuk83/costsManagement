@@ -33,7 +33,7 @@
   	<hibernate.default_schema>cm_dev</hibernate.default_schema>
   	
   	<jdbc.driverClassName>com.mysql.jdbc.Driver</jdbc.driverClassName>
-  	<jdbc.url>jdbc:mysql://localhost:3306/cm_dev?characterEncoding=UTF-8</jdbc.url>
+  	<jdbc.url>jdbc:mysql://localhost:3306/cm_dev?characterEncoding=UTF-8&amp;amp;serverTimezone=UTC&amp;amp;useLegacyDatetimeCode=false</jdbc.url>
   	<jdbc.username>jml</jdbc.username>
   	<jdbc.password>jml19fm</jdbc.password>
   	<jdbc.maxTotal>20</jdbc.maxTotal>
@@ -84,13 +84,13 @@
 	<dependency>
 	    <groupId>org.primefaces</groupId>
 	    <artifactId>primefaces</artifactId>
-	    <version>7.0</version>
+	    <version>8.0</version>
 	</dependency>
 	
 	<dependency>
 	    <groupId>org.primefaces.extensions</groupId>
 	    <artifactId>primefaces-extensions</artifactId>
-	    <version>7.0.1</version>
+	    <version>8.0.2</version>
 	</dependency>
 
 	<dependency>

@@ -71,6 +71,11 @@ class UserDaoImpl extends BaseDaoImpl<Long, User> implements UserDao {
 	        criteriaQuery.where(whereClause);
         }
         
+        if (query.getCreatedOnFrom() != null)
+        {
+        	criteriaQuery.where(cb.greaterThanOrEqualTo(root.get("createdOn"), query.getCreatedOnFrom()));
+        }
+
         return manyResults(criteriaQuery);
 	}
 

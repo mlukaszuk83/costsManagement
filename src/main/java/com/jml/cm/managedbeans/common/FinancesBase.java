@@ -1,5 +1,9 @@
 package com.jml.cm.managedbeans.common;
 
+import static com.jml.cm.tools.PFTools.addCallbackParam;
+import static com.jml.cm.tools.PFTools.throwError;
+import static com.jml.cm.tools.PFTools.throwInfo;
+
 import java.util.List;
 
 import com.jml.cm.base.BaseSessionBean;
@@ -11,26 +15,34 @@ import com.jml.cm.model.enums.FinanceDocumentStatus;
 import com.jml.cm.model.enums.FinanceDocumentType;
 import com.jml.cm.model.enums.RoleCode;
 import com.jml.cm.model.finance.FinanceDocument;
+import com.jml.cm.model.finance.ext.FinanceDocumentFactory;
 import com.jml.cm.model.finance.ext.FinanceDocumentQuery;
 
 public abstract class FinancesBase extends BaseSessionBean implements QueryBean {
 
 	private static final long serialVersionUID = 8093843570508820915L;
 	
-	private final FinanceDocumentBusiness iFinanceDocumentBusiness;
+	private final FinanceDocumentBusiness financeDocumentBusiness;
 
 	private FinanceDocument selected;
 	private List<FinanceDocument> list;
 	
 	private FinanceDocumentQuery query;
+	private FinanceDocumentFactory factory;
+	
+	private UserFinance userFinance;
 	
 	private RoleCode type;
 	
-	protected FinancesBase(UserSession userSession, FinanceDocumentBusiness iFinanceDocumentBusiness, RoleCode type) {
+	protected FinancesBase(UserSession userSession, FinanceDocumentBusiness financeDocumentBusiness, RoleCode type, 
+			FinanceDocumentFactory financeDocumentFactory, UserFinance userFinance) {
+		
 		super(userSession);
-		this.iFinanceDocumentBusiness = iFinanceDocumentBusiness;
+		this.financeDocumentBusiness = financeDocumentBusiness;
 		this.type = type;
 		this.query = FinanceDocumentQuery.create(this);
+		this.factory = financeDocumentFactory;
+		this.userFinance = userFinance;
 	}
 	
 
@@ -38,7 +50,7 @@ public abstract class FinancesBase extends BaseSessionBean implements QueryBean 
 		
 		if (list == null)
 		{
-			list = iFinanceDocumentBusiness.fetch(query, getUserContext());
+			list = financeDocumentBusiness.fetch(query, getUserContext());
 		}
 		return list;
 	}
@@ -84,6 +96,32 @@ public abstract class FinancesBase extends BaseSessionBean implements QueryBean 
 	}
 	
 	public void onAdd() {
-		selected = new FinanceDocument();
+		selected = factory.createFor(type, getUserContext());
+		userFinance.setFinanceDocument(selected);
+	}
+	
+	public void onNetUnitAmountChange() {
+		selected.updateSystemCurrencyNetAmount();
+	}
+	
+	public void onExchangeRateChange() {
+		selected.updateSystemCurrencyNetAmount();
+	}
+	
+	public void save() {
+		
+		try
+		{
+			financeDocumentBusiness.saveOrUpdate(selected);
+			list.add(selected);
+			throwInfo("label.save.financeDocument.info");
+			addCallbackParam("saved", Boolean.TRUE);
+		}
+		catch (Exception e) 
+		{
+			logError(e, selected);
+			throwError(e.getMessage());
+			addCallbackParam("saved", Boolean.FALSE);
+		}
 	}
 }

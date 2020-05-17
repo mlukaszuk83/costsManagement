@@ -11,7 +11,9 @@ public class UserContext implements Serializable {
 	
 	public UserContext() {}
 
-	public UserContext(User user) {}
+	public UserContext(User user) {
+		this.user = user;
+	}
 
 	
 	public User getUser() {

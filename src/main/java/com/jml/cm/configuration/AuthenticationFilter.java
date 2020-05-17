@@ -91,7 +91,14 @@ public class AuthenticationFilter implements Filter {
 	}
 	
 	private Optional<UserContext> getUserContext(HttpSession session) {
-		return  Optional.ofNullable(UserSession.class.cast(session.getAttribute("userSession")).getUserContext());
+		Optional<Object> userSession = getUserSession(session);
+		return userSession.isEmpty()
+				? Optional.empty()
+				: Optional.ofNullable(UserSession.class.cast(userSession.get()).getUserContext());
+	}
+	
+	private Optional<Object> getUserSession(HttpSession session) {
+		return Optional.ofNullable(session.getAttribute("userSession"));
 	}
 	
 	private boolean sendRedirectToStartPage(String uri, String pageDefault) {

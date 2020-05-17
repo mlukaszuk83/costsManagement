@@ -1,5 +1,7 @@
 package com.jml.cm.tools;
 
+import static com.jml.cm.tools.Messages.getLabel;
+
 import java.io.IOException;
 import java.util.Locale;
 import java.util.Map;
@@ -49,15 +51,15 @@ public class PFTools {
 	}
 	
 	public static void throwError(String message) {
-		addMessage(getMessage(FacesMessage.SEVERITY_ERROR, "error", message));
+		addMessage(getMessage(FacesMessage.SEVERITY_ERROR, "label.error", message));
 	}
 	
 	public static void throwInfo(String message) {
-		addMessage(getMessage(FacesMessage.SEVERITY_INFO, "info", message));
+		addMessage(getMessage(FacesMessage.SEVERITY_INFO, "label.success", message));
 	}
 	
 	public static FacesMessage getMessage(FacesMessage.Severity severity, String summary, String detail) {
-		return new FacesMessage(severity, Messages.getLabel(summary), detail);
+		return new FacesMessage(severity, getLabel(summary), getLabel(detail));
 	}
 	
 	public static void addMessage(FacesMessage message) {

@@ -40,7 +40,7 @@ public interface UserBusiness extends BaseBusiness<Long, User, UserDao> {
 	 * @param context
 	 * @throws Exception
 	 */
-	void save(User user, UserContext context) throws Exception;
+	void save(User user, UserContext context);
 	
 	/**
 	 * Gets users for given query.

@@ -85,7 +85,7 @@
                		decimalPlaces="2"
                		decimalSeparator="#{getLabel['pattern.decimal.separator']}"
                		thousandSeparator="#{getLabel['pattern.decimal.thousand.separator']}"
-               		symbolPosition="suffix"
+               		symbolPosition="s"
                		symbol="#{getSystemProperty['currency']}"/>
                		
                		
@@ -96,7 +96,7 @@
                		decimalPlaces="2"
                		decimalSeparator="#{getLabel['pattern.decimal.separator']}"
                		thousandSeparator="#{getLabel['pattern.decimal.thousand.separator']}"
-               		symbolPosition="suffix"
+               		symbolPosition="s"
                		symbol="#{getSystemProperty['currency']}"/>
                		
                		
@@ -175,7 +175,8 @@
 			<p:column headerText="#{getLabel['financeDocument.date']}"
 				sortBy="#{financeDocument.date}">
 				<h:outputText value="#{financeDocument.date}">
-					<f:convertDateTime type="localDate" dateStyle="short"/>
+					<f:convertDateTime type="localDate" 
+						dateStyle="short"/>
 				</h:outputText>
 			</p:column>
 			
@@ -209,7 +210,8 @@
 				sortBy="#{financeDocument.vatPercent}">
 				<h:outputText value="#{financeDocument.vatPercent}">
 					<f:convertNumber locale="#{finances.currentLocale}"
-						type="percent"/>
+						type="percent" 
+						integerOnly="true"/>
 				</h:outputText>
 			</p:column>
 			

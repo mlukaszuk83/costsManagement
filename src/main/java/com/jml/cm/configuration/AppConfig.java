@@ -15,9 +15,6 @@ import org.springframework.transaction.PlatformTransactionManager;
 import org.springframework.transaction.annotation.EnableTransactionManagement;
 import org.springframework.transaction.annotation.TransactionManagementConfigurer;
 
-import com.jml.cm.model.authentication.PasswordDecoder;
-import com.jml.cm.model.authentication.PasswordEncoder;
-
 @Configuration
 @EnableTransactionManagement
 class AppConfig implements TransactionManagementConfigurer {
@@ -49,16 +46,6 @@ class AppConfig implements TransactionManagementConfigurer {
 		spi.setDefaultValue("false");
 		return spi;
 	}
-	
-	@Bean
-    PasswordEncoder passwordEncoder() {
-        return new PasswordEncoder();
-    }
-	
-	@Bean
-    PasswordDecoder passwordDecoder() {
-        return new PasswordDecoder();
-    }
 	
 	@Override
 	public PlatformTransactionManager annotationDrivenTransactionManager() {

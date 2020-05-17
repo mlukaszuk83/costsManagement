@@ -1,8 +1,13 @@
 package com.jml.cm.model.finance;
 
+import static com.jml.cm.tools.Messages.getSystemProperty;
+
 import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 
 import javax.persistence.Column;
 import javax.persistence.Entity;
@@ -10,6 +15,7 @@ import javax.persistence.EnumType;
 import javax.persistence.Enumerated;
 import javax.persistence.JoinColumn;
 import javax.persistence.ManyToOne;
+import javax.persistence.OneToMany;
 import javax.persistence.Table;
 
 import com.jml.cm.base.BaseModel;
@@ -51,7 +57,7 @@ public class FinanceDocument extends BaseModel<Long> {
 	private BigDecimal systemCurrencyNetUnitAmount;
 	
 	@Column(name = "exchangeRate")
-	private BigDecimal exchangeRate = BigDecimal.ONE;
+	private BigDecimal exchangeRate;
 	
 	@Column(name = "vatPercent")
 	private BigDecimal vatPercent;
@@ -82,11 +88,21 @@ public class FinanceDocument extends BaseModel<Long> {
 	@Column(name = "createdOn")
 	private LocalDateTime createdOn;
 	
+	@OneToMany
+	@JoinColumn(name = "id", referencedColumnName = "financeDocumentId")
+	private List<UserFinanceDocument> userFinanceDocuments;
+	
 	
 	public FinanceDocument() {}
 	
 	public FinanceDocument(Long id) {
 		super(id);
+	}
+	
+	public FinanceDocument(Role role) {
+		this.role = role;
+		exchangeRate = BigDecimal.ONE;
+		currency = getSystemProperty("currency");
 	}
 
 	
@@ -226,6 +242,19 @@ public class FinanceDocument extends BaseModel<Long> {
 		this.createdOn = createdOn;
 	}
 
+	public List<UserFinanceDocument> getUserFinanceDocuments() {
+		
+		if (userFinanceDocuments == null)
+		{
+			userFinanceDocuments = new ArrayList<>();
+		}
+		return userFinanceDocuments;
+	}
+
+	public void setUserFinanceDocuments(List<UserFinanceDocument> userFinanceDocuments) {
+		this.userFinanceDocuments = userFinanceDocuments;
+	}
+
 	@Override
 	public int hashCode() {
 		return super.hashCode();
@@ -238,5 +267,21 @@ public class FinanceDocument extends BaseModel<Long> {
 	
 	public boolean isNew() {
 		return super.isNew(Long.valueOf(0));
+	}
+	
+	public void updateSystemCurrencyNetAmount() {
+		systemCurrencyNetUnitAmount = netUnitAmount.multiply(exchangeRate).setScale(2, RoundingMode.HALF_UP);
+	}
+	
+	public BigDecimal getVatPercentInput() {
+		return vatPercent == null
+				? null
+				: vatPercent.multiply(BigDecimal.valueOf(100));
+	}
+	
+	public void setVatPercentInput(BigDecimal value) {
+		vatPercent = value == null
+				? null
+				: value.divide(BigDecimal.valueOf(100), 2, RoundingMode.HALF_UP);
 	}
 }

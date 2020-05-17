@@ -1,0 +1,102 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:pe="http://primefaces.org/ui/extensions"
+	xmlns:c="http://java.sun.com/jsp/jstl/core">
+	
+	<h:form id="addUserFinanceForm">
+	
+		<c:set var="selected" 
+			value="#{userfinances.selected}" 
+			scope="request" />
+			
+		<p:dialog id="addUserFinanceDialog"
+			widgetVar="addUserFinanceDialogWidget"
+			dynamic="true"
+			header="#{getLabel['userfinanceDocument']} - #{getLabel[selected.isNew() ? 'label.add' : 'label.edit'].toLowerCase()}"
+			modal="true"
+			position="center"
+			focus="#{p:resolveClientId('@id(saveButton)', component)}">
+			
+			<p:ajax event="close" 
+				immediate="true" 
+				resetValues="true" 
+				update="addUserFinanceForm"/>
+				
+			<p:panelGrid id="addUserFinanceGrid"
+				columns="2"
+				layout="grid" 
+				columnClasses="topMargin6AlignRight ui-grid-col-4, inputsColumn ui-grid-col-8"
+               	styleClass="ui-panelgrid-blank" 
+               	style="border:2px none; background-color:transparent;">
+               	
+               	<p:outputLabel value="#{getLabel['userFinanceDocument.user']}"
+               		for="userSOM"/>
+               	<p:selectOneMenu id="userSOM"
+               		value="#{selected.user}"
+               		required="true"
+               		requiredMessage="#{getLabel['userFinanceDocument.user._requiredMessage']}"
+               		maxlength="45"
+               		converter="#{model}">
+
+					<f:selectItem itemValue="#{null}" 
+						itemLabel="#{getLabel['label.choose']}"/>
+						
+					<f:selectItems var="user"
+						value="#{userfinances.users}"
+						itemValue="#{user}"
+						itemLabel="#{user.fullName}"/>
+
+				</p:selectOneMenu>
+               	
+               		
+               	<p:outputLabel value="#{getLabel['userFinanceDocument.sharePercent']}"
+               		for="sharePercentIN"/>
+               	<p:inputNumber id="sharePercentIN"
+               		value="#{selected.sharePercentInput}"
+               		autocomplete="off"
+               		required="true"
+               		requiredMessage="#{getLabel['userFinanceDocument.sharePercent._requiredMessage']}"
+               		decimalPlaces="2"
+					maxValue="100"
+					minValue="0.01"
+               		symbolPosition="s"
+               		decimalSeparator=","
+               		symbol=" %" />
+               		
+			</p:panelGrid>
+			
+			<h:panelGrid id="buttonsGrid"
+				style="float:right"
+				columns="2">
+				
+				<p:commandButton id="cancelButton"
+					value="#{getLabel['label.cancel']}"
+					immediate="true"
+					action="#{userfinances.onCancel}"
+					oncomplete="PF('addUserFinanceDialogWidget').hide()"/>
+					
+				<p:commandButton id="addButton"
+					value="#{getLabel['label.action.add']}"
+					action="#{userfinances.add}"
+					styleClass="ui-priority-primary"
+					oncomplete="handleAdd(args)"/>
+						
+			</h:panelGrid>
+			
+		</p:dialog>
+		
+	</h:form>
+	
+	<script>
+		function handleAdd(args) {
+			if (args.added) {
+				PF('addUserFinanceDialogWidget').hide();
+			}
+		}
+	</script>
+	
+</ui:composition>

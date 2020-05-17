@@ -3,8 +3,11 @@ package com.jml.cm.model.authentication;
 import java.security.NoSuchAlgorithmException;
 import java.security.spec.InvalidKeySpecException;
 
+import org.springframework.stereotype.Component;
+
 import com.jml.cm.exception.IncorrectLoginException;
 
+@Component
 public class PasswordDecoder {
 	
 	public void validate(String userPassword, Password dbPassword) throws NoSuchAlgorithmException, InvalidKeySpecException, IncorrectLoginException {

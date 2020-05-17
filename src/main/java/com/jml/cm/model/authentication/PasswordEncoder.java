@@ -7,6 +7,9 @@ import java.security.spec.InvalidKeySpecException;
 import javax.crypto.SecretKeyFactory;
 import javax.crypto.spec.PBEKeySpec;
 
+import org.springframework.stereotype.Component;
+
+@Component
 public class PasswordEncoder {
 	
 	private static final int KEY_LENGTH = 256;

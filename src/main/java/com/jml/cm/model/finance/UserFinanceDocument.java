@@ -1,6 +1,7 @@
 package com.jml.cm.model.finance;
 
 import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.time.LocalDateTime;
 
 import javax.persistence.Column;
@@ -92,5 +93,17 @@ public class UserFinanceDocument extends BaseModel<Long> {
 	@Override
 	public boolean equals(Object obj) {
 		return obj instanceof UserFinanceDocument && super.equals(obj);
+	}
+	
+	public BigDecimal getSharePercentInput() {
+		return sharePercent == null
+				? null
+				: sharePercent.multiply(BigDecimal.valueOf(100));
+	}
+	
+	public void setSharePercentInput(BigDecimal value) {
+		sharePercent = value == null
+				? null
+				: value.divide(BigDecimal.valueOf(100), 4, RoundingMode.HALF_UP);
 	}
 }

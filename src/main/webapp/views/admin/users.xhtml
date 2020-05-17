@@ -38,8 +38,7 @@
 			                    	<p:inputText id="keywordInput" 
 			                    		value="#{users.query.keyword}"
 			                    		autocomplete="off"/>
-								
-								
+
 								</p:panelGrid>
 								
 								<div style="text-align:right">
@@ -109,7 +108,8 @@
 								<p:column headerText="#{getLabel['user.createdOn']}"
 									sortBy="#{user.createdOn}">
 									<h:outputText value="#{user.createdOn}">
-										<f:convertDateTime type="localDateTime" dateStyle="short"/>
+										<f:convertDateTime type="localDateTime" 
+											dateStyle="short" />
 									</h:outputText>
 								</p:column>
 								

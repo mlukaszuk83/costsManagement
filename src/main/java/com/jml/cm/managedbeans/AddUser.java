@@ -7,7 +7,6 @@ import org.springframework.context.annotation.Scope;
 import com.jml.cm.base.BaseSessionBean;
 import com.jml.cm.business.UserBusiness;
 import com.jml.cm.model.authentication.User;
-import com.jml.cm.tools.Messages;
 import com.jml.cm.tools.PFTools;
 
 @Named
@@ -46,7 +45,7 @@ public class AddUser extends BaseSessionBean {
 		{
 			iUserBusiness.create(user, getUserContext());
 			user = new User();
-			PFTools.throwInfo(Messages.getLabel("addUser.save.success"));
+			PFTools.throwInfo("addUser.save.success");
 		}
 		catch (Exception e) 
 		{

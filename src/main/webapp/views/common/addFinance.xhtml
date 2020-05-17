@@ -9,7 +9,9 @@
 				
 	<h:form id="addFinanceForm">
 	
-		<c:set var="selected" value="#{finances.selected}" scope="request" />
+		<c:set var="selected" 
+			value="#{finances.selected}" 
+			scope="request" />
 		
 		<p:dialog id="addFinanceDialog"
 			widgetVar="addFinanceDialogWidget"
@@ -38,8 +40,7 @@
                		autocomplete="off"
                		required="true"
                		requiredMessage="#{getLabel['financeDocument.name._requiredMessage']}"
-               		maxlength="45"
-               		label="#{getLabel['financeDocument.name']}"/>
+               		maxlength="45"/>
                		
                	<p:outputLabel value="#{getLabel['financeDocument.description']}"
                		for="descriptionITA"/>
@@ -64,7 +65,9 @@
                		requiredMessage="#{getLabel['financeDocument.kind._requiredMessage']}"
                		converter="#{enums}">
                		
-               		<f:selectItem itemValue="#{null}" itemLabel="#{getLabel['label.choose']}"/>
+               		<f:selectItem itemValue="#{null}" 
+               			itemLabel="#{getLabel['label.choose']}"/>
+               			
                		<f:selectItems var="kind" 
                			value="#{finances.kinds}" 
                			itemLabel="#{kind.label}" 
@@ -80,7 +83,9 @@
                		requiredMessage="#{getLabel['financeDocument.type._requiredMessage']}"
                		converter="#{enums}">
                		
-               		<f:selectItem itemValue="#{null}" itemLabel="#{getLabel['label.choose']}"/>
+               		<f:selectItem itemValue="#{null}" 
+               			itemLabel="#{getLabel['label.choose']}"/>
+               			
                		<f:selectItems var="type" 
                			value="#{finances.types}" 
                			itemLabel="#{type.label}" 
@@ -96,7 +101,9 @@
                		requiredMessage="#{getLabel['financeDocument.status._requiredMessage']}"
                		converter="#{enums}">
                		
-               		<f:selectItem itemValue="#{null}" itemLabel="#{getLabel['label.choose']}"/>
+               		<f:selectItem itemValue="#{null}" 
+               			itemLabel="#{getLabel['label.choose']}"/>
+               			
                		<f:selectItems var="status" 
                			value="#{finances.statuses}" 
                			itemLabel="#{status.label}" 
@@ -127,8 +134,9 @@
                		maxlength="3">
                		
                		<p:ajax update="currencyIT currencyITLabel
-               						exchangeRateIN exchangeRateINLabel
-               						systemCurrencyNetUnitAmountIN systemCurrencyNetUnitAmountINLabel"/>
+   						exchangeRateIN exchangeRateINLabel
+   						netUnitAmountIN
+   						systemCurrencyNetUnitAmountIN systemCurrencyNetUnitAmountINLabel"/>
                		
                	</p:inputText>
                	
@@ -142,21 +150,30 @@
                		decimalPlaces="2"
                		decimalSeparator="#{getLabel['pattern.decimal.separator']}"
                		thousandSeparator="#{getLabel['pattern.decimal.thousand.separator']}"
-               		symbolPosition="suffix"
-               		symbol=" #{empty selected.currency ? getSystemProperty['currency'] : selected.currency}"/>
+               		symbolPosition="s"
+               		symbol=" #{empty selected.currency ? getSystemProperty['currency'] : selected.currency}">
+               		
+               		<p:ajax listener="#{finances.onNetUnitAmountChange}"
+               			update="systemCurrencyNetUnitAmountIN"/>
+               			
+               	</p:inputNumber>
                		
                	<p:outputLabel value="#{getLabel['financeDocument.vatPercent']}"
                		for="vatPercentIN"/>
                	<p:inputNumber id="vatPercentIN" 
-               		value="#{selected.vatPercent}"
+               		value="#{selected.vatPercentInput}"
                		required="true"
                		requiredMessage="#{getLabel['financeDocument.vatPercent._requiredMessage']}"
                		autocomplete="off"
                		decimalPlaces="0"
 					maxValue="100"
 					minValue="0"
-               		symbolPosition="suffix"
-               		symbol=" %"/>
+               		symbolPosition="s"
+               		symbol=" %" >
+               		
+               		<p:ajax update="vatPercentIN"/>
+               		
+               	</p:inputNumber>
                		
                	<p:outputLabel value="#{getLabel['financeDocument.quantity']}"
                		for="quantityIN"/>
@@ -181,7 +198,12 @@
                		decimalSeparator="#{getLabel['pattern.decimal.separator']}"
                		thousandSeparator="#{getLabel['pattern.decimal.thousand.separator']}"
                		disabled="#{empty selected.currency or getSystemProperty['currency'] eq selected.currency}"
-               		readonly="#{empty selected.currency or getSystemProperty['currency'] eq selected.currency}"/>
+               		readonly="#{empty selected.currency or getSystemProperty['currency'] eq selected.currency}">
+               		
+               		<p:ajax listener="#{finances.onExchangeRateChange}"
+               			update="systemCurrencyNetUnitAmountIN" />
+               	
+               	</p:inputNumber>
                		
                	<p:outputLabel id="systemCurrencyNetUnitAmountINLabel"
                		value="#{getLabel['financeDocument.systemCurrencyNetUnitAmount']}"
@@ -193,10 +215,42 @@
                		decimalPlaces="2"
                		decimalSeparator="#{getLabel['pattern.decimal.separator']}"
                		thousandSeparator="#{getLabel['pattern.decimal.thousand.separator']}"
-               		symbolPosition="suffix"
+               		symbolPosition="s"
                		symbol=" #{getSystemProperty['currency']}"/>
-			
+               		
 			</p:panelGrid>
+			
+			<p:dataList id="userFinances"
+				value="#{selected.userFinanceDocuments}" 
+				var="ufd" 
+				type="ordered">
+				
+		        <f:facet name="header">
+		            <h:outputText value="#{getLabel['userFinanceDocument']}"/>
+		            <p:commandLink id="addUserFinanceDocument"
+		            	onclick="PF('addUserFinanceDialogWidget').show()"
+		            	update="#{resolveClientId('@id(addUserFinanceForm)', view)}"
+		            	process="@none">
+		            	<i class="fas fa-user-plus"/>
+		            </p:commandLink>
+		        </f:facet>
+		        
+		        <p:column headerText="#{getLabel['userFinanceDocument.user']}">
+		        	<h:outputText value="#{ufd.fullName}"/>
+		        </p:column>
+		        
+		        <p:column headerText="#{getLabel['userFinanceDocument.sharePercent']}">
+		        	<h:outputText value="#{ufd.sharePercent}">
+		        		<f:convertNumber maxFractionDigits="2" 
+		        			type="percent"/>
+		        	</h:outputText>
+		        </p:column>
+		        
+		        <p:column headerText="#{getLabel['label.actions']}">
+		        
+		        </p:column>
+		        	
+		    </p:dataList>
 			
 			<h:panelGrid id="buttonsGrid"
 				style="float:right"
@@ -211,7 +265,7 @@
 					value="#{getLabel['label.save']}"
 					action="#{finances.save}"
 					styleClass="ui-priority-primary"
-					onsuccess="updateFinanceTable()"/>
+					oncomplete="handleSave(args)"/>
 						
 			</h:panelGrid>
 		
@@ -225,5 +279,16 @@
 			update="#{p:resolveClientId('@id(financesTable)', view)}"/>
 			
 	</h:form>
+	
+	<ui:include src="addUserFinance.xhtml"/>
+	
+	<script>
+		function handleSave(args) {
+			if (args.saved) {
+				PF('addFinanceDialogWidget').hide();
+				updateFinanceTable();
+			}
+		}
+	</script>
 	
 </ui:composition>
