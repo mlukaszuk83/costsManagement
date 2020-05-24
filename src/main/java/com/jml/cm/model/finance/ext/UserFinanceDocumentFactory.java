@@ -20,6 +20,9 @@ public class UserFinanceDocumentFactory implements Serializable {
 		ufd.setCreatedBy(context.getUser());
 		ufd.setCreatedOn(LocalDateTime.now());
 		ufd.setFinanceDocument(financeDocument);
+		ufd.setOriginalShareAmount(financeDocument.getNetAmount());
+		ufd.setShareAmount(financeDocument.calculateShareAmount());
+		ufd.setSharePercent(financeDocument.calculateSharePercent());
 		
 		return ufd;
 	}

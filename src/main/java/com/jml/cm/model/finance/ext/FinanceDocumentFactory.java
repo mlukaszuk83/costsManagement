@@ -1,5 +1,9 @@
 package com.jml.cm.model.finance.ext;
 
+import static com.jml.cm.tools.Messages.getSystemProperty;
+import static java.math.BigDecimal.ONE;
+import static java.math.BigDecimal.ZERO;
+
 import java.io.Serializable;
 import java.time.LocalDateTime;
 
@@ -30,7 +34,12 @@ public class FinanceDocumentFactory implements Serializable {
 		User u = context.getUser();
 		LocalDateTime current = LocalDateTime.now();
 		
-		FinanceDocument fd = new FinanceDocument(roleBusiness.getFor(roleCode));
+		FinanceDocument fd = new FinanceDocument();
+		fd.setRole(roleBusiness.getFor(roleCode));
+		fd.setQuantity(ONE);
+		fd.setExchangeRate(ONE);
+		fd.setVatPercent(ZERO);
+		fd.setCurrency(getSystemProperty("currency"));
 		fd.setCreatedBy(u);
 		fd.setStatusSetBy(u);
 		fd.setCreatedOn(current);

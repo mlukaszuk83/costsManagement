@@ -1,8 +1,8 @@
 package com.jml.cm.managedbeans.common;
 
 import static com.jml.cm.tools.PFTools.addCallbackParam;
-import static com.jml.cm.tools.PFTools.throwError;
-import static com.jml.cm.tools.PFTools.throwInfo;
+import static com.jml.cm.tools.PFTools.showErrorMessage;
+import static com.jml.cm.tools.PFTools.showInfoMessage;
 
 import java.util.List;
 
@@ -15,6 +15,7 @@ import com.jml.cm.model.enums.FinanceDocumentStatus;
 import com.jml.cm.model.enums.FinanceDocumentType;
 import com.jml.cm.model.enums.RoleCode;
 import com.jml.cm.model.finance.FinanceDocument;
+import com.jml.cm.model.finance.UserFinanceDocument;
 import com.jml.cm.model.finance.ext.FinanceDocumentFactory;
 import com.jml.cm.model.finance.ext.FinanceDocumentQuery;
 
@@ -97,7 +98,7 @@ public abstract class FinancesBase extends BaseSessionBean implements QueryBean 
 	
 	public void onAdd() {
 		selected = factory.createFor(type, getUserContext());
-		userFinance.setFinanceDocument(selected);
+		userFinance.clearUsers();
 	}
 	
 	public void onNetUnitAmountChange() {
@@ -108,19 +109,27 @@ public abstract class FinancesBase extends BaseSessionBean implements QueryBean 
 		selected.updateSystemCurrencyNetAmount();
 	}
 	
+	public void onAddUserFinanceDocument() {
+		userFinance.onAdd(selected);
+	}
+	
+	public void onEditUserFinanceDocument(UserFinanceDocument ufd) {
+		userFinance.onEdit(ufd);
+	}
+	
 	public void save() {
 		
 		try
 		{
 			financeDocumentBusiness.saveOrUpdate(selected);
 			list.add(selected);
-			throwInfo("label.save.financeDocument.info");
+			showInfoMessage("label.save.financeDocument.info");
 			addCallbackParam("saved", Boolean.TRUE);
 		}
 		catch (Exception e) 
 		{
 			logError(e, selected);
-			throwError(e.getMessage());
+			showErrorMessage(e.getMessage());
 			addCallbackParam("saved", Boolean.FALSE);
 		}
 	}

@@ -6,6 +6,7 @@ import org.springframework.context.annotation.Scope;
 
 import com.jml.cm.business.FinanceDocumentBusiness;
 import com.jml.cm.managedbeans.common.FinancesBase;
+import com.jml.cm.managedbeans.common.UserFinance;
 import com.jml.cm.model.enums.RoleCode;
 import com.jml.cm.model.finance.ext.FinanceDocumentFactory;
 
@@ -15,8 +16,9 @@ public class FarmFinances extends FinancesBase {
 
 	private static final long serialVersionUID = 8093843570508820915L;
 	
-	public FarmFinances(UserSession userSession, FinanceDocumentBusiness financeDocumentBusiness, FinanceDocumentFactory financeDocumentFactory) {
-		super(userSession, financeDocumentBusiness, RoleCode.FM, financeDocumentFactory);
+	public FarmFinances(UserSession userSession, FinanceDocumentBusiness financeDocumentBusiness, FinanceDocumentFactory financeDocumentFactory, 
+			UserFinance userFinance) {
+		super(userSession, financeDocumentBusiness, RoleCode.FM, financeDocumentFactory, userFinance);
 	}
 
 	@Override

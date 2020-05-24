@@ -1,9 +1,11 @@
 package com.jml.cm.model.finance;
 
-import static com.jml.cm.tools.Messages.getSystemProperty;
+import static com.jml.cm.tools.DecimalTools.ONE_HUNDRED;
+import static com.jml.cm.tools.DecimalTools.divide;
+import static com.jml.cm.tools.DecimalTools.multiply;
+import static java.math.BigDecimal.ONE;
 
 import java.math.BigDecimal;
-import java.math.RoundingMode;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
@@ -88,8 +90,7 @@ public class FinanceDocument extends BaseModel<Long> {
 	@Column(name = "createdOn")
 	private LocalDateTime createdOn;
 	
-	@OneToMany
-	@JoinColumn(name = "id", referencedColumnName = "financeDocumentId")
+	@OneToMany(mappedBy = "financeDocument")
 	private List<UserFinanceDocument> userFinanceDocuments;
 	
 	
@@ -97,12 +98,6 @@ public class FinanceDocument extends BaseModel<Long> {
 	
 	public FinanceDocument(Long id) {
 		super(id);
-	}
-	
-	public FinanceDocument(Role role) {
-		this.role = role;
-		exchangeRate = BigDecimal.ONE;
-		currency = getSystemProperty("currency");
 	}
 
 	
@@ -270,18 +265,38 @@ public class FinanceDocument extends BaseModel<Long> {
 	}
 	
 	public void updateSystemCurrencyNetAmount() {
-		systemCurrencyNetUnitAmount = netUnitAmount.multiply(exchangeRate).setScale(2, RoundingMode.HALF_UP);
+		systemCurrencyNetUnitAmount = multiply(netUnitAmount, exchangeRate);
 	}
 	
 	public BigDecimal getVatPercentInput() {
-		return vatPercent == null
-				? null
-				: vatPercent.multiply(BigDecimal.valueOf(100));
+		return multiply(vatPercent, ONE_HUNDRED);
 	}
 	
 	public void setVatPercentInput(BigDecimal value) {
 		vatPercent = value == null
-				? null
-				: value.divide(BigDecimal.valueOf(100), 2, RoundingMode.HALF_UP);
+				? BigDecimal.ZERO
+				: divide(value, ONE_HUNDRED);
+	}
+	
+	public BigDecimal getNetAmount() {
+		return multiply(quantity, netUnitAmount);
+	}
+	
+	public BigDecimal calculateSharePercent() {
+		return getUserFinanceDocuments().isEmpty()
+				? ONE_HUNDRED
+				: getUserFinanceDocuments()
+					.stream()
+					.map(UserFinanceDocument::getSharePercent)
+					.reduce(ONE, BigDecimal::subtract);
+	}
+	
+	public BigDecimal calculateShareAmount() {
+		return getUserFinanceDocuments().isEmpty()
+				? getNetAmount()
+				: getUserFinanceDocuments()
+					.stream()
+					.map(UserFinanceDocument::getShareAmount)
+					.reduce(getNetAmount(), BigDecimal::subtract);
 	}
 }

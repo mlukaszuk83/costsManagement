@@ -50,11 +50,11 @@ public class PFTools {
 		return getCurrentFC().getViewRoot().getLocale();
 	}
 	
-	public static void throwError(String message) {
+	public static void showErrorMessage(String message) {
 		addMessage(getMessage(FacesMessage.SEVERITY_ERROR, "label.error", message));
 	}
 	
-	public static void throwInfo(String message) {
+	public static void showInfoMessage(String message) {
 		addMessage(getMessage(FacesMessage.SEVERITY_INFO, "label.success", message));
 	}
 	

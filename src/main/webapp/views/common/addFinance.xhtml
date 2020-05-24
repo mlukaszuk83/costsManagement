@@ -151,10 +151,11 @@
                		decimalSeparator="#{getLabel['pattern.decimal.separator']}"
                		thousandSeparator="#{getLabel['pattern.decimal.thousand.separator']}"
                		symbolPosition="s"
-               		symbol=" #{empty selected.currency ? getSystemProperty['currency'] : selected.currency}">
+               		symbol=" #{selected.currency ? getSystemProperty['currency'] : selected.currency}">
                		
                		<p:ajax listener="#{finances.onNetUnitAmountChange}"
-               			update="systemCurrencyNetUnitAmountIN"/>
+               			update="systemCurrencyNetUnitAmountIN 
+               					addUserFinanceDocument"/>
                			
                	</p:inputNumber>
                		
@@ -198,7 +199,7 @@
                		decimalSeparator="#{getLabel['pattern.decimal.separator']}"
                		thousandSeparator="#{getLabel['pattern.decimal.thousand.separator']}"
                		disabled="#{empty selected.currency or getSystemProperty['currency'] eq selected.currency}"
-               		readonly="#{empty selected.currency or getSystemProperty['currency'] eq selected.currency}">
+               		readonly="#{selected.currency}">
                		
                		<p:ajax listener="#{finances.onExchangeRateChange}"
                			update="systemCurrencyNetUnitAmountIN" />
@@ -218,39 +219,64 @@
                		symbolPosition="s"
                		symbol=" #{getSystemProperty['currency']}"/>
                		
-			</p:panelGrid>
 			
-			<p:dataList id="userFinances"
-				value="#{selected.userFinanceDocuments}" 
-				var="ufd" 
-				type="ordered">
-				
-		        <f:facet name="header">
-		            <h:outputText value="#{getLabel['userFinanceDocument']}"/>
-		            <p:commandLink id="addUserFinanceDocument"
-		            	onclick="PF('addUserFinanceDialogWidget').show()"
-		            	update="#{resolveClientId('@id(addUserFinanceForm)', view)}"
-		            	process="@none">
-		            	<i class="fas fa-user-plus"/>
-		            </p:commandLink>
-		        </f:facet>
-		        
-		        <p:column headerText="#{getLabel['userFinanceDocument.user']}">
-		        	<h:outputText value="#{ufd.fullName}"/>
-		        </p:column>
-		        
-		        <p:column headerText="#{getLabel['userFinanceDocument.sharePercent']}">
-		        	<h:outputText value="#{ufd.sharePercent}">
-		        		<f:convertNumber maxFractionDigits="2" 
-		        			type="percent"/>
-		        	</h:outputText>
-		        </p:column>
-		        
-		        <p:column headerText="#{getLabel['label.actions']}">
-		        
-		        </p:column>
-		        	
-		    </p:dataList>
+				<p:outputLabel value="#{getLabel['userFinanceDocument']}"/>
+				<h:panelGrid id="userFinancesGrid"
+					columns="2" 
+					style="width:100%">
+					
+					<p:dataList id="userFinances"
+						value="#{selected.userFinanceDocuments}" 
+						var="ufd" 
+						type="definition"
+						
+						emptyMessage="#{getLabel['label.lack.ofRecords']}">
+						
+				      	<h:panelGrid columns="5">
+				        	
+				        	<p:commandLink id="editUserFinanceDocument"
+				        		action="#{finances.onEditUserFinanceDocument(ufd)}"
+				        		oncomplete="PF('addUserFinanceDialogWidget').show()"
+				            	update="#{p:resolveClientId('@id(addUserFinanceForm)', view)}"
+				            	process="@this"
+				            	title="#{getLabel['label.edit']}">
+				        		
+				        		<i class="fas fa-user-edit"/>
+				        		
+				            </p:commandLink>
+				            
+				            <h:outputLabel style="display:inline-block; width: 6px;" />
+
+				        	<h:outputText value="#{ufd.sharePercent}">
+				        		<f:convertNumber maxFractionDigits="2" 
+				        			type="percent"/>
+				        	</h:outputText>
+				    
+				        	<h:outputText value="#{ufd.shareAmount}">
+				        		<f:convertNumber currencySymbol="#{selected.currency}" 
+									locale="#{finances.currentLocale}"
+									type="currency"/>
+				        	</h:outputText>
+				        	
+				        	<h:outputText value="#{ufd.user.fullName}"/>
+
+						</h:panelGrid>
+
+				    </p:dataList>
+				    
+				    <p:commandButton id="addUserFinanceDocument"
+		            	action="#{finances.onAddUserFinanceDocument}"
+		            	oncomplete="PF('addUserFinanceDialogWidget').show();"
+		            	update="#{p:resolveClientId('@id(addUserFinanceForm)', view)}"
+		            	icon="fas fa-user-plus"
+		            	process="@this"
+		            	disabled="#{empty selected.netUnitAmount}"
+		            	title="#{getLabel['label.add']}" 
+		            	style="width:30px"/>
+		            	
+	            </h:panelGrid>
+			    
+			</p:panelGrid>
 			
 			<h:panelGrid id="buttonsGrid"
 				style="float:right"
@@ -279,7 +305,7 @@
 			update="#{p:resolveClientId('@id(financesTable)', view)}"/>
 			
 	</h:form>
-	
+
 	<ui:include src="addUserFinance.xhtml"/>
 	
 	<script>

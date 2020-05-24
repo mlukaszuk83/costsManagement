@@ -9,17 +9,17 @@
 	
 	<h:form id="addUserFinanceForm">
 	
-		<c:set var="selected" 
-			value="#{userfinances.selected}" 
+		<c:set var="selectedUfd" 
+			value="#{userFinance.selected}" 
 			scope="request" />
 			
 		<p:dialog id="addUserFinanceDialog"
 			widgetVar="addUserFinanceDialogWidget"
 			dynamic="true"
-			header="#{getLabel['userfinanceDocument']} - #{getLabel[selected.isNew() ? 'label.add' : 'label.edit'].toLowerCase()}"
+			header="#{getLabel['userFinanceDocument']} - #{getLabel[selectedUfd.isNew() ? 'label.add' : 'label.edit'].toLowerCase()}"
 			modal="true"
 			position="center"
-			focus="#{p:resolveClientId('@id(saveButton)', component)}">
+			focus="#{p:resolveClientId('@id(addButton)', component)}">
 			
 			<p:ajax event="close" 
 				immediate="true" 
@@ -36,7 +36,7 @@
                	<p:outputLabel value="#{getLabel['userFinanceDocument.user']}"
                		for="userSOM"/>
                	<p:selectOneMenu id="userSOM"
-               		value="#{selected.user}"
+               		value="#{selectedUfd.user}"
                		required="true"
                		requiredMessage="#{getLabel['userFinanceDocument.user._requiredMessage']}"
                		maxlength="45"
@@ -46,17 +46,18 @@
 						itemLabel="#{getLabel['label.choose']}"/>
 						
 					<f:selectItems var="user"
-						value="#{userfinances.users}"
+						value="#{userFinance.users}"
 						itemValue="#{user}"
 						itemLabel="#{user.fullName}"/>
 
 				</p:selectOneMenu>
                	
                		
-               	<p:outputLabel value="#{getLabel['userFinanceDocument.sharePercent']}"
+               	<p:outputLabel id="sharePercentINLabel"
+               		value="#{getLabel['userFinanceDocument.sharePercent']}"
                		for="sharePercentIN"/>
                	<p:inputNumber id="sharePercentIN"
-               		value="#{selected.sharePercentInput}"
+               		value="#{selectedUfd.sharePercentInput}"
                		autocomplete="off"
                		required="true"
                		requiredMessage="#{getLabel['userFinanceDocument.sharePercent._requiredMessage']}"
@@ -64,8 +65,39 @@
 					maxValue="100"
 					minValue="0.01"
                		symbolPosition="s"
-               		decimalSeparator=","
-               		symbol=" %" />
+               		decimalSeparator="#{getLabel['pattern.decimal.separator']}"
+               		symbol=" %">
+               		
+               		<p:ajax listener="#{selectedUfd.updateShareAmount}"
+               			update="sharePercentINLabel
+               					sharePercentIN
+               					shareAmountINLabel
+               					shareAmountIN"/>
+               		
+               	</p:inputNumber>
+               		
+               	
+               	<p:outputLabel id="shareAmountINLabel" 
+               		value="#{getLabel['userFinanceDocument.shareAmount']}"
+               		for="shareAmountIN"/>
+               	<p:inputNumber id="shareAmountIN"
+               		value="#{selectedUfd.shareAmount}"
+               		autocomplete="off"
+               		required="true"
+               		requiredMessage="#{getLabel['userFinanceDocument.shareAmount._requiredMessage']}"
+               		decimalPlaces="2"
+               		symbolPosition="s"
+               		decimalSeparator="#{getLabel['pattern.decimal.separator']}"
+               		thousandSeparator="#{getLabel['pattern.decimal.thousand.separator']}"
+               		symbol=" #{userFinance.currency}">
+               		
+               		<p:ajax listener="#{selectedUfd.updateSharePercent}"
+               			update="sharePercentINLabel
+               					sharePercentIN
+               					shareAmountINLabel
+               					shareAmountIN"/>
+               		
+               	</p:inputNumber>
                		
 			</p:panelGrid>
 			
@@ -76,14 +108,16 @@
 				<p:commandButton id="cancelButton"
 					value="#{getLabel['label.cancel']}"
 					immediate="true"
-					action="#{userfinances.onCancel}"
+					action="#{userFinance.onCancel}"
 					oncomplete="PF('addUserFinanceDialogWidget').hide()"/>
 					
 				<p:commandButton id="addButton"
 					value="#{getLabel['label.action.add']}"
-					action="#{userfinances.add}"
+					action="#{userFinance.add}"
+					disabled="#{userFinance.addButtonDisabled}"
 					styleClass="ui-priority-primary"
-					oncomplete="handleAdd(args)"/>
+					oncomplete="handleAdd(args)"
+					update="#{p:resolveClientId('@id(userFinances)', view)}"/>
 						
 			</h:panelGrid>
 			

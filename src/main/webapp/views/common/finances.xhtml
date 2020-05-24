@@ -148,6 +148,17 @@
 			
 		</p:fieldset>
 		
+		<p:panelGrid style="width:100%">
+			<div style="float:right; margin-top:10px">
+				<p:commandButton id="addFinanceButton"
+					value="#{getLabel['label.action.add']}"
+					action="#{finances.onAdd}"
+					onsuccess="showAddFinanceDialog()"
+					process="@this"
+					title="#{getLabel['financeDocument']} - #{getLabel['label.add'].toLowerCase()}"/>
+			</div>
+		</p:panelGrid>
+		
 		<p:dataTable id="financesTable"
 			value="#{finances.list}"
 			var="financeDocument"
@@ -232,17 +243,6 @@
 			
 		</p:dataTable>
 		
-	</h:form>
-	
-	<h:form id="addFinanceButtonForm">
-		
-		<div style="float:right; margin-top:10px">
-			<p:commandButton id="addFinanceButton"
-				value="#{getLabel['label.add']}"
-				action="#{finances.onAdd}"
-				onsuccess="showAddFinanceDialog()"/>
-		</div>
-			
 	</h:form>
 	
 	<h:form id="showAddFinanceDialogForm">

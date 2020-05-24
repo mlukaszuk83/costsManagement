@@ -45,11 +45,11 @@ public class AddUser extends BaseSessionBean {
 		{
 			iUserBusiness.create(user, getUserContext());
 			user = new User();
-			PFTools.throwInfo("addUser.save.success");
+			PFTools.showInfoMessage("addUser.save.success");
 		}
 		catch (Exception e) 
 		{
-			PFTools.throwError(e.getMessage());
+			PFTools.showErrorMessage(e.getMessage());
 		}
 	}
 }

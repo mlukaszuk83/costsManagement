@@ -2,6 +2,7 @@ package com.jml.cm.managedbeans.common;
 
 import static com.jml.cm.tools.PFTools.addCallbackParam;
 
+import java.math.BigDecimal;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -49,10 +50,6 @@ public class UserFinance extends BaseSessionBean {
 		}
 		return initialized;
 	}
-	
-	public void setFinanceDocument(FinanceDocument financeDocument) {
-		this.financeDocument = financeDocument;
-	}
 
 	public List<User> getUsers() {
 		
@@ -63,17 +60,30 @@ public class UserFinance extends BaseSessionBean {
 		}
 		return users;
 	}
+	
+	public void clearUsers() {
+		users = null;
+	}
 
 	public UserFinanceDocument getSelected() {
 		return selected;
+	}
+	
+	public String getCurrency() {
+		return financeDocument.getCurrency();
 	}
 
 	public void setSelected(UserFinanceDocument selected) {
 		this.selected = selected;
 	}
 
-	public void onAdd() {
-		selected = factory.create(financeDocument, getUserContext());
+	public void onAdd(FinanceDocument fd) {
+		financeDocument = fd;
+		selected = factory.create(fd, getUserContext());
+	}
+	
+	public void onEdit(UserFinanceDocument ufd) {
+		selected = ufd;
 	}
 	
 	public void onCancel() {
@@ -83,7 +93,12 @@ public class UserFinance extends BaseSessionBean {
 	public void add() {
 		addSelected();
 		clear();
+		removeNotSelectableUsers();
 		addCallbackParam("added", Boolean.TRUE);
+	}
+	
+	public boolean isAddButtonDisabled() {
+		return selected.getOriginalShareAmount().compareTo(BigDecimal.ZERO) == 0;
 	}
 	
 	private void clear() {
