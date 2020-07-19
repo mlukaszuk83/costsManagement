@@ -164,13 +164,20 @@
 			var="financeDocument"
 			styleClass="marginTop10"
 			reflow="true"
+			selection="#{finances.selected}"
+			selectionMode="single"
 			paginator="true"
 			paginatorPosition="bottom"
 			paginatorTemplate="#{getLabel['table.paginator.template']}"
 			currentPageReportTemplate="#{getLabel['table.paginator.currentPage.template']}"
+			rowKey="#{financeDocument.id}"
 			rows="10"
 			rowsPerPageTemplate="#{getLabel['table.paginator.rows.5_50']}"
 			emptyMessage="#{getLabel['label.lack.ofRecords']}">
+			
+			<p:ajax event="rowDblselect"
+				listener="#{finances.onEdit}"
+				onsuccess="showAddFinanceDialog()"/>
 			
 			
 			<p:column headerText="#{getLabel['financeDocument.name']}"

@@ -6,6 +6,8 @@ import static com.jml.cm.tools.PFTools.showInfoMessage;
 
 import java.util.List;
 
+import org.primefaces.event.SelectEvent;
+
 import com.jml.cm.base.BaseSessionBean;
 import com.jml.cm.base.QueryBean;
 import com.jml.cm.business.FinanceDocumentBusiness;
@@ -101,6 +103,10 @@ public abstract class FinancesBase extends BaseSessionBean implements QueryBean 
 		userFinance.clearUsers();
 	}
 	
+	public void onEdit(SelectEvent<FinanceDocument> event) {
+		selected = event.getObject();
+	}
+	
 	public void onNetUnitAmountChange() {
 		selected.updateSystemCurrencyNetAmount();
 	}
@@ -119,11 +125,13 @@ public abstract class FinancesBase extends BaseSessionBean implements QueryBean 
 	
 	public void save() {
 		
+		boolean isNew = selected.isNew();
+		
 		try
 		{
-			financeDocumentBusiness.saveOrUpdate(selected);
-			list.add(selected);
-			showInfoMessage("label.save.financeDocument.info");
+			financeDocumentBusiness.saveOrUpdateWithUserFinanceDocuments(selected, getUserContext());
+			addSelectedIfNew(isNew);
+			showInfoMessage(saveSuccessKey(isNew));
 			addCallbackParam("saved", Boolean.TRUE);
 		}
 		catch (Exception e) 
@@ -132,5 +140,18 @@ public abstract class FinancesBase extends BaseSessionBean implements QueryBean 
 			showErrorMessage(e.getMessage());
 			addCallbackParam("saved", Boolean.FALSE);
 		}
+	}
+	
+	private void addSelectedIfNew(boolean isNew) {
+		if(isNew)
+		{
+			list.add(selected);
+		}
+	}
+	
+	private String saveSuccessKey(boolean isNew) {
+		return isNew
+				? "label.create.financeDocument.info"
+				: "label.update.financeDocument.info";
 	}
 }
