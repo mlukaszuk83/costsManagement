@@ -6,17 +6,17 @@
 	xmlns:f="http://java.sun.com/jsf/core"
 	xmlns:pe="http://primefaces.org/ui/extensions"
 	xmlns:c="http://java.sun.com/jsp/jstl/core">
-				
+
 	<h:form id="addFinanceForm">
-	
-		<c:set var="selected" 
-			value="#{finances.selected}" 
+
+		<c:set var="selected"
+			value="#{farmFinances.selected}"
 			scope="request" />
-		
+
 		<p:dialog id="addFinanceDialog"
 			widgetVar="addFinanceDialogWidget"
+			header="#{getLabel['financeDocument']} - #{getLabel['label.add'].toLowerCase()} / #{getLabel['label.edit'].toLowerCase()}"
 			dynamic="true"
-			header="#{getLabel['financeDocument']} - #{getLabel[selected.isNew() ? 'label.add' : 'label.edit'].toLowerCase()}"
 			modal="true"
 			position="center"
 			focus="#{p:resolveClientId('@id(saveButton)', component)}">
@@ -32,7 +32,7 @@
 				columnClasses="topMargin6AlignRight ui-grid-col-4, inputsColumn ui-grid-col-8"
                	styleClass="ui-panelgrid-blank" 
                	style="border:2px none; background-color:transparent;">
-               	
+
                	<p:outputLabel value="#{getLabel['financeDocument.name']}"
                		for="nameIT"/>
                	<p:inputText id="nameIT"
@@ -218,8 +218,8 @@
                		thousandSeparator="#{getLabel['pattern.decimal.thousand.separator']}"
                		symbolPosition="s"
                		symbol=" #{getSystemProperty['currency']}"/>
-               		
-			
+
+
 				<p:outputLabel value="#{getLabel['userFinanceDocument']}"/>
 				<h:panelGrid id="userFinancesGrid"
 					columns="2" 
@@ -229,10 +229,10 @@
 						value="#{selected.userFinanceDocuments}" 
 						var="ufd" 
 						type="definition"
-						
 						emptyMessage="#{getLabel['label.lack.ofRecords']}">
 						
-				      	<h:panelGrid columns="5">
+				      	<h:panelGrid id="userFinancesDataListGrid"
+					        columns="5">
 				        	
 				        	<p:commandLink id="editUserFinanceDocument"
 				        		action="#{finances.onEditUserFinanceDocument(ufd)}"
@@ -284,12 +284,17 @@
 				
 				<p:commandButton id="cancelButton"
 					value="#{getLabel['label.cancel']}"
+					action="#{finances.onCancel}"
 					immediate="true"
+					resetValues="true"
+					update="addFinanceGrid"
 					onclick="PF('addFinanceDialogWidget').hide()"/>
 					
 				<p:commandButton id="saveButton"
 					value="#{getLabel['label.save']}"
 					action="#{finances.save}"
+					resetValues="true"
+					update="addFinanceGrid"
 					styleClass="ui-priority-primary"
 					oncomplete="handleSave(args)"/>
 						
@@ -308,7 +313,7 @@
 
 	<ui:include src="addUserFinance.xhtml"/>
 	
-	<script>
+	<script type="text/javascript">
 		function handleSave(args) {
 			if (args.saved) {
 				PF('addFinanceDialogWidget').hide();

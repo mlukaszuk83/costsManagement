@@ -24,13 +24,13 @@ public abstract class BaseModel<ModelId extends Comparable<ModelId> & Serializab
 	public BaseModel(ModelId id) {
 		this.id = id;
 	}
-	
-	
+
+
 	@Override
 	public ModelId getId() {
 		return this.id;
 	}
-	
+
 	public void setId(ModelId id) {
 		this.id = id;
 	}
@@ -41,11 +41,8 @@ public abstract class BaseModel<ModelId extends Comparable<ModelId> & Serializab
 	}
 
 	@Override
+	@SuppressWarnings("unchecked")
 	public boolean equals(Object obj) {
-		return this.id == Identifier.class.cast(obj).getId();
-	}
-	
-	public boolean isNew(ModelId value) {
-		return id == null || id.compareTo(value) == 0;
+		return obj instanceof BaseModel && this.id == ((Identifier<ModelId>) obj).getId();
 	}
 }

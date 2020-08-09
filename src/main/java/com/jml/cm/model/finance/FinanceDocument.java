@@ -260,11 +260,7 @@ public class FinanceDocument extends BaseModel<Long> {
 	public boolean equals(Object obj) {
 		return obj instanceof FinanceDocument && super.equals(obj);
 	}
-	
-	public boolean isNew() {
-		return super.isNew(Long.valueOf(0));
-	}
-	
+
 	public void updateSystemCurrencyNetAmount() {
 		systemCurrencyNetUnitAmount = multiply(netUnitAmount, exchangeRate);
 	}

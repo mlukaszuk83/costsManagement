@@ -14,10 +14,10 @@ public interface UserBusiness extends BaseBusiness<Long, User, UserDao> {
 
 	/**
 	 * Adds new user do database.
-	 * Generates salt and hashses given password.
+	 * Generates salt and hashes given password.
 	 * 
-	 * @param login
-	 * @param password
+	 * @param user new user
+	 * @param context user context
 	 * @throws BusinessException, RuntimeException
 	 */
 	void create(User user, UserContext context) throws BusinessException, UserAlreadyExistsException, RuntimeException;

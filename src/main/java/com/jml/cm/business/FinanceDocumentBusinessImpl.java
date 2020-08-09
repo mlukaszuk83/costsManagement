@@ -11,6 +11,7 @@ import com.jml.cm.model.finance.FinanceDocument;
 import com.jml.cm.model.finance.UserFinanceDocument;
 import com.jml.cm.model.finance.ext.FinanceDocumentQuery;
 import com.jml.cm.tools.Messages;
+import org.springframework.transaction.annotation.Transactional;
 
 @Service
 class FinanceDocumentBusinessImpl extends BaseBusinessImpl<Long, FinanceDocument, FinanceDocumentDao> implements FinanceDocumentBusiness {
@@ -28,8 +29,9 @@ class FinanceDocumentBusinessImpl extends BaseBusinessImpl<Long, FinanceDocument
 	public List<FinanceDocument> fetch(FinanceDocumentQuery query, UserContext userContext) {
 		return dao.fetch(query, userContext);
 	}
-	
+
 	@Override
+	@Transactional
 	public void saveOrUpdateWithUserFinanceDocuments(FinanceDocument fd, UserContext userContext) {
 		
 		try

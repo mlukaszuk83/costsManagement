@@ -1,5 +1,6 @@
 package com.jml.cm.managedbeans;
 
+import javax.inject.Inject;
 import javax.inject.Named;
 
 import org.springframework.context.annotation.Scope;
@@ -15,13 +16,14 @@ public class AddUser extends BaseSessionBean {
 
 	private static final long serialVersionUID = -8866370983198810647L;
 
-	private final UserBusiness iUserBusiness;
+	private final UserBusiness userBusiness;
 	
 	private User user;
-	
-	public AddUser(UserSession userSession, UserBusiness iUserBusiness) {
+
+	@Inject
+	public AddUser(UserSession userSession, UserBusiness userBusiness) {
 		super(userSession);
-		this.iUserBusiness = iUserBusiness;
+		this.userBusiness = userBusiness;
 		this.user = new User();
 	}
 
@@ -43,7 +45,7 @@ public class AddUser extends BaseSessionBean {
 		
 		try
 		{
-			iUserBusiness.create(user, getUserContext());
+			userBusiness.create(user, getUserContext());
 			user = new User();
 			PFTools.showInfoMessage("addUser.save.success");
 		}

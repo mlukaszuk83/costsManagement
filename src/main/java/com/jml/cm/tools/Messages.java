@@ -9,7 +9,6 @@ import com.jml.cm.base.JmlLogger;
 import com.jml.cm.configuration.MessagesResourceBundle;
 import com.jml.cm.configuration.SystemPropertiesResourceBundle;
 
-@Singleton
 public class Messages extends JmlLogger {
 
 	private static Messages instance;
@@ -18,7 +17,6 @@ public class Messages extends JmlLogger {
 	
 	
 	private Messages(Locale l) {
-		
 		locale = l;
 		init();
 	}

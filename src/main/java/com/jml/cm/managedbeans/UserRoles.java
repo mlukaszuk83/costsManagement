@@ -2,6 +2,7 @@ package com.jml.cm.managedbeans;
 
 import java.util.List;
 
+import javax.inject.Inject;
 import javax.inject.Named;
 
 import org.springframework.context.annotation.Scope;
@@ -22,22 +23,24 @@ public class UserRoles extends BaseSessionBean implements QueryBean {
 
 	private static final long serialVersionUID = 8632199179908669127L;
 	
-	private final RoleBusiness iRoleBusiness;
-	private final UserRoleBusiness iUserRoleBusiness;
-	private final UserBusiness iUserBusiness;
+	private final RoleBusiness roleBusiness;
+	private final UserRoleBusiness userRoleBusiness;
+	private final UserBusiness userBusiness;
+	private final UserRoleQuery query;
 	
 	private List<Role> roles;
 	private List<UserRole> list;
 	private List<User> users;
 	
 	private UserRole selectedUserRole;
-	private UserRoleQuery query;
-	
-	public UserRoles(UserSession userSession, RoleBusiness iRoleBusiness, UserRoleBusiness iUserRoleBusiness, UserBusiness iUserBusiness) {
+
+
+	@Inject
+	public UserRoles(UserSession userSession, RoleBusiness roleBusiness, UserRoleBusiness userRoleBusiness, UserBusiness userBusiness) {
 		super(userSession);
-		this.iRoleBusiness = iRoleBusiness;
-		this.iUserRoleBusiness = iUserRoleBusiness;
-		this.iUserBusiness = iUserBusiness;
+		this.roleBusiness = roleBusiness;
+		this.userRoleBusiness = userRoleBusiness;
+		this.userBusiness = userBusiness;
 		this.query = new UserRoleQuery();
 	}
 
@@ -55,7 +58,7 @@ public class UserRoles extends BaseSessionBean implements QueryBean {
 		
 		if (roles == null)
 		{
-			roles = iRoleBusiness.fetchAll(getUserContext());
+			roles = roleBusiness.fetchAll(getUserContext());
 		}
 		return roles;
 	}
@@ -64,7 +67,7 @@ public class UserRoles extends BaseSessionBean implements QueryBean {
 		
 		if (list == null) 
 		{
-			list = iUserRoleBusiness.fetch(query, getUserContext());
+			list = userRoleBusiness.fetch(query, getUserContext());
 		}
 		return list;
 	}
@@ -73,7 +76,7 @@ public class UserRoles extends BaseSessionBean implements QueryBean {
 		
 		if (users == null)
 		{
-			users = iUserBusiness.fetchAll(getUserContext());
+			users = userBusiness.fetchAll(getUserContext());
 		}
 		return users;
 	}

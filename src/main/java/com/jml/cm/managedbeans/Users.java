@@ -2,6 +2,7 @@ package com.jml.cm.managedbeans;
 
 import java.util.List;
 
+import javax.inject.Inject;
 import javax.inject.Named;
 
 import org.springframework.context.annotation.Scope;
@@ -18,16 +19,18 @@ public class Users extends BaseSessionBean implements QueryBean {
 
 	private static final long serialVersionUID = 2355906413954158492L;
 	
-	private final UserBusiness iUserBusiness;
+	private final UserBusiness userBusiness;
+	private final UserQuery query;
 	
 	private List<User> list;
-	private UserQuery query;
 
-	public Users(UserSession userSession, UserBusiness iUserBusiness) {
+	@Inject
+	public Users(UserSession userSession, UserBusiness userBusiness) {
 		super(userSession);
-		this.iUserBusiness = iUserBusiness;
+		this.userBusiness = userBusiness;
 		this.query = new UserQuery();
 	}
+
 	@Override
 	public boolean isInitialized() {
 		
@@ -42,7 +45,7 @@ public class Users extends BaseSessionBean implements QueryBean {
 		
 		if (list == null)
 		{
-			list = iUserBusiness.fetch(query, getUserContext());
+			list = userBusiness.fetch(query, getUserContext());
 		}
 		return list;
 	}

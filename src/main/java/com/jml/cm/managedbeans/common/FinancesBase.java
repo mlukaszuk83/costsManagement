@@ -26,16 +26,13 @@ public abstract class FinancesBase extends BaseSessionBean implements QueryBean 
 	private static final long serialVersionUID = 8093843570508820915L;
 	
 	private final FinanceDocumentBusiness financeDocumentBusiness;
+	private final FinanceDocumentQuery query;
+	private final FinanceDocumentFactory factory;
+	private final UserFinance userFinance;
+	private final RoleCode type;
 
 	private FinanceDocument selected;
 	private List<FinanceDocument> list;
-	
-	private FinanceDocumentQuery query;
-	private FinanceDocumentFactory factory;
-	
-	private UserFinance userFinance;
-	
-	private RoleCode type;
 	
 	protected FinancesBase(UserSession userSession, FinanceDocumentBusiness financeDocumentBusiness, RoleCode type, 
 			FinanceDocumentFactory financeDocumentFactory, UserFinance userFinance) {
@@ -106,6 +103,10 @@ public abstract class FinancesBase extends BaseSessionBean implements QueryBean 
 	public void onEdit(SelectEvent<FinanceDocument> event) {
 		selected = event.getObject();
 	}
+
+	public void onCancel() {
+		selected = null;
+	}
 	
 	public void onNetUnitAmountChange() {
 		selected.updateSystemCurrencyNetAmount();
@@ -125,7 +126,7 @@ public abstract class FinancesBase extends BaseSessionBean implements QueryBean 
 	
 	public void save() {
 		
-		boolean isNew = selected.isNew();
+		boolean isNew = selected.isJustCreated();
 		
 		try
 		{

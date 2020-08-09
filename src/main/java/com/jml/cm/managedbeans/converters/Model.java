@@ -3,6 +3,7 @@ package com.jml.cm.managedbeans.converters;
 import javax.faces.component.UIComponent;
 import javax.faces.context.FacesContext;
 import javax.faces.convert.Converter;
+import javax.inject.Inject;
 import javax.inject.Named;
 
 import org.springframework.context.annotation.Scope;
@@ -14,7 +15,8 @@ import com.jml.cm.base.Identifier;
 public class Model implements Converter<Identifier<Long>> {
 
 	private final Cache cache;
-	
+
+	@Inject
 	public Model(Cache cache) {
 		this.cache = cache;
 	}

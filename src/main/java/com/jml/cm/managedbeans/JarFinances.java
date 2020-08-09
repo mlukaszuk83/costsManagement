@@ -1,5 +1,6 @@
 package com.jml.cm.managedbeans;
 
+import javax.inject.Inject;
 import javax.inject.Named;
 
 import org.springframework.context.annotation.Scope;
@@ -15,10 +16,11 @@ import com.jml.cm.model.finance.ext.FinanceDocumentFactory;
 public class JarFinances extends FinancesBase {
 
 	private static final long serialVersionUID = 6955260874893386833L;
-	
-	public JarFinances(UserSession userSession, FinanceDocumentBusiness iFinanceDocumentBusiness, FinanceDocumentFactory financeDocumentFactory,
+
+	@Inject
+	public JarFinances(UserSession userSession, FinanceDocumentBusiness financeDocumentBusiness, FinanceDocumentFactory financeDocumentFactory,
 			UserFinance userFinance) {
-		super(userSession, iFinanceDocumentBusiness, RoleCode.JAR, financeDocumentFactory, userFinance);
+		super(userSession, financeDocumentBusiness, RoleCode.JAR, financeDocumentFactory, userFinance);
 	}
 
 	@Override

@@ -1,5 +1,6 @@
 package com.jml.cm.managedbeans;
 
+import javax.inject.Inject;
 import javax.inject.Named;
 
 import org.springframework.context.annotation.Scope;
@@ -17,16 +18,17 @@ public class UserSession extends BaseBean {
 
 	private static final long serialVersionUID = -4749749876127501945L;
 	
-	private final UserBusiness iUserBusiness;
+	private final UserBusiness userBusiness;
 	private final Menu menu;
 	
 	private String login;
 	private String password;
 	
 	private UserContext userContext;
-	
-	public UserSession(UserBusiness iUserBusiness, Menu menu) {
-		this.iUserBusiness = iUserBusiness;
+
+	@Inject
+	public UserSession(UserBusiness userBusiness, Menu menu) {
+		this.userBusiness = userBusiness;
 		this.menu = menu;
 		Messages.getInstance(PFTools.getLocale());
 	}
@@ -66,7 +68,7 @@ public class UserSession extends BaseBean {
 		
 		try 
 		{
-			User user = iUserBusiness.authenticateUser(login, password);
+			User user = userBusiness.authenticateUser(login, password);
 			userContext = new UserContext(user);
 			menu.setInitialized(true);
 			PFTools.addCallbackParam("notLoggedIn", Boolean.FALSE);

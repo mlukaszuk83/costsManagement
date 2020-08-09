@@ -16,23 +16,23 @@
 		<p:dialog id="addUserFinanceDialog"
 			widgetVar="addUserFinanceDialogWidget"
 			dynamic="true"
-			header="#{getLabel['userFinanceDocument']} - #{getLabel[selectedUfd.isNew() ? 'label.add' : 'label.edit'].toLowerCase()}"
+			header="#{getLabel['userFinanceDocument']} - #{getLabel['label.add'].toLowerCase()} / #{getLabel['label.edit'].toLowerCase()}"
 			modal="true"
 			position="center"
 			focus="#{p:resolveClientId('@id(addButton)', component)}">
-			
-			<p:ajax event="close" 
-				immediate="true" 
-				resetValues="true" 
+
+			<p:ajax event="close"
+				immediate="true"
+				resetValues="true"
 				update="addUserFinanceForm"/>
-				
+
 			<p:panelGrid id="addUserFinanceGrid"
 				columns="2"
-				layout="grid" 
+				layout="grid"
 				columnClasses="topMargin6AlignRight ui-grid-col-4, inputsColumn ui-grid-col-8"
-               	styleClass="ui-panelgrid-blank" 
+               	styleClass="ui-panelgrid-blank"
                	style="border:2px none; background-color:transparent;">
-               	
+
                	<p:outputLabel value="#{getLabel['userFinanceDocument.user']}"
                		for="userSOM"/>
                	<p:selectOneMenu id="userSOM"
@@ -42,17 +42,14 @@
                		maxlength="45"
                		converter="#{model}">
 
-					<f:selectItem itemValue="#{null}" 
-						itemLabel="#{getLabel['label.choose']}"/>
-						
 					<f:selectItems var="user"
-						value="#{userFinance.users}"
+						value="#{userFinance.availableUsers}"
 						itemValue="#{user}"
 						itemLabel="#{user.fullName}"/>
 
 				</p:selectOneMenu>
-               	
-               		
+
+
                	<p:outputLabel id="sharePercentINLabel"
                		value="#{getLabel['userFinanceDocument.sharePercent']}"
                		for="sharePercentIN"/>
@@ -67,17 +64,17 @@
                		symbolPosition="s"
                		decimalSeparator="#{getLabel['pattern.decimal.separator']}"
                		symbol=" %">
-               		
+
                		<p:ajax listener="#{selectedUfd.updateShareAmount}"
                			update="sharePercentINLabel
                					sharePercentIN
                					shareAmountINLabel
                					shareAmountIN"/>
-               		
+
                	</p:inputNumber>
-               		
-               	
-               	<p:outputLabel id="shareAmountINLabel" 
+
+
+               	<p:outputLabel id="shareAmountINLabel"
                		value="#{getLabel['userFinanceDocument.shareAmount']}"
                		for="shareAmountIN"/>
                	<p:inputNumber id="shareAmountIN"
@@ -90,27 +87,27 @@
                		decimalSeparator="#{getLabel['pattern.decimal.separator']}"
                		thousandSeparator="#{getLabel['pattern.decimal.thousand.separator']}"
                		symbol=" #{userFinance.currency}">
-               		
+
                		<p:ajax listener="#{selectedUfd.updateSharePercent}"
                			update="sharePercentINLabel
                					sharePercentIN
                					shareAmountINLabel
                					shareAmountIN"/>
-               		
+
                	</p:inputNumber>
-               		
+
 			</p:panelGrid>
-			
+
 			<h:panelGrid id="buttonsGrid"
 				style="float:right"
 				columns="2">
-				
+
 				<p:commandButton id="cancelButton"
 					value="#{getLabel['label.cancel']}"
 					immediate="true"
 					action="#{userFinance.onCancel}"
 					oncomplete="PF('addUserFinanceDialogWidget').hide()"/>
-					
+
 				<p:commandButton id="addButton"
 					value="#{getLabel['label.action.add']}"
 					action="#{userFinance.add}"
@@ -118,14 +115,14 @@
 					styleClass="ui-priority-primary"
 					oncomplete="handleAdd(args)"
 					update="#{p:resolveClientId('@id(userFinances)', view)}"/>
-						
+
 			</h:panelGrid>
-			
+
 		</p:dialog>
 		
 	</h:form>
 	
-	<script>
+	<script type="text/javascript">
 		function handleAdd(args) {
 			if (args.added) {
 				PF('addUserFinanceDialogWidget').hide();

@@ -153,7 +153,8 @@
 				<p:commandButton id="addFinanceButton"
 					value="#{getLabel['label.action.add']}"
 					action="#{finances.onAdd}"
-					onsuccess="showAddFinanceDialog()"
+					oncomplete="PF('addFinanceDialogWidget').show()"
+					update="#{p:resolveClientId('@id(addFinanceForm)', view)}"
 					process="@this"
 					title="#{getLabel['financeDocument']} - #{getLabel['label.add'].toLowerCase()}"/>
 			</div>
@@ -177,7 +178,8 @@
 			
 			<p:ajax event="rowDblselect"
 				listener="#{finances.onEdit}"
-				onsuccess="showAddFinanceDialog()"/>
+				oncomplete="PF('addFinanceDialogWidget').show()"
+				update="#{p:resolveClientId('@id(addFinanceForm)', view)}"/>
 			
 			
 			<p:column headerText="#{getLabel['financeDocument.name']}"
@@ -193,7 +195,7 @@
 			<p:column headerText="#{getLabel['financeDocument.date']}"
 				sortBy="#{financeDocument.date}">
 				<h:outputText value="#{financeDocument.date}">
-					<f:convertDateTime type="localDate" 
+					<f:convertDateTime type="localDate"
 						dateStyle="short"/>
 				</h:outputText>
 			</p:column>
@@ -252,14 +254,6 @@
 		
 	</h:form>
 	
-	<h:form id="showAddFinanceDialogForm">
-
-		<p:remoteCommand name="showAddFinanceDialog"
-			oncomplete="PF('addFinanceDialogWidget').show()"
-			update="#{p:resolveClientId('@id(addFinanceForm)', view)}"/>
-		
-	</h:form>
-	
-	<ui:include src="addFinance.xhtml" />
+	<ui:include src="addFinance.xhtml"/>
 
 </ui:composition>

@@ -21,9 +21,8 @@ public class FinanceDocumentFactory implements Serializable {
 	private static final long serialVersionUID = 3165129641862810831L;
 	
 	
-	private RoleBusiness roleBusiness;
-	
-	
+	private final RoleBusiness roleBusiness;
+
 	public FinanceDocumentFactory(RoleBusiness roleBusiness) {
 		this.roleBusiness = roleBusiness;
 	}

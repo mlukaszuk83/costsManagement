@@ -16,14 +16,16 @@
 			<ui:define name="title">#{getLabel['jaroszowka.finances.title']}</ui:define>
 			
 			<ui:define name="content"> 
-			
-				<c:set var="finances" value="#{jarFinances}" scope="request" /> 
-			
+
+				<c:set var="finances"
+					value="#{jarFinances}"
+					scope="request" />
+
 				<ui:fragment rendered="#{finances.initialized}">
 				
 					<p:fieldset id="jarFinancesFieldset"
 						legend="#{getLabel['menu.jaroszowka.finances']}">
-	
+
 						<ui:include src="/views/common/finances.xhtml" />
 						
 					</p:fieldset>
