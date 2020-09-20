@@ -56,6 +56,7 @@ public class UserFinance extends BaseSessionBean {
 		if (users == null)
 		{
 			users = userBusiness.fetchAll(getUserContext());
+			users.removeIf(u -> u.getLogin().equals("cmAdek")); //TODO: tymczasowo zanim dorobię mechanizm
 		}
 		return users;
 	}

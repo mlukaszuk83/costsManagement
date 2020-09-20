@@ -7,7 +7,7 @@ import com.jml.cm.tools.Messages;
 
 public enum FinanceDocumentKind implements Label {
 
-	INCOME, COST;
+	INCOME, COST, INTERNAL_SETTLEMENT;
 
 	private final String labelKey;
 	
